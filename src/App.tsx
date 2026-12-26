@@ -23,12 +23,21 @@ import { IntroducereView, IncheiereView } from './components/SimpleViews';
 import { DictionaryView } from './components/DictionaryView';
 import { EssayView } from './components/EssayView';
 import { QuizView } from './components/QuizView';
+import { AccessGate } from './components/AccessGate';
 
 const THEME_STORAGE_KEY = 'riga-crypto-theme';
+const ACCESS_SESSION_KEY = 'riga-crypto-unlocked';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('coperta');
   const [quizSessionKey, setQuizSessionKey] = useState(0);
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(ACCESS_SESSION_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
@@ -121,6 +130,25 @@ export default function App() {
   const goHome = () => navigateTo('coperta');
   const goPoem = () => navigateTo('text');
   const goAnalysis = () => navigateTo('analiza');
+
+  const handleUnlock = () => {
+    setIsUnlocked(true);
+    try {
+      sessionStorage.setItem(ACCESS_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors inside restricted embeds
+    }
+  };
+
+  if (!isUnlocked) {
+    return (
+      <AccessGate
+        isDark={isDark}
+        onToggleDark={() => setIsDark((d) => !d)}
+        onUnlock={handleUnlock}
+      />
+    );
+  }
 
   return (
     <div
