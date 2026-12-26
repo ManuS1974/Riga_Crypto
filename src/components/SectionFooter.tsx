@@ -99,6 +99,10 @@ export function SectionFooter({
           <span>pag pornire</span>
         </button>
       </div>
+
+      <p className="mt-4 text-center unified-text text-[var(--ink-muted)]/85">
+        Material educațional cu acces rezervat grupei · Redistribuirea neautorizată este interzisă.
+      </p>
     </footer>
   );
 }

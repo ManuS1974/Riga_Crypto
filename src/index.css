@@ -153,3 +153,37 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Deter accidental bulk copying, image dragging, and PDF printing */
+.protected-content {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.protected-content input,
+.protected-content textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+.protected-content img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@media print {
+  body > * {
+    display: none !important;
+  }
+  body::after {
+    content: "Conținut educațional protejat — destinat exclusiv studiului online în cadrul grupei.";
+    display: block;
+    padding: 4rem 2rem;
+    text-align: center;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.25rem;
+    color: #1e1c19;
+  }
+}

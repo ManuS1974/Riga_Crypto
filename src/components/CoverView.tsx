@@ -196,6 +196,10 @@ export function CoverView({ onSelectSection }: CoverViewProps) {
             </figure>
           )}
         </div>
+
+        <p className="mt-7 pt-4 border-t border-[var(--rule)] text-center unified-text text-[var(--ink-muted)]/85">
+          Material educațional cu acces rezervat grupei · Redistribuirea neautorizată este interzisă.
+        </p>
       </section>
     </main>
   );

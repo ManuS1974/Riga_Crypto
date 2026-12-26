@@ -52,6 +52,48 @@ export default function App() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    const isEditable = (target: EventTarget | null) =>
+      target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+
+    const handleContextMenu = (e: MouseEvent) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+    const handleCopyOrCut = (e: ClipboardEvent) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+    const handleDragStart = (e: DragEvent) => {
+      if (e.target instanceof HTMLImageElement) {
+        e.preventDefault();
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (!mod || isEditable(e.target)) return;
+      const key = e.key.toLowerCase();
+      if (key === 'c' || key === 'x' || key === 's' || key === 'p' || key === 'u') {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', handleContextMenu);
+    document.addEventListener('copy', handleCopyOrCut);
+    document.addEventListener('cut', handleCopyOrCut);
+    document.addEventListener('dragstart', handleDragStart);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu);
+      document.removeEventListener('copy', handleCopyOrCut);
+      document.removeEventListener('cut', handleCopyOrCut);
+      document.removeEventListener('dragstart', handleDragStart);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   const handleToggleProjection = () => {
     setIsProjection((prev) => {
       const next = !prev;
@@ -82,7 +124,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen paper-canvas text-[var(--ink)] transition-colors ${
+      className={`min-h-screen paper-canvas protected-content text-[var(--ink)] transition-colors ${
         isProjection ? 'projection-mode' : ''
       }`}
     >
