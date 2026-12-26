@@ -39,13 +39,13 @@ function CoverButton({ item, onClick }: { item: NavItem; onClick: () => void }) 
     <button
       type="button"
       onClick={onClick}
-      className="group w-full flex items-center justify-between gap-3 rounded-lg border border-[var(--rule)] bg-[var(--surface-elevated)] px-5 py-3.5 text-left transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      className="group relative w-full flex items-center justify-center rounded-lg border border-[var(--rule)] bg-[var(--surface-elevated)] px-11 py-3.5 text-center transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
     >
       <span className="unified-text font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
         {item.label}
       </span>
       <ChevronRight
-        className="w-5 h-5 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent)]"
+        className="w-5 h-5 shrink-0 absolute right-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent)]"
         aria-hidden="true"
       />
     </button>
