@@ -58,8 +58,8 @@ export function CoverView({ onSelectSection }: CoverViewProps) {
   const [cryptoError, setCryptoError] = useState(false);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 projection-container">
-      <section className="relative rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-6 py-8 sm:px-12 sm:py-12">
+    <main className="mx-auto max-w-6xl px-2.5 py-4 sm:px-5 sm:py-8 projection-container">
+      <section className="relative rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-6 sm:px-8 sm:py-9">
         {/* Reduced Author Portrait in top-right corner — clickable button leading to Introducere */}
         <div className="flex justify-end sm:mb-0 mb-4">
           <button
@@ -85,9 +85,9 @@ export function CoverView({ onSelectSection }: CoverViewProps) {
           </button>
         </div>
 
-        {/* Single-line calligraphic title + author name right-aligned below */}
+        {/* Single-line calligraphic title + author name right-aligned below (scales gracefully in narrow embeds) */}
         <div className="mt-2 sm:-mt-8 max-w-4xl mx-auto">
-          <h1 className="text-center font-calligraphy text-[clamp(2rem,5.2vw,4.3rem)] leading-[1.15] text-[var(--accent)] whitespace-nowrap overflow-x-auto">
+          <h1 className="text-center font-calligraphy text-[clamp(1.75rem,4.5vw,4rem)] leading-[1.15] text-[var(--accent)] text-balance">
             Riga Crypto și lapona Enigel
           </h1>
           <p className="mt-1 text-right unified-text font-semibold tracking-wide text-[var(--ink)] pr-1 sm:pr-4">
