@@ -1,0 +1,159 @@
+import { useEffect, useState } from 'react';
+import { SectionId } from './types';
+import { UtilityBar } from './components/UtilityBar';
+import { CoverView } from './components/CoverView';
+import { PoemView } from './components/PoemView';
+import {
+  AnalysisHubView,
+  CrtLiterarView,
+  LimbajView,
+  OpiniiCriticeView,
+  SpeciaView,
+  StructuraView,
+  TemaView,
+  TitlulView,
+} from './components/AnalysisView';
+import {
+  ConcepteLiterareView,
+  ConceptiaPoezieView,
+  OpozitiiSimetriiView,
+  RecurentaView,
+} from './components/NewStudyViews';
+import { IntroducereView, IncheiereView } from './components/SimpleViews';
+import { DictionaryView } from './components/DictionaryView';
+import { EssayView } from './components/EssayView';
+import { QuizView } from './components/QuizView';
+
+const THEME_STORAGE_KEY = 'riga-crypto-theme';
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState<SectionId>('coperta');
+  const [quizSessionKey, setQuizSessionKey] = useState(0);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+  const [isProjection, setIsProjection] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage failures in sandboxed iframes
+    }
+  }, [isDark]);
+
+  const handleToggleProjection = () => {
+    setIsProjection((prev) => {
+      const next = !prev;
+      try {
+        if (next && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!next && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch {
+        // Ignore fullscreen API errors inside restricted embeds
+      }
+      return next;
+    });
+  };
+
+  const navigateTo = (section: SectionId) => {
+    if (section === 'teste') {
+      setQuizSessionKey((k) => k + 1);
+    }
+    setActiveSection(section);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const goHome = () => navigateTo('coperta');
+  const goPoem = () => navigateTo('text');
+  const goAnalysis = () => navigateTo('analiza');
+
+  return (
+    <div
+      className={`min-h-screen paper-canvas text-[var(--ink)] transition-colors ${
+        isProjection ? 'projection-mode' : ''
+      }`}
+    >
+      <UtilityBar
+        activeSection={activeSection}
+        isDark={isDark}
+        isProjection={isProjection}
+        onToggleDark={() => setIsDark((d) => !d)}
+        onToggleProjection={handleToggleProjection}
+        onGoHome={goHome}
+        onGoPoem={goPoem}
+        onGoAnalysis={goAnalysis}
+      />
+
+      {activeSection === 'coperta' && (
+        <CoverView onSelectSection={navigateTo} />
+      )}
+      {activeSection === 'introducere' && (
+        <IntroducereView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'text' && (
+        <PoemView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'analiza' && (
+        <AnalysisHubView onSelectSubSection={navigateTo} onGoHome={goHome} />
+      )}
+      {activeSection === 'crt-lit' && (
+        <CrtLiterarView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'structura' && (
+        <StructuraView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'titlul' && (
+        <TitlulView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'tema' && (
+        <TemaView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'specia' && (
+        <SpeciaView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'limbaj' && (
+        <LimbajView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'opinii' && (
+        <OpiniiCriticeView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'opozitii' && (
+        <OpozitiiSimetriiView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'recurenta' && (
+        <RecurentaView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'conceptia' && (
+        <ConceptiaPoezieView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'concepte' && (
+        <ConcepteLiterareView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'incheiere' && (
+        <IncheiereView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'dictionar' && (
+        <DictionaryView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'eseu' && (
+        <EssayView onGoHome={goHome} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'teste' && (
+        <QuizView key={quizSessionKey} onGoHome={goHome} />
+      )}
+    </div>
+  );
+}

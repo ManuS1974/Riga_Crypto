@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --canvas: #f8f5ef;
+    --surface: #efeae0;
+    --surface-elevated: #fdfbf7;
+    --ink: #1e1c19;
+    --ink-muted: #585249;
+    --rule: #d8d0c1;
+    --accent: #7a2e28;
+    --accent-soft: #f0e3e1;
+    --accent-secondary: #1e4b47;
+    --gold: #8c661c;
+    --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-calligraphy: "Great Vibes", "Cormorant Garamond", cursive;
+    --font-mono: "Source Serif 4", Georgia, serif;
+    --base-text-size: 1rem;
+  }
+
+  .dark {
+    --canvas: #141619;
+    --surface: #1c2026;
+    --surface-elevated: #22272e;
+    --ink: #ece7dd;
+    --ink-muted: #b1aa9e;
+    --rule: #343b45;
+    --accent: #df8d83;
+    --accent-soft: #312122;
+    --accent-secondary: #83c2ba;
+    --gold: #dfb867;
+  }
+
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    background-color: var(--canvas);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: var(--base-text-size);
+    line-height: 1.68;
+    background-color: var(--canvas);
+    color: var(--ink);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+.font-display {
+  font-family: var(--font-body);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-num {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified font, unified letter size, justified text, NO blank line between paragraphs (small first-line indent instead) */
+.editorial-prose {
+  font-family: var(--font-body);
+  font-size: var(--base-text-size);
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.editorial-prose p {
+  margin: 0;
+  text-indent: 1.75rem;
+}
+
+/* Unified text size inside lists/notes/captions */
+.unified-text {
+  font-family: var(--font-body);
+  font-size: var(--base-text-size);
+  line-height: 1.68;
+}
+
+/* Classroom projection mode for high distance legibility */
+.projection-mode {
+  --base-text-size: 1.32rem;
+}
+
+.projection-mode .editorial-prose {
+  font-size: var(--base-text-size);
+  line-height: 1.76;
+}
+
+.projection-mode .projection-scale-sm,
+.projection-mode .projection-scale-base {
+  font-size: var(--base-text-size);
+}
+
+.projection-mode .projection-scale-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+}
+
+.projection-mode .projection-container {
+  max-width: 78rem;
+}
+
+/* Gentle paper texture grain */
+.paper-canvas {
+  background-image:
+    radial-gradient(rgba(122, 46, 40, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(30, 75, 71, 0.02) 1px, transparent 0);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.dark .paper-canvas {
+  background-image:
+    radial-gradient(rgba(223, 184, 103, 0.03) 1px, transparent 0);
+  background-size: 44px 44px;
+}
+
+.dark .plate-image {
+  filter: brightness(0.9) contrast(1.04) sepia(0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
