@@ -17,7 +17,10 @@ export type SectionId =
   | 'concepte'
   | 'incheiere'
   | 'dictionar'
-  | 'teste';
+  | 'teste'
+  | 'joaca';
+
+export type GameId = 'vama' | 'detectiv' | 'menestrel' | 'cronologic';
 
 export interface NavTarget {
   section: SectionId;

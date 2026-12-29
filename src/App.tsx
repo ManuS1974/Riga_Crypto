@@ -24,6 +24,7 @@ import {
 import { IntroducereView, IncheiereView } from './components/SimpleViews';
 import { DictionaryView } from './components/DictionaryView';
 import { QuizView } from './components/QuizView';
+import { GamesView } from './components/GamesView';
 import { AccessGate } from './components/AccessGate';
 import { FloatingTopButton } from './components/FloatingTopButton';
 
@@ -216,6 +217,7 @@ export default function App() {
       }`}
     >
       <UtilityBar
+        activeSection={activeSection}
         isDark={isDark}
         isProjection={isProjection}
         onToggleDark={() => setIsDark((d) => !d)}
@@ -279,6 +281,9 @@ export default function App() {
       )}
       {activeSection === 'teste' && (
         <QuizView key={quizSessionKey} onNavigate={navigateTo} />
+      )}
+      {activeSection === 'joaca' && (
+        <GamesView onNavigate={navigateTo} />
       )}
 
       <FloatingTopButton />

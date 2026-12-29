@@ -197,6 +197,17 @@ export function PageBanner({
             ))}
           </div>
         </div>
+
+        <div className="flex justify-center pt-0.5">
+          <div className="w-36 sm:w-44">
+            <CompactNavButton
+              item={{ id: 'joaca', label: 'Joacă' }}
+              active={activeSection === 'joaca'}
+              onClick={() => onSelectSection('joaca')}
+              size="main"
+            />
+          </div>
+        </div>
       </nav>
     </div>
   );

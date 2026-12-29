@@ -3,6 +3,7 @@ import { SectionId } from '../types';
 import { GlobalSearchBar } from './GlobalSearchBar';
 
 interface UtilityBarProps {
+  activeSection: SectionId;
   isDark: boolean;
   isProjection: boolean;
   onToggleDark: () => void;
@@ -11,18 +12,29 @@ interface UtilityBarProps {
 }
 
 export function UtilityBar({
+  activeSection,
   isDark,
   isProjection,
   onToggleDark,
   onToggleProjection,
   onNavigate,
 }: UtilityBarProps) {
+  const isTeste = activeSection === 'teste';
+  const isJoaca = activeSection === 'joaca';
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[var(--canvas)]/95 backdrop-blur-sm transition-colors">
-      <div className="mx-auto flex h-13 max-w-6xl items-center justify-between gap-2.5 px-3 sm:px-5 projection-container">
-        {/* Left: compact global search bar */}
+      <div className="relative mx-auto flex h-13 max-w-6xl items-center justify-between gap-2.5 px-3 sm:px-5 projection-container">
+        {/* Left / center: Search bar (hidden on Teste; replaced by motto on Joacă) */}
         <div className="flex-1 min-w-0">
-          <GlobalSearchBar onNavigate={onNavigate} compact />
+          {isJoaca ? (
+            <p className="text-center sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:pointer-events-none font-display italic font-bold text-lg sm:text-xl text-[var(--accent)] tracking-wide whitespace-nowrap">
+              Mă joc, deci învăț!
+            </p>
+          ) : isTeste ? (
+            <div aria-hidden="true" />
+          ) : (
+            <GlobalSearchBar onNavigate={onNavigate} compact />
+          )}
         </div>
 
         {/* Right: Projection toggle (shows "Esc" label instead of arrows when active) + Light/Dark symbol switch */}

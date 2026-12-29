@@ -3,7 +3,6 @@ import { RotateCcw, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { generateQuizSet, scoreQuizItem } from '../data/quizData';
 import { FOOTER_PLATES } from '../data/studyData';
 import { QuizQuestion, SectionId } from '../types';
-import { PageBanner } from './PageBanner';
 import { SectionFooter } from './SectionFooter';
 import { HairlineOrnament } from './BotanicalIcons';
 
@@ -75,11 +74,17 @@ export function QuizView({ onNavigate }: QuizViewProps) {
   return (
     <main className="mx-auto max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 projection-container">
       <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
-        <PageBanner activeSection="teste" onSelectSection={onNavigate} compact />
-
         <header className="text-center">
           <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
-            Teste-grilă
+            <button
+              type="button"
+              onClick={() => onNavigate('introducere')}
+              title="Deschide secțiunea Introducere"
+              aria-label="Teste-grilă — revino la secțiunea Introducere"
+              className="hover:text-[var(--accent)] hover:underline decoration-[var(--accent)]/50 underline-offset-4 transition-colors cursor-pointer"
+            >
+              Teste-grilă
+            </button>
           </h1>
           <div className="mt-2 mx-auto max-w-3xl text-justify-ro unified-text text-[var(--ink)]">
             <p>
