@@ -38,7 +38,7 @@ export function DictionaryView({ onNavigate }: DictionaryViewProps) {
           </h1>
           <div className="mt-2 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
             <p>
-              Sub bolta fiecărui cuvânt vechi, neobișnuit ori purtător de sens tainic se ascunde o întreagă lume; răsfoind acest glosar, fiecare termen deschide puntea directă către versul sau pasajul în care își capătă strălucirea.
+              Glosarul reunește arhaismele, regionalismele, elementele din natură, sensurile figurate și neologismele necesare înțelegerii poeziei și a comentariului critic; selectarea oricărui termen conduce direct la versul sau pasajul în care acesta este valorificat.
             </p>
           </div>
         </header>

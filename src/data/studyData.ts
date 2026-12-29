@@ -384,12 +384,12 @@ export const SPECIA_CONTENT = {
   title: 'Specia literară: baladă cultă',
   intro:
     'Veche precum cântecele spuse la ceas de taină, balada primește în mâinile lui Ion Barbu o strălucire nouă, unind farmecul poveștii cu rigoarea reflecției moderne.',
-  definitionHeading: 'Definiția baladei (în general)',
+  definitionHeading: 'Baladă-specie literară',
   definitionParagraphs: [
     'Balada este o specie literară narativă în versuri, cu rădăcini adânci în creația folclorică (cântecul bătrânesc), preluată ulterior de scriitori în literatura cultă. Ea îmbină epicul — o întâmplare memorabilă, adesea fabulativă sau legendară, cu personaje implicate într-un conflict tensionat — cu resursele liricului și ale dramaticului (atmosferă sugestivă, dialog, muzicalitate).',
     'În forma sa clasică ori populară, balada înfățișează eroi excepționali confruntați cu încercări ale destinului, adesea într-un cadru natural expresiv, păstrând o morală subtilă ori o emoție durabilă.',
   ],
-  specificsHeading: 'Specificul baladei „Riga Crypto și lapona Enigel” — argumente',
+  specificsHeading: 'Specificul baladei „Riga Crypto și lapona Enigel”',
   specifics: [
     {
       heading: '1. Caracterul narativ-fabulativ și construcția în ramă',

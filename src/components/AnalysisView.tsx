@@ -105,7 +105,28 @@ export function CrtLiterarGeneralView({ onNavigate, navTarget }: SubViewProps) {
 
         <section className="mt-8 space-y-4">
           <h2 className="section-artistic-title text-2xl text-[var(--accent)] border-b border-[var(--rule)] pb-1.5 text-center">
-            Opinii de autoritate și lucrări avizate
+            Trăsături generale ale poeziei moderniste
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CRT_LITERAR_GENERAL_CONTENT.traits.map((tr) => (
+              <div
+                key={tr.heading}
+                className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/45 px-5 py-4 space-y-1"
+              >
+                <h3 className="unified-text font-bold text-[var(--ink)]">
+                  {tr.heading}
+                </h3>
+                <p className="unified-text text-justify-ro text-[var(--ink-muted)]">
+                  {tr.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8 space-y-4">
+          <h2 className="section-artistic-title text-2xl text-[var(--accent)] border-b border-[var(--rule)] pb-1.5 text-center">
+            Opinii teoretice
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {CRT_LITERAR_GENERAL_CONTENT.authorities.map((auth) => (
@@ -121,27 +142,6 @@ export function CrtLiterarGeneralView({ onNavigate, navTarget }: SubViewProps) {
                 </div>
                 <p className="unified-text text-justify-ro text-[var(--ink)]">
                   {auth.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-8 space-y-4">
-          <h2 className="section-artistic-title text-2xl text-[var(--accent)] border-b border-[var(--rule)] pb-1.5 text-center">
-            Trăsături definitorii ale poeziei moderniste
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CRT_LITERAR_GENERAL_CONTENT.traits.map((tr) => (
-              <div
-                key={tr.heading}
-                className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/45 px-5 py-4 space-y-1"
-              >
-                <h3 className="unified-text font-bold text-[var(--ink)]">
-                  {tr.heading}
-                </h3>
-                <p className="unified-text text-justify-ro text-[var(--ink-muted)]">
-                  {tr.text}
                 </p>
               </div>
             ))}

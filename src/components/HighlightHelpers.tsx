@@ -25,6 +25,7 @@ export function renderWithRedStanzas(text: string) {
 
 function normalizeSearch(s: string): string {
   return s
+    .replace(/\u00AD/g, '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')

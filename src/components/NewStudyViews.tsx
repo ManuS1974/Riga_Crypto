@@ -196,7 +196,7 @@ export function ConceptiaPoezieView({ onNavigate, navTarget }: NewStudyViewProps
                 <p className="unified-text text-justify-ro text-[var(--ink)]">
                   {st.description}
                 </p>
-                <p className="unified-text italic text-[var(--ink-muted)]">
+                <p className="unified-text italic text-justify-ro text-[var(--ink-muted)]">
                   <strong className="not-italic font-semibold text-[var(--ink)]">Poezii reprezentative:</strong>{' '}
                   {st.poems}
                 </p>
@@ -214,14 +214,14 @@ export function ConceptiaPoezieView({ onNavigate, navTarget }: NewStudyViewProps
               <blockquote className="unified-text italic text-justify-ro text-[var(--ink)]">
                 {decl.quote}
               </blockquote>
-              <p className="mt-1 unified-text text-[var(--ink-muted)]">
+              <p className="mt-1 unified-text text-justify-ro text-[var(--ink-muted)]">
                 {decl.context}
               </p>
             </div>
           ))}
         </section>
 
-        {/* Principle cards kept at the bottom, left-aligned for crisp spacing without wide river gaps */}
+        {/* Principle cards kept at the bottom, justified cleanly with Romanian soft hyphenation */}
         <section className="mt-8 space-y-4">
           <h2 className="section-artistic-title text-2xl text-[var(--accent)] border-b border-[var(--rule)] pb-1.5">
             Principii estetice fundamentale
@@ -235,7 +235,7 @@ export function ConceptiaPoezieView({ onNavigate, navTarget }: NewStudyViewProps
                 <h3 className="unified-text font-semibold text-[var(--accent-secondary)] mb-1.5">
                   {pillar.heading}
                 </h3>
-                <p className="unified-text text-left leading-relaxed text-[var(--ink)]">
+                <p className="unified-text text-justify-ro leading-relaxed text-[var(--ink)]">
                   {pillar.text}
                 </p>
               </div>

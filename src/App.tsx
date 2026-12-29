@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { hyphenateRomanianDom } from './utils/hyphenateRo';
 import { NavTarget, SectionId } from './types';
 import { UtilityBar } from './components/UtilityBar';
 import { CoverView } from './components/CoverView';
@@ -32,7 +33,9 @@ const ACCESS_SESSION_KEY = 'riga-crypto-unlocked';
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('coperta');
   const [navTarget, setNavTarget] = useState<NavTarget | null>(null);
+  const [navNonce, setNavNonce] = useState(0);
   const [quizSessionKey, setQuizSessionKey] = useState(0);
+  const appRef = useRef<HTMLDivElement | null>(null);
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(ACCESS_SESSION_KEY) === '1';
@@ -132,6 +135,47 @@ export default function App() {
     });
   };
 
+  // Apply Romanian soft-hyphenation across all justified prose and card text nodes
+  useEffect(() => {
+    if (!isUnlocked) return;
+    const root = appRef.current;
+    if (!root) return;
+
+    hyphenateRomanianDom(root);
+    const observer = new MutationObserver(() => {
+      hyphenateRomanianDom(root);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [isUnlocked, activeSection]);
+
+  // Jump immediately (no scrolling animation) to the active section's title when a nav button is pressed
+  useEffect(() => {
+    if (!isUnlocked || navNonce === 0 || navTarget) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      if (activeSection === 'coperta') {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+      const titleEl = document.querySelector<HTMLElement>('article header h1');
+      const barEl = document.querySelector<HTMLElement>('.sticky.top-0');
+      if (titleEl) {
+        const barHeight = barEl?.getBoundingClientRect().height ?? 52;
+        const targetTop =
+          titleEl.getBoundingClientRect().top + window.scrollY - barHeight - 12;
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: 'instant' as ScrollBehavior,
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isUnlocked, activeSection, navNonce, navTarget]);
+
   const navigateTo = (section: SectionId, target?: Omit<NavTarget, 'key'>) => {
     if (section === 'teste') {
       setQuizSessionKey((k) => k + 1);
@@ -141,7 +185,7 @@ export default function App() {
       setNavTarget({ ...target, section, key: Date.now() });
     } else {
       setNavTarget(null);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      setNavNonce((n) => n + 1);
     }
   };
 
@@ -166,6 +210,7 @@ export default function App() {
 
   return (
     <div
+      ref={appRef}
       className={`min-h-screen paper-canvas protected-content text-[var(--ink)] transition-colors ${
         isProjection ? 'projection-mode' : ''
       }`}

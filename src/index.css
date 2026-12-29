@@ -91,15 +91,16 @@
   text-wrap: balance;
 }
 
-/* Unified font, unified letter size, justified text with clean hyphenation and first-line indent (no blank lines between paragraphs) */
+/* Unified font, unified letter size, justified text with Romanian soft hyphens (no wide word gaps, no blank lines between paragraphs) */
 .editorial-prose {
   font-family: var(--font-body);
   font-size: var(--base-text-size);
   line-height: 1.66;
   text-align: justify;
   text-justify: inter-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+  text-align-last: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
   overflow-wrap: break-word;
 }
 
@@ -120,13 +121,18 @@
   line-height: 1.64;
 }
 
-/* Justified text helper for card/list explanatory text */
+/* Justified text helper with Romanian soft hyphens for cards, quotes, and lists */
 .text-justify-ro {
   text-align: justify;
   text-justify: inter-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+  text-align-last: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
   overflow-wrap: break-word;
+}
+
+article header h1 {
+  scroll-margin-top: 4.25rem;
 }
 
 /* Subtle highlight flash when arriving from dictionary link */

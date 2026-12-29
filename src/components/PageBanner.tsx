@@ -14,12 +14,10 @@ interface NavBtn {
   label: string;
 }
 
-const TOP_PAIR: NavBtn[] = [
-  { id: 'conceptia', label: 'Concepția despre poezie' },
+const MAIN_ITEMS: NavBtn[] = [
+  { id: 'text', label: 'Poezia' },
   { id: 'specia', label: 'Specia' },
-];
-
-const MAIN_ROW: NavBtn[] = [
+  { id: 'conceptia', label: 'Concepția despre poezie' },
   { id: 'analiza', label: 'Analiză' },
   { id: 'concepte', label: 'Concepte literare' },
   { id: 'dictionar', label: 'Dicționar' },
@@ -65,7 +63,7 @@ function CompactNavButton({
 }) {
   const sizeClass =
     size === 'poem'
-      ? 'px-4 py-1 text-[0.88rem] font-bold'
+      ? 'px-2.5 py-1.5 text-[0.84rem] sm:text-[0.88rem] font-bold'
       : size === 'sub'
       ? 'px-2 py-1 text-[0.78rem] sm:text-[0.81rem] font-medium'
       : 'px-2.5 py-1.5 text-[0.82rem] sm:text-[0.86rem] font-semibold';
@@ -94,7 +92,6 @@ export function PageBanner({
   const [portraitError, setPortraitError] = useState(false);
 
   const isIntro = activeSection === 'introducere';
-  const isPoem = activeSection === 'text';
 
   return (
     <div className="mb-5 border-b border-[var(--rule)] pb-4">
@@ -132,7 +129,7 @@ export function PageBanner({
             )}
           </span>
           <span
-            className={`mt-1 section-artistic-title text-[0.95rem] sm:text-[1.02rem] leading-none transition-colors ${
+            className={`mt-1 section-artistic-title italic text-[0.95rem] sm:text-[1.02rem] leading-none transition-colors ${
               isIntro
                 ? 'text-[var(--poem-red)] underline decoration-[var(--poem-red)]/50 underline-offset-2'
                 : 'text-[var(--accent)] group-hover:text-[var(--poem-red)]'
@@ -167,33 +164,10 @@ export function PageBanner({
         </div>
       </div>
 
-      {/* Always-visible compact navigation menu: centered "Poezia", equal columns, no chevrons, black text */}
+      {/* Always-visible compact navigation menu: equal columns, Poezia beside Specia, no chevrons, black text */}
       <nav aria-label="Navigare rapidă între secțiuni" className="mt-4 mx-auto max-w-4xl space-y-2">
-        <div className="flex justify-center">
-          <div className="w-auto min-w-28">
-            <CompactNavButton
-              item={{ id: 'text', label: 'Poezia' }}
-              active={isPoem}
-              onClick={() => onSelectSection('text')}
-              size="poem"
-            />
-          </div>
-        </div>
-
-        <div className="mx-auto max-w-md grid grid-cols-2 gap-1.5 sm:gap-2">
-          {TOP_PAIR.map((item) => (
-            <CompactNavButton
-              key={item.id}
-              item={item}
-              active={activeSection === item.id}
-              onClick={() => onSelectSection(item.id)}
-              size="main"
-            />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
-          {MAIN_ROW.map((item) => {
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+          {MAIN_ITEMS.map((item) => {
             const active =
               item.id === 'analiza'
                 ? ANALYSIS_IDS.includes(activeSection)
@@ -204,7 +178,7 @@ export function PageBanner({
                 item={item}
                 active={active}
                 onClick={() => onSelectSection(item.id)}
-                size="main"
+                size={item.id === 'text' ? 'poem' : 'main'}
               />
             );
           })}

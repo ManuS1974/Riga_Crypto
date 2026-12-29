@@ -51,7 +51,16 @@ export function QuizView({ onNavigate }: QuizViewProps) {
     setAnswers({});
     setLimitNoticeId(null);
     setSubmitted(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const titleEl = document.querySelector<HTMLElement>('article header h1');
+    const barEl = document.querySelector<HTMLElement>('.sticky.top-0');
+    if (titleEl) {
+      const top =
+        titleEl.getBoundingClientRect().top +
+        window.scrollY -
+        (barEl?.getBoundingClientRect().height ?? 52) -
+        12;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' as ScrollBehavior });
+    }
   };
 
   const itemResults = questions.map((q) => {
@@ -72,11 +81,8 @@ export function QuizView({ onNavigate }: QuizViewProps) {
           <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
             Teste-grilă
           </h1>
-          <div className="mt-2 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
+          <div className="mt-2 mx-auto max-w-3xl text-justify-ro unified-text text-[var(--ink)]">
             <p>
-              Răspunde cu răbdare fiecărui popas al lecturii, încercându-ți atât memoria versurilor, cât și finețea înțelegerii literare.
-            </p>
-            <p className="text-[var(--ink)]">
               Bifează varianta/variantele corecte (max. 2). Punctaj maxim:{' '}
               <strong className="tabular-nums text-[var(--accent-secondary)]">10,00 p.</strong> (18 ×{' '}
               <span className="tabular-nums">0,50 p.</span> + <span className="tabular-nums">1,00 p.</span> din oficiu) · Punctaj parțial (
