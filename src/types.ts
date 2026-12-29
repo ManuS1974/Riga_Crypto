@@ -20,7 +20,7 @@ export type SectionId =
   | 'teste'
   | 'joaca';
 
-export type GameId = 'vama' | 'detectiv' | 'menestrel' | 'cronologic';
+export type GameId = 'vama' | 'detectiv' | 'menestrel' | 'cronologic' | 'fuga';
 
 export interface NavTarget {
   section: SectionId;

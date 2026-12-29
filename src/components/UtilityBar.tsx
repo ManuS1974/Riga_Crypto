@@ -4,20 +4,24 @@ import { GlobalSearchBar } from './GlobalSearchBar';
 
 interface UtilityBarProps {
   activeSection: SectionId;
+  isInsideGame?: boolean;
   isDark: boolean;
   isProjection: boolean;
   onToggleDark: () => void;
   onToggleProjection: () => void;
   onNavigate: (section: SectionId) => void;
+  onRequestJoacaHome?: () => void;
 }
 
 export function UtilityBar({
   activeSection,
+  isInsideGame = false,
   isDark,
   isProjection,
   onToggleDark,
   onToggleProjection,
   onNavigate,
+  onRequestJoacaHome,
 }: UtilityBarProps) {
   const isTeste = activeSection === 'teste';
   const isJoaca = activeSection === 'joaca';
@@ -25,15 +29,26 @@ export function UtilityBar({
     <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[var(--canvas)]/95 backdrop-blur-sm transition-colors">
       <div
         className={`relative mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-3 sm:px-5 projection-container ${
-          isJoaca ? 'min-h-16 sm:min-h-20 py-2' : 'h-13'
+          isJoaca ? 'min-h-12 sm:min-h-20 py-1.5 sm:py-2' : 'h-13'
         }`}
       >
-        {/* Left / center: Search bar (hidden on Teste; replaced by large centered motto on Joacă) */}
-        <div className="flex-1 min-w-0">
+        {/* Left: Search bar (normal pages) or "Joacă" button (when inside a game on Joacă) */}
+        <div className={isJoaca ? 'flex items-center gap-2 shrink-0 sm:flex-1 sm:min-w-0' : 'flex-1 min-w-0'}>
           {isJoaca ? (
-            <p className="text-center sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:pointer-events-none font-display italic font-bold text-[1.45rem] sm:text-4xl md:text-[2.65rem] leading-tight text-[var(--accent)] tracking-wide sm:whitespace-nowrap">
-              Mă joc, deci învăț!
-            </p>
+            <>
+              {isInsideGame && onRequestJoacaHome && (
+                <button
+                  type="button"
+                  onClick={onRequestJoacaHome}
+                  className="inline-flex items-center justify-center rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-1 text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  Joacă
+                </button>
+              )}
+              <p className="hidden sm:block sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:pointer-events-none font-display italic font-bold sm:text-4xl md:text-[2.45rem] leading-tight text-[var(--accent)] tracking-wide whitespace-nowrap">
+                Mă joc, deci învăț!
+              </p>
+            </>
           ) : isTeste ? (
             <div aria-hidden="true" />
           ) : (
@@ -57,7 +72,7 @@ export function UtilityBar({
                 ? 'Revino la dimensiunea inițială'
                 : 'Mod proiecție pe ecran'
             }
-            className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md border px-2 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md border px-2 text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isProjection
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[#fdfbf7] dark:text-[#141619]'
                 : 'border-[var(--rule)] bg-[#fdfbf7] text-[#111111] hover:border-[var(--accent)]'
@@ -103,6 +118,14 @@ export function UtilityBar({
           </button>
         </div>
       </div>
+
+      {isJoaca && (
+        <div className="sm:hidden pb-2 px-3 text-center">
+          <p className="font-display italic font-bold text-[1.65rem] leading-tight text-[var(--accent)] tracking-wide">
+            Mă joc, deci învăț!
+          </p>
+        </div>
+      )}
     </header>
   );
 }

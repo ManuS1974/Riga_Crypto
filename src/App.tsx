@@ -27,6 +27,7 @@ import { QuizView } from './components/QuizView';
 import { GamesView } from './components/GamesView';
 import { AccessGate } from './components/AccessGate';
 import { FloatingTopButton } from './components/FloatingTopButton';
+import { ForestCrittersOverlay } from './components/ForestCrittersOverlay';
 
 const THEME_STORAGE_KEY = 'riga-crypto-theme';
 const ACCESS_SESSION_KEY = 'riga-crypto-unlocked';
@@ -36,6 +37,8 @@ export default function App() {
   const [navTarget, setNavTarget] = useState<NavTarget | null>(null);
   const [navNonce, setNavNonce] = useState(0);
   const [quizSessionKey, setQuizSessionKey] = useState(0);
+  const [isInsideGame, setIsInsideGame] = useState(false);
+  const [joacaHomeNonce, setJoacaHomeNonce] = useState(0);
   const appRef = useRef<HTMLDivElement | null>(null);
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
     try {
@@ -181,6 +184,9 @@ export default function App() {
     if (section === 'teste') {
       setQuizSessionKey((k) => k + 1);
     }
+    if (section !== 'joaca') {
+      setIsInsideGame(false);
+    }
     setActiveSection(section);
     if (target) {
       setNavTarget({ ...target, section, key: Date.now() });
@@ -218,11 +224,13 @@ export default function App() {
     >
       <UtilityBar
         activeSection={activeSection}
+        isInsideGame={activeSection === 'joaca' && isInsideGame}
         isDark={isDark}
         isProjection={isProjection}
         onToggleDark={() => setIsDark((d) => !d)}
         onToggleProjection={handleToggleProjection}
         onNavigate={navigateTo}
+        onRequestJoacaHome={() => setJoacaHomeNonce((n) => n + 1)}
       />
 
       {activeSection === 'coperta' && (
@@ -283,9 +291,14 @@ export default function App() {
         <QuizView key={quizSessionKey} onNavigate={navigateTo} />
       )}
       {activeSection === 'joaca' && (
-        <GamesView onNavigate={navigateTo} />
+        <GamesView
+          onNavigate={navigateTo}
+          onInsideGameChange={setIsInsideGame}
+          joacaHomeNonce={joacaHomeNonce}
+        />
       )}
 
+      <ForestCrittersOverlay />
       <FloatingTopButton />
     </div>
   );

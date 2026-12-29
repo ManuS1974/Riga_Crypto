@@ -137,7 +137,7 @@ export function AccessGate({ isDark, onToggleDark, onUnlock }: AccessGateProps) 
             <button
               type="submit"
               disabled={checking}
-              className="w-full min-h-11 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-6 py-2.5 unified-text font-semibold text-center text-[#fdfbf7] dark:text-[#141619] hover:opacity-92 disabled:opacity-60 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="w-full min-h-11 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-6 py-2.5 unified-text font-bold text-center text-[#fdfbf7] dark:text-[#141619] hover:opacity-92 disabled:opacity-60 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {checking ? 'Se verifică...' : 'Intră în lecție'}
             </button>

@@ -202,7 +202,135 @@ article header h1 {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes critterParadeLR {
+  0% {
+    transform: translateX(-380px);
+    opacity: 0;
+  }
+  7%, 93% {
+    opacity: 0.66;
+  }
+  100% {
+    transform: translateX(calc(100vw + 90px));
+    opacity: 0;
+  }
+}
+
+@keyframes critterVerticalUp {
+  0% {
+    transform: translate(-56px, 86vh);
+    opacity: 0;
+  }
+  9% {
+    transform: translate(10px, 74vh);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate(16px, 30vh);
+    opacity: 0.62;
+  }
+  86% {
+    transform: translate(12px, -170px);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate(84px, -210px);
+    opacity: 0;
+  }
+}
+
+@keyframes critterVerticalDown {
+  0%, 10% {
+    transform: translate(-64px, -170px);
+    opacity: 0;
+  }
+  32% {
+    transform: translate(calc(100vw - 68px), -120px);
+    opacity: 0.56;
+  }
+  52% {
+    transform: translate(calc(100vw - 62px), 16vh);
+    opacity: 0.60;
+  }
+  84% {
+    transform: translate(calc(100vw - 64px), 78vh);
+    opacity: 0.60;
+  }
+  100% {
+    transform: translate(calc(100vw + 48px), 84vh);
+    opacity: 0;
+  }
+}
+
+@keyframes critterPeekLR {
+  0%, 44%, 100% {
+    transform: translate(-220px, 0px);
+    opacity: 0;
+  }
+  54% {
+    transform: translate(10px, -8px);
+    opacity: 0.62;
+  }
+  68% {
+    transform: translate(22px, 14px);
+    opacity: 0.62;
+  }
+  80% {
+    transform: translate(14px, -10px);
+    opacity: 0.62;
+  }
+  92% {
+    transform: translate(64px, 4px);
+    opacity: 0;
+  }
+}
+
+@keyframes critterHop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes critterTrot {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(1.5deg);
+  }
+}
+
+.critter-parade-lr {
+  animation: critterParadeLR 40s linear infinite;
+}
+
+.critter-vertical-up {
+  animation: critterVerticalUp 36s ease-in-out infinite;
+}
+
+.critter-vertical-down {
+  animation: critterVerticalDown 44s ease-in-out infinite;
+}
+
+.critter-peek-lr {
+  animation: critterPeekLR 28s ease-in-out infinite;
+}
+
+.critter-hop {
+  animation: critterHop 1.4s ease-in-out infinite;
+}
+
+.critter-trot {
+  animation: critterTrot 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .critters-overlay {
+    display: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

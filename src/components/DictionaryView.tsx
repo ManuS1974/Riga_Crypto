@@ -59,7 +59,7 @@ export function DictionaryView({ onNavigate }: DictionaryViewProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(opt)}
-                className={`rounded-md border px-3 py-1.5 text-[0.84rem] font-semibold lowercase text-center transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                className={`rounded-md border px-3 py-1.5 text-[0.84rem] font-bold lowercase text-center transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   active
                     ? 'border-[#7a2e28] bg-[#f4e2e0] text-[#111111] ring-1 ring-[#7a2e28]/30'
                     : 'border-[#c9bfb0] bg-[#fdfbf7] text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea]'

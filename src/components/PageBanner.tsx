@@ -65,8 +65,8 @@ function CompactNavButton({
     size === 'poem'
       ? 'px-2.5 py-1.5 text-[0.84rem] sm:text-[0.88rem] font-bold'
       : size === 'sub'
-      ? 'px-2 py-1 text-[0.78rem] sm:text-[0.81rem] font-medium'
-      : 'px-2.5 py-1.5 text-[0.82rem] sm:text-[0.86rem] font-semibold';
+      ? 'px-2 py-1 text-[0.78rem] sm:text-[0.81rem] font-bold'
+      : 'px-2.5 py-1.5 text-[0.82rem] sm:text-[0.86rem] font-bold';
 
   return (
     <button

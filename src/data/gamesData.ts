@@ -3,6 +3,7 @@ import vamaImg from '../assets/images/game_vama_ciupercilor_1798554514409.jpg';
 import detectivImg from '../assets/images/game_detectiv_cuvinte_1798554516782.jpg';
 import menestrelImg from '../assets/images/game_ghicitoarea_menestrel_1798554515686.jpg';
 import cronologicImg from '../assets/images/game_balciul_cronologic_1798554516591.jpg';
+import fugaImg from '../assets/images/game_fuga_ciupercutelor_1798555866658.jpg';
 
 export interface GameMeta {
   id: GameId;
@@ -79,6 +80,22 @@ export const GAMES_META: GameMeta[] = [
       'Punctaj maxim pe rundă: 75 p. (6 × 10 p. + bonus 15 p.).',
     ],
     maxScore: 75,
+  },
+  {
+    id: 'fuga',
+    shortTitle: 'Fuga ciupercuțelor',
+    funnyTitle: 'Fuga lui Crypto de renii nărăvași',
+    imageSrc: fugaImg,
+    imageAlt: 'Desen literar cu două ciupercuțe vesele alergând printre ferigi în fața unor reni pătați',
+    instructions:
+      'Ghidează ciupercuța prin poiană ca să evite renii jucăuși, folosind săgețile de pe tastatură, butoanele direcționale ori atingerea direcției dorite pe ecran. Adună picăturile de rouă din iarbă pentru puncte! Dacă un ren atinge ciupercuța, aceasta ia foc cu o mică vâlvătaie și pierzi una dintre cele 3 vieți. La nevoie, poți folosi butonul „Scut de rouă (indiciu)” (de cel mult 2 ori): încetinește renii pentru 4 secunde și îți arată drumul sigur spre picătura de rouă. Runda durează 45 de secunde sau până la 10 picături adunate; apasă „(Re)începe” pentru un nou set.',
+    scoring: [
+      'Picătură de rouă adunată fără indiciu: +15 p.',
+      'Picătură de rouă adunată în timpul „Scutului de rouă” (indiciu — punctaj parțial): +8 p.',
+      'Întâlnire cu un ren: ciupercuța ia foc și se pierde 1 viață (din cele 3 vieți inițiale).',
+      'Bonus la final pentru fiecare viață păstrată: +5 p. (punctaj maxim: 165 p.).',
+    ],
+    maxScore: 165,
   },
 ];
 

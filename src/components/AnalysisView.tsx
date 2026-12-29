@@ -57,7 +57,7 @@ export function AnalysisHubView({ onSelectSubSection }: AnalysisHubProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectSubSection(item.id)}
-              className="flex items-center justify-center rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-2 text-[0.86rem] font-semibold text-[#111111] text-center leading-snug transition-colors hover:border-[#7a2e28] hover:bg-[#f6ecea] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="flex items-center justify-center rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-2 text-[0.86rem] font-bold text-[#111111] text-center leading-snug transition-colors hover:border-[#7a2e28] hover:bg-[#f6ecea] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {item.label}
             </button>
