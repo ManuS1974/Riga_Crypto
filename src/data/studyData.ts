@@ -609,22 +609,22 @@ export const OPOZITII_SIMETRII_CONTENT = {
     'Construcția baladei lui Ion Barbu se sprijină pe o riguroasă rețea de antiteze și ecouri simetrice. Prin contrastul permanent dintre cele două lumi și prin reluarea echilibrată a unor imagini și formule, textul relevă limpede imposibilitatea unirii dintre materie și spirit.',
   oppositions: [
     {
-      pair: 'Regnul vegetal (infrauman) / Regnul uman',
+      pair: 'Regnul vegetal (infrauman) / regnul uman',
       quote: '„Împărățea peste bureți / Crai Crypto” vs. „Laponă mică, liniștită, / Cu piei, pre nume Enigel.”',
       explanation: 'Crypto aparține unei existențe inferioare, lipsite de mobilitate și de conștiință reflexivă; Enigel reprezintă ființa umană aflată în căutare spirituală.',
     },
     {
-      pair: 'Umbra și umezeala / Lumina solară',
+      pair: 'Umbra și umezeala / lumina solară',
       quote: '„În pat de râu și-n humă unsă” · „În somn fraged și răcoare” vs. „Mă-nchin la soarele-nțelept.” · „Lumina iute”',
       explanation: 'Spațiul umed al umbrei apără existența biologică a ciupercii, dar împiedică evoluția; soarele simbolizează adevărul, rațiunea și desăvârșirea interioară.',
     },
     {
-      pair: 'Sudul poienii / Nordul înghețat',
+      pair: 'Sudul poienii / nordul înghețat',
       quote: '„Ea poposi pe mușchiul crud” vs. „În țări de gheață urgisită” · „La lămpi de gheață, supt zăpezi”',
       explanation: 'În mod paradoxal, ființa născută în frigul polar aspiră spre căldura astrului diurn, în timp ce locuitorul poienii se ferește de lumină.',
     },
     {
-      pair: 'Carnea (instinctul) / Roata albă (spiritul)',
+      pair: 'Carnea (instinctul) / roata albă (spiritul)',
       quote: '„La umbră, numai carnea crește / Și somn e carnea, se dezumflă” vs. „La soare, roata se mărește”',
       explanation: 'Antiteza sintetizează nucleul filozofic al operei: viața pur biologică stagnează, pe când spiritul iluminat se extinde continuu.',
     },

@@ -1,10 +1,15 @@
 import { GameId } from '../types';
+import vamaImg from '../assets/images/game_vama_ciupercilor_1798554514409.jpg';
+import detectivImg from '../assets/images/game_detectiv_cuvinte_1798554516782.jpg';
+import menestrelImg from '../assets/images/game_ghicitoarea_menestrel_1798554515686.jpg';
+import cronologicImg from '../assets/images/game_balciul_cronologic_1798554516591.jpg';
 
 export interface GameMeta {
   id: GameId;
   shortTitle: string;
   funnyTitle: string;
-  teaser: string;
+  imageSrc: string;
+  imageAlt: string;
   instructions: string;
   scoring: string[];
   maxScore: number;
@@ -13,12 +18,12 @@ export interface GameMeta {
 export const GAMES_META: GameMeta[] = [
   {
     id: 'vama',
-    shortTitle: 'Vama Ciupercilor',
-    funnyTitle: 'Vama Ciupercilor Vesele',
-    teaser:
-      'Stai la ghișeul imaginar dintre pădurea umedă și drumul polar: sortează replici, simboluri și motive spre împărăția potrivită.',
+    shortTitle: 'Vama ciupercilor',
+    funnyTitle: 'Vama ciupercilor vesele',
+    imageSrc: vamaImg,
+    imageAlt: 'Desen literar reprezentând o vamă de pădure păzită de ciuperci vesele între umbră și lumină',
     instructions:
-      'Citește cuvântul, simbolul sau versul afișat și alege rapid cărui univers îi aparține: „Țara lui Crypto (Umbra)”, „Drumul lui Enigel (Lumina)” sau „Rama nunții (Menestrelul)”. Imediat după răspuns apare explicația pentru itemul anterior și se încarcă automat următorul — fără să apeși pe „Următorul”. O rundă cuprinde 8 probe extrase aleatoriu din banca de 36.',
+      'Citește cuvântul, simbolul sau versul afișat și alege rapid cărui univers îi aparține: „Țara lui Crypto (umbra)”, „Drumul lui Enigel (lumina)” sau „Rama nunții (menestrelul)”. Imediat după răspuns apare explicația pentru itemul anterior și se încarcă automat următorul. O rundă cuprinde 8 probe extrase aleatoriu din banca de 36; apasă „(Re)începe” oricând dorești să regenerezi întrebările.',
     scoring: [
       'Răspuns corect fără indiciu: +10 p.',
       'Răspuns corect cu indiciu (punctaj parțial): +5 p.',
@@ -29,12 +34,12 @@ export const GAMES_META: GameMeta[] = [
   },
   {
     id: 'detectiv',
-    shortTitle: 'Detectivul de Cuvinte',
-    funnyTitle: 'Detectivul de Cuvinte Bătrâne',
-    teaser:
-      'Pune lupa pe arhaisme, regionalisme, neologisme și cuvinte cu sens figurat din toate cele 88 de intrări ale Dicționarului.',
+    shortTitle: 'Detectivul de cuvinte',
+    funnyTitle: 'Detectivul de cuvinte bătrâne',
+    imageSrc: detectivImg,
+    imageAlt: 'Desen literar cu o lupă de alamă deasupra unui manuscris vechi, pană de scris și frunze uscate',
     instructions:
-      'Fiecare „probă” aduce un cuvânt real din poezie sau din comentariul critic. Alege definiția exactă dintre cele 4 variante. Dacă eziți, apasă „Indiciu”: se elimină două variante greșite și apare categoria cuvântului. După fiecare răspuns primești feedback imediat și se deschide automat următorul cuvânt. O rundă are 8 cuvinte alese aleatoriu.',
+      'Fiecare „probă” aduce un cuvânt real din poezie sau din comentariul critic. Alege definiția exactă dintre cele 4 variante. Dacă eziți, apasă „Indiciu”: se elimină două variante greșite și apare categoria cuvântului. După fiecare răspuns primești feedback imediat și se deschide automat următorul cuvânt. O rundă are 8 cuvinte alese aleatoriu; butonul „(Re)începe” regenerează runda.',
     scoring: [
       'Răspuns corect fără indiciu: +10 p.',
       'Răspuns corect cu indiciu (eliminare 2 variante, punctaj parțial): +6 p.',
@@ -45,12 +50,12 @@ export const GAMES_META: GameMeta[] = [
   },
   {
     id: 'menestrel',
-    shortTitle: 'Ghicitoarea lui Menestrel',
-    funnyTitle: 'Ghicitoarea lui Menestrel',
-    teaser:
-      'Menestrelul a uitat tocmai rimele de preț „la spartul nunții, în cămară”. Ajută-l să potrivească cuvântul lipsă!',
+    shortTitle: 'Ghicitoarea menestrelului',
+    funnyTitle: 'Ghicitoarea menestrelului',
+    imageSrc: menestrelImg,
+    imageAlt: 'Desen literar cu o lăută de menestrel, panglici, cupe de nuntă și un sul de pergament',
     instructions:
-      'Completează spațiul liber din versul afișat alegând cuvântul exact din cele 4 variante propuse. Poți apăsa „Indiciu” ca să afli strofa și un reper de sens sau de imagine. Feedback-ul (cu versul complet original) se afișează instant, iar următoarea ghicitoare intră automat în joc. O rundă conține 7 versuri din baza de 24.',
+      'Completează spațiul liber din versul afișat alegând cuvântul exact din cele 4 variante propuse. Poți apăsa „Indiciu” ca să afli strofa și un reper de sens sau de imagine. Feedback-ul (cu versul complet original) se afișează instant, iar următoarea ghicitoare intră automat în joc. O rundă conține 7 versuri din baza de 24; apasă „(Re)începe” pentru a regenera provocările.',
     scoring: [
       'Răspuns corect fără indiciu: +12 p.',
       'Răspuns corect cu indiciu (punctaj parțial): +7 p.',
@@ -61,12 +66,12 @@ export const GAMES_META: GameMeta[] = [
   },
   {
     id: 'cronologic',
-    shortTitle: 'Bâlciul Cronologic',
-    funnyTitle: 'Bâlciul Cronologic: Unde s-a rătăcit Crypto?',
-    teaser:
-      'Vântul de miazănoapte a încurcat întâmplările baladei! Așază-le în ordinea firească folosind butoanele Sus / Jos.',
+    shortTitle: 'Bâlciul cronologic',
+    funnyTitle: 'Bâlciul cronologic: unde s-a rătăcit Crypto?',
+    imageSrc: cronologicImg,
+    imageAlt: 'Desen literar cu o cărare sinuoasă dinspre pădurea polară cu reni spre poiana cu ciuperca încoronată, soare și clepsidră',
     instructions:
-      'Mută cele 6 momente în ordinea cronologică a poemului cu ajutorul săgeților „Sus” și „Jos”. Poți folosi butonul „Indiciu” (de cel mult 2 ori): îți fixează un eveniment direct la locul lui corect, arătându-i strofa. Apasă „Verifică ordinea” la final; pentru alt set, folosește „Începe” sau „Alt set”.',
+      'Mută cele 6 momente în ordinea cronologică a poemului cu ajutorul săgeților de urcare și coborâre. Poți folosi butonul „Indiciu” (de cel mult 2 ori): îți fixează un eveniment direct la locul lui corect, arătându-i strofa. Apasă „Verifică ordinea” la final; pentru alt set, folosește „(Re)începe” sau „Alt set”.',
     scoring: [
       'Fiecare eveniment așezat corect fără indiciu: +10 p.',
       'Eveniment fixat cu ajutorul unui indiciu (punctaj parțial): +5 p.',
@@ -127,7 +132,7 @@ export const VAMA_ITEMS: CustomsItem[] = [
     id: 'v6',
     label: '„ursul alb mi-e vărul drept”',
     realm: 'enigel',
-    hint: 'Legătură de neam cu Nordul înghețat.',
+    hint: 'Legătură de neam cu nordul înghețat.',
     explanation: 'Confirmă originea polară, pură și neîntinată a laponei Enigel (str. 17).',
   },
   {
@@ -716,15 +721,15 @@ export const TIMELINE_POOL: TimelineEvent[] = [
 
 export const TIMELINE_SET_PRESETS: Array<{ title: string; ids: string[] }> = [
   {
-    title: 'Set I — De la nuntă la primul vis',
+    title: 'Setul I — de la nuntă la primul vis',
     ids: ['t1', 't3', 't4', 't5', 't7', 't9'],
   },
   {
-    title: 'Set II — Cele trei chemări și lumina',
+    title: 'Setul II — cele trei chemări și lumina',
     ids: ['t8', 't9', 't10', 't11', 't12', 't14'],
   },
   {
-    title: 'Set III — Înfruntarea cu soarele și finalul',
+    title: 'Setul III — înfruntarea cu soarele și finalul',
     ids: ['t12', 't13', 't14', 't15', 't16', 't18'],
   },
 ];

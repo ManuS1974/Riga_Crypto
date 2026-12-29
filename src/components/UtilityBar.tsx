@@ -23,11 +23,15 @@ export function UtilityBar({
   const isJoaca = activeSection === 'joaca';
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[var(--canvas)]/95 backdrop-blur-sm transition-colors">
-      <div className="relative mx-auto flex h-13 max-w-6xl items-center justify-between gap-2.5 px-3 sm:px-5 projection-container">
-        {/* Left / center: Search bar (hidden on Teste; replaced by motto on Joacă) */}
+      <div
+        className={`relative mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-3 sm:px-5 projection-container ${
+          isJoaca ? 'min-h-16 sm:min-h-20 py-2' : 'h-13'
+        }`}
+      >
+        {/* Left / center: Search bar (hidden on Teste; replaced by large centered motto on Joacă) */}
         <div className="flex-1 min-w-0">
           {isJoaca ? (
-            <p className="text-center sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:pointer-events-none font-display italic font-bold text-lg sm:text-xl text-[var(--accent)] tracking-wide whitespace-nowrap">
+            <p className="text-center sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:pointer-events-none font-display italic font-bold text-[1.45rem] sm:text-4xl md:text-[2.65rem] leading-tight text-[var(--accent)] tracking-wide sm:whitespace-nowrap">
               Mă joc, deci învăț!
             </p>
           ) : isTeste ? (
