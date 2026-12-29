@@ -6,11 +6,13 @@ import { SectionId } from '../types';
 interface GlobalSearchBarProps {
   onNavigate: (section: SectionId) => void;
   placeholder?: string;
+  compact?: boolean;
 }
 
 export function GlobalSearchBar({
   onNavigate,
-  placeholder = 'Caută un cuvânt, un vers sau un concept...',
+  placeholder = '',
+  compact = false,
 }: GlobalSearchBarProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -25,10 +27,12 @@ export function GlobalSearchBar({
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-xl">
+    <div className={compact ? 'relative w-full max-w-sm sm:max-w-md' : 'relative mx-auto w-full max-w-xl'}>
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--ink-muted)]"
+          className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] ${
+            compact ? 'w-3.5 h-3.5' : 'w-4 h-4'
+          }`}
           aria-hidden="true"
         />
         <input
@@ -39,6 +43,9 @@ export function GlobalSearchBar({
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onBlur={() => {
+            setTimeout(() => setOpen(false), 180);
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Escape') {
               setOpen(false);
@@ -47,7 +54,9 @@ export function GlobalSearchBar({
           }}
           placeholder={placeholder}
           aria-label="Caută cuvinte în aplicație"
-          className="w-full rounded-lg border border-[var(--rule)] bg-[var(--canvas)] py-2.5 pl-10 pr-10 font-body text-sm sm:text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none projection-scale-base"
+          className={`w-full rounded-md border border-[var(--rule)] bg-[var(--surface-elevated)] font-body text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none ${
+            compact ? 'py-1.5 pl-8 pr-8 text-sm' : 'py-2 pl-10 pr-10 text-sm sm:text-base'
+          }`}
         />
         {query && (
           <button

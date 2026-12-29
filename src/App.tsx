@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { SectionId } from './types';
+import { NavTarget, SectionId } from './types';
 import { UtilityBar } from './components/UtilityBar';
 import { CoverView } from './components/CoverView';
 import { PoemView } from './components/PoemView';
 import {
   AnalysisHubView,
-  CrtLiterarView,
+  CrtLiterarArgView,
+  CrtLiterarGeneralView,
   LimbajView,
   OpiniiCriticeView,
   SpeciaView,
@@ -21,15 +22,16 @@ import {
 } from './components/NewStudyViews';
 import { IntroducereView, IncheiereView } from './components/SimpleViews';
 import { DictionaryView } from './components/DictionaryView';
-import { EssayView } from './components/EssayView';
 import { QuizView } from './components/QuizView';
 import { AccessGate } from './components/AccessGate';
+import { FloatingTopButton } from './components/FloatingTopButton';
 
 const THEME_STORAGE_KEY = 'riga-crypto-theme';
 const ACCESS_SESSION_KEY = 'riga-crypto-unlocked';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('coperta');
+  const [navTarget, setNavTarget] = useState<NavTarget | null>(null);
   const [quizSessionKey, setQuizSessionKey] = useState(0);
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
     try {
@@ -60,6 +62,17 @@ export default function App() {
       // Ignore storage failures in sandboxed iframes
     }
   }, [isDark]);
+
+  // Sync projection state when user exits browser fullscreen
+  useEffect(() => {
+    const handleFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsProjection(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    return () => document.removeEventListener('fullscreenchange', handleFsChange);
+  }, []);
 
   useEffect(() => {
     const isEditable = (target: EventTarget | null) =>
@@ -119,17 +132,18 @@ export default function App() {
     });
   };
 
-  const navigateTo = (section: SectionId) => {
+  const navigateTo = (section: SectionId, target?: Omit<NavTarget, 'key'>) => {
     if (section === 'teste') {
       setQuizSessionKey((k) => k + 1);
     }
     setActiveSection(section);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (target) {
+      setNavTarget({ ...target, section, key: Date.now() });
+    } else {
+      setNavTarget(null);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
-
-  const goHome = () => navigateTo('coperta');
-  const goPoem = () => navigateTo('text');
-  const goAnalysis = () => navigateTo('analiza');
 
   const handleUnlock = () => {
     setIsUnlocked(true);
@@ -157,73 +171,72 @@ export default function App() {
       }`}
     >
       <UtilityBar
-        activeSection={activeSection}
         isDark={isDark}
         isProjection={isProjection}
         onToggleDark={() => setIsDark((d) => !d)}
         onToggleProjection={handleToggleProjection}
-        onGoHome={goHome}
-        onGoPoem={goPoem}
-        onGoAnalysis={goAnalysis}
+        onNavigate={navigateTo}
       />
 
       {activeSection === 'coperta' && (
         <CoverView onSelectSection={navigateTo} />
       )}
       {activeSection === 'introducere' && (
-        <IntroducereView onGoHome={goHome} onNavigate={navigateTo} />
+        <IntroducereView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'text' && (
-        <PoemView onGoHome={goHome} onNavigate={navigateTo} />
+        <PoemView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'analiza' && (
-        <AnalysisHubView onSelectSubSection={navigateTo} onGoHome={goHome} />
+        <AnalysisHubView onSelectSubSection={navigateTo} />
       )}
-      {activeSection === 'crt-lit' && (
-        <CrtLiterarView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+      {activeSection === 'crt-lit-general' && (
+        <CrtLiterarGeneralView onNavigate={navigateTo} navTarget={navTarget} />
+      )}
+      {activeSection === 'crt-lit-arg' && (
+        <CrtLiterarArgView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'structura' && (
-        <StructuraView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <StructuraView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'titlul' && (
-        <TitlulView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <TitlulView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'tema' && (
-        <TemaView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <TemaView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'specia' && (
-        <SpeciaView onGoHome={goHome} onNavigate={navigateTo} />
+        <SpeciaView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'limbaj' && (
-        <LimbajView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <LimbajView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'opinii' && (
-        <OpiniiCriticeView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <OpiniiCriticeView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'opozitii' && (
-        <OpozitiiSimetriiView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <OpozitiiSimetriiView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'recurenta' && (
-        <RecurentaView onGoHome={goHome} onGoAnalysis={goAnalysis} onNavigate={navigateTo} />
+        <RecurentaView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'conceptia' && (
-        <ConceptiaPoezieView onGoHome={goHome} onNavigate={navigateTo} />
+        <ConceptiaPoezieView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'concepte' && (
-        <ConcepteLiterareView onGoHome={goHome} onNavigate={navigateTo} />
+        <ConcepteLiterareView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'incheiere' && (
-        <IncheiereView onGoHome={goHome} onNavigate={navigateTo} />
+        <IncheiereView onNavigate={navigateTo} navTarget={navTarget} />
       )}
       {activeSection === 'dictionar' && (
-        <DictionaryView onGoHome={goHome} onNavigate={navigateTo} />
-      )}
-      {activeSection === 'eseu' && (
-        <EssayView onGoHome={goHome} onNavigate={navigateTo} />
+        <DictionaryView onNavigate={navigateTo} />
       )}
       {activeSection === 'teste' && (
-        <QuizView key={quizSessionKey} onGoHome={goHome} />
+        <QuizView key={quizSessionKey} onNavigate={navigateTo} />
       )}
+
+      <FloatingTopButton />
     </div>
   );
 }

@@ -54,16 +54,27 @@ export function AccessGate({ isDark, onToggleDark, onUnlock }: AccessGateProps) 
       <header className="flex justify-end p-4 sm:p-5">
         <button
           type="button"
+          role="switch"
+          aria-checked={isDark}
           onClick={onToggleDark}
           aria-label={isDark ? 'Comută la modul luminos' : 'Comută la modul nocturn'}
           title={isDark ? 'Mod luminos' : 'Mod nocturn'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--rule)] bg-[var(--surface-elevated)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="relative inline-flex h-8 w-14 items-center rounded-full border border-[var(--rule)] bg-[var(--surface)] px-1 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
-          {isDark ? (
-            <Sun className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <Moon className="w-4 h-4" aria-hidden="true" />
-          )}
+          <Sun className="w-3.5 h-3.5 text-[#8c661c] ml-0.5 shrink-0" aria-hidden="true" />
+          <Moon className="w-3.5 h-3.5 text-[var(--ink-muted)] ml-auto mr-0.5 shrink-0" aria-hidden="true" />
+          <span
+            className={`absolute top-0.5 h-6.5 w-6.5 rounded-full border border-[var(--rule)] bg-[#fdfbf7] shadow-sm transition-transform duration-200 flex items-center justify-center ${
+              isDark ? 'translate-x-6' : 'translate-x-0'
+            }`}
+            aria-hidden="true"
+          >
+            {isDark ? (
+              <Moon className="w-3.5 h-3.5 text-[#1f2937]" />
+            ) : (
+              <Sun className="w-3.5 h-3.5 text-[#b45309]" />
+            )}
+          </span>
         </button>
       </header>
 

@@ -12,12 +12,14 @@
     --accent: #7a2e28;
     --accent-soft: #f0e3e1;
     --accent-secondary: #1e4b47;
+    --poem-red: #dc2626;
+    --button-ink: #111111;
     --gold: #8c661c;
     --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-display: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
     --font-calligraphy: "Great Vibes", "Cormorant Garamond", cursive;
     --font-mono: "Source Serif 4", Georgia, serif;
-    --base-text-size: 1rem;
+    --base-text-size: 0.98rem;
   }
 
   .dark {
@@ -30,6 +32,8 @@
     --accent: #df8d83;
     --accent-soft: #312122;
     --accent-secondary: #83c2ba;
+    --poem-red: #f87171;
+    --button-ink: #111111;
     --gold: #dfb867;
   }
 
@@ -50,7 +54,7 @@
     overflow-x: hidden;
     font-family: var(--font-body);
     font-size: var(--base-text-size);
-    line-height: 1.68;
+    line-height: 1.66;
     background-color: var(--canvas);
     color: var(--ink);
     transition: background-color 200ms ease, color 200ms ease;
@@ -66,7 +70,7 @@
 }
 
 .font-display {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
 }
 
 .font-body {
@@ -78,36 +82,82 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Unified font, unified letter size, justified text, NO blank line between paragraphs (small first-line indent instead) */
+/* Artistic bold section titles with full Romanian diacritic support */
+.section-artistic-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+/* Unified font, unified letter size, justified text with clean hyphenation and first-line indent (no blank lines between paragraphs) */
 .editorial-prose {
   font-family: var(--font-body);
   font-size: var(--base-text-size);
-  line-height: 1.7;
+  line-height: 1.66;
   text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
   hyphens: auto;
   overflow-wrap: break-word;
 }
 
 .editorial-prose p {
-  margin: 0;
-  text-indent: 1.75rem;
+  margin: 0 !important;
+  padding: 0;
+  text-indent: 1.85rem;
+}
+
+.editorial-prose p + p {
+  margin-top: 0 !important;
 }
 
 /* Unified text size inside lists/notes/captions */
 .unified-text {
   font-family: var(--font-body);
   font-size: var(--base-text-size);
-  line-height: 1.68;
+  line-height: 1.64;
+}
+
+/* Justified text helper for card/list explanatory text */
+.text-justify-ro {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Subtle highlight flash when arriving from dictionary link */
+@keyframes targetFlash {
+  0% {
+    background-color: rgba(220, 38, 38, 0.22);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+  }
+  70% {
+    background-color: rgba(220, 38, 38, 0.10);
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.jump-highlight {
+  animation: targetFlash 2.4s ease-out forwards;
+  border-radius: 0.5rem;
 }
 
 /* Classroom projection mode for high distance legibility */
 .projection-mode {
-  --base-text-size: 1.32rem;
+  --base-text-size: 1.28rem;
 }
 
 .projection-mode .editorial-prose {
   font-size: var(--base-text-size);
-  line-height: 1.76;
+  line-height: 1.74;
 }
 
 .projection-mode .projection-scale-sm,
@@ -116,7 +166,7 @@
 }
 
 .projection-mode .projection-scale-title {
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
 }
 
 .projection-mode .projection-container {

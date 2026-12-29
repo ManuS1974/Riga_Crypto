@@ -2,7 +2,8 @@ import { SearchHit } from '../types';
 import { POEM_STANZAS } from './poemData';
 import {
   CONCEPTIA_POEZIE_CONTENT,
-  CRT_LITERAR_CONTENT,
+  CRT_LITERAR_ARG_CONTENT,
+  CRT_LITERAR_GENERAL_CONTENT,
   DICTIONARY_ENTRIES,
   ESEU_STRUCTURE_SECTIONS,
   INCHEIERE_CONTENT,
@@ -31,7 +32,7 @@ export function getSearchIndex(): SearchHit[] {
       id: `poem-${s.number}`,
       section: 'text',
       sectionLabel: 'Poezia',
-      title: `Strofa ${s.number}`,
+      title: `str. ${s.number}`,
       snippet: s.lines.map((l) => l.text).join(' / '),
     });
   }
@@ -47,23 +48,34 @@ export function getSearchIndex(): SearchHit[] {
     });
   });
 
-  // 3. Crt. lit.
-  CRT_LITERAR_CONTENT.generalOverview.forEach((p, idx) => {
+  // 3a. Crt. lit-date generale
+  CRT_LITERAR_GENERAL_CONTENT.overview.forEach((p, idx) => {
     hits.push({
       id: `crt-gen-${idx}`,
-      section: 'crt-lit',
-      sectionLabel: 'Crt. lit.',
-      title: 'Date generale despre modernism',
+      section: 'crt-lit-general',
+      sectionLabel: 'Crt. lit-date generale',
+      title: 'Modernismul poetic — repere teoretice',
       snippet: p,
     });
   });
-  CRT_LITERAR_CONTENT.arguments.forEach((arg) => {
+  CRT_LITERAR_GENERAL_CONTENT.authorities.forEach((a, idx) => {
+    hits.push({
+      id: `crt-auth-${idx}`,
+      section: 'crt-lit-general',
+      sectionLabel: 'Crt. lit-date generale',
+      title: `${a.author} — ${a.work}`,
+      snippet: a.text,
+    });
+  });
+
+  // 3b. Crt. lit-argumente
+  CRT_LITERAR_ARG_CONTENT.arguments.forEach((arg) => {
     hits.push({
       id: `crt-arg-${arg.number}`,
-      section: 'crt-lit',
-      sectionLabel: 'Crt. lit.',
+      section: 'crt-lit-arg',
+      sectionLabel: 'Crt. lit-argumente',
       title: arg.heading,
-      snippet: `${arg.explanation} ${arg.examples.map((e) => `${e.label}: ${e.quote}`).join(' ')}`,
+      snippet: `${arg.explanation} ${arg.increatNote ? `${arg.increatNote.heading}: ${arg.increatNote.text}` : ''} ${arg.examples.map((e) => `${e.label}: ${e.quote}`).join(' ')}`,
     });
   });
 
@@ -73,7 +85,7 @@ export function getSearchIndex(): SearchHit[] {
       id: `str-${seq.roman}`,
       section: 'structura',
       sectionLabel: 'Structura',
-      title: `${seq.roman} — ${seq.label}`,
+      title: `${seq.roman} (${seq.stanzaLabel}) — ${seq.label}`,
       snippet: seq.paragraphs.join(' '),
     });
   });
@@ -110,13 +122,22 @@ export function getSearchIndex(): SearchHit[] {
   });
 
   // 6. Specia
-  SPECIA_CONTENT.paragraphs.forEach((p, idx) => {
+  SPECIA_CONTENT.definitionParagraphs.forEach((p, idx) => {
     hits.push({
-      id: `specia-${idx}`,
+      id: `specia-def-${idx}`,
       section: 'specia',
       sectionLabel: 'Specia',
-      title: 'baladă cultă',
+      title: 'baladă cultă — definiție',
       snippet: p,
+    });
+  });
+  SPECIA_CONTENT.specifics.forEach((sp, idx) => {
+    hits.push({
+      id: `specia-sp-${idx}`,
+      section: 'specia',
+      sectionLabel: 'Specia',
+      title: sp.heading,
+      snippet: `${sp.text} ${sp.quote}`,
     });
   });
 
@@ -175,7 +196,7 @@ export function getSearchIndex(): SearchHit[] {
     });
   });
 
-  // 11. Concepția despre poezie
+  // 11. Concepția despre poezie + Etapele creației
   CONCEPTIA_POEZIE_CONTENT.paragraphs.forEach((p, idx) => {
     hits.push({
       id: `conc-${idx}`,
@@ -183,6 +204,15 @@ export function getSearchIndex(): SearchHit[] {
       sectionLabel: 'Concepția despre poezie',
       title: 'Concepția despre poezie',
       snippet: p,
+    });
+  });
+  CONCEPTIA_POEZIE_CONTENT.stages.forEach((st, idx) => {
+    hits.push({
+      id: `conc-st-${idx}`,
+      section: 'conceptia',
+      sectionLabel: 'Concepția despre poezie',
+      title: `${st.name} (${st.years})`,
+      snippet: `${st.description} Poezii: ${st.poems}`,
     });
   });
   CONCEPTIA_POEZIE_CONTENT.declarations.forEach((d, idx) => {
@@ -217,18 +247,7 @@ export function getSearchIndex(): SearchHit[] {
     });
   });
 
-  // 14. Eseu structurat
-  ESEU_STRUCTURE_SECTIONS.forEach((sec, idx) => {
-    hits.push({
-      id: `eseu-${idx}`,
-      section: 'eseu',
-      sectionLabel: 'Eseu structurat',
-      title: sec.part,
-      snippet: sec.paragraphs.join(' '),
-    });
-  });
-
-  // 15. Încheiere
+  // 14. Încheiere + Eseul structurat
   INCHEIERE_CONTENT.paragraphs.forEach((p, idx) => {
     hits.push({
       id: `inch-${idx}`,
@@ -236,6 +255,15 @@ export function getSearchIndex(): SearchHit[] {
       sectionLabel: 'Încheiere',
       title: 'Încheiere',
       snippet: p,
+    });
+  });
+  ESEU_STRUCTURE_SECTIONS.forEach((sec, idx) => {
+    hits.push({
+      id: `eseu-${idx}`,
+      section: 'incheiere',
+      sectionLabel: 'Încheiere · Eseul structurat',
+      title: sec.part,
+      snippet: sec.paragraphs.join(' '),
     });
   });
 

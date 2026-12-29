@@ -3,7 +3,8 @@ export type SectionId =
   | 'introducere'
   | 'text'
   | 'analiza'
-  | 'crt-lit'
+  | 'crt-lit-general'
+  | 'crt-lit-arg'
   | 'structura'
   | 'titlul'
   | 'tema'
@@ -16,8 +17,14 @@ export type SectionId =
   | 'concepte'
   | 'incheiere'
   | 'dictionar'
-  | 'eseu'
   | 'teste';
+
+export interface NavTarget {
+  section: SectionId;
+  stanza?: number;
+  highlight?: string;
+  key?: number;
+}
 
 export interface PoemStanza {
   number: number;
@@ -50,13 +57,19 @@ export interface FooterPlate {
 export type DictionaryCategory =
   | 'arhaisme și regionalisme'
   | 'elemente din natură'
-  | 'cuv. cu sens figurat';
+  | 'cuv. cu sens figurat'
+  | 'neologisme';
 
 export interface DictionaryEntry {
   term: string;
   category: DictionaryCategory;
   definition: string;
   context?: string;
+  linkTarget: {
+    section: SectionId;
+    stanza?: number;
+    highlight?: string;
+  };
 }
 
 export interface LiteraryConceptEntry {

@@ -95,39 +95,104 @@ export const FOOTER_PLATES: Record<FooterPlate['id'], FooterPlate> = {
 export const INTRODUCERE_CONTENT = {
   title: 'Introducere',
   subtitle: 'Profilul autorului și coordonatele genezei operei',
+  intro:
+    'Dincolo de riguroasa ecuație a matematicianului se ascunde sensibilitatea unui poet fascinat de tainele luminii; câteva repere biografice luminează geneza acestei balade singulare.',
   paragraphs: [
-    'Ion Barbu este pseudonimul literar al lui Dan Barbilian (1895–1961), personalitate unică în cultura română prin îmbinarea rigurozității matematice cu rafinamentul lirismului modern. Născut la Câmpulung-Muscel, fiul unui judecător, și-a desăvârșit studiile la Facultatea de Științe din București, specializându-se apoi în Germania (Göttingen, Berlin, Tübingen). Ca om de știință, s-a afirmat în algebră și geometrie — numele său rămânând legat de spațiile Barbilian.',
-    'Debutul literar s-a produs în anul 1919, în paginile revistei „Sburătorul”, condusă de Eugen Lovinescu, la recomandarea căruia a adoptat pseudonimul după numele bunicului său. În celebrul crez artistic, scriitorul mărturisea unitatea profundă dintre cele două vocații: „Pentru mine, poezia este o prelungire a geometriei, așa că, rămânând poet, n-am părăsit niciodată domeniul divin al geometriei”.',
-    'Monografia fundamentală semnată de Tudor Vianu — „Introducere în poezia lui Ion Barbu” (1935) — a consacrat împărțirea creației lui Ion Barbu în trei etape estetice: etapa parnasiană (1919–1920, lirism obiectiv, mineralizat, forme fixe), etapa baladică și orientală (1921–1925, deschidere narativă, pitoresc balcanic și alegorii inițiatice) și etapa ermetică (concentrată în volumul „Joc secund”, apărut în 1930, caracterizat prin abstracție și esențializare lingvistică).',
-    'Poemul „Riga Crypto și lapona Enigel” a văzut lumina tiparului mai întâi în mai 1924, în primul număr al „Revistei române”, fiind ulterior reluat în volumul programatic „Joc secund” (1930). Anterior tipăririi, textul fusese citit în cadrul cenaclului „Sburătorul”. Încadrat în etapa baladică și orientală, poemul depășește simplitatea epică aparentă, transformând o poveste de dragoste imposibilă într-o alegorie filozofică a cunoașterii.',
+    'Ion Barbu este pseudonimul literar al lui Dan Barbilian (1895–1961), personalitate singulară în cultura română prin îmbinarea rigoarei matematice cu rafinamentul lirismului modern. Născut la Câmpulung-Muscel, fiu al unui judecător, și-a desăvârșit studiile la Facultatea de Științe din București, specializându-se apoi în Germania (Göttingen, Berlin, Tübingen). Ca om de știință, s-a afirmat în algebră și geometrie — numele său rămânând legat de spațiile Barbilian.',
+    'Debutul literar s-a produs în anul 1919, în paginile revistei „Sburătorul”, condusă de Eugen Lovinescu, la recomandarea căruia a adoptat numele bunicului său drept semnătură artistică. În celebrul crez formulat mai târziu, scriitorul mărturisea unitatea profundă dintre cele două vocații: „Pentru mine, poezia este o prelungire a geometriei, așa că, rămânând poet, n-am părăsit niciodată domeniul divin al geometriei”.',
+    'Monografia fundamentală semnată de Tudor Vianu — „Introducere în poezia lui Ion Barbu” (1935) — a consacrat împărțirea operei în trei etape estetice: parnasiană (1919–1920, lirism obiectiv, mineralizat, forme fixe), baladică și orientală (1921–1925, deschidere narativă, pitoresc balcanic și alegorii inițiatice) și ermetică (culminând în volumul „Joc secund”, apărut în 1930, definit prin abstracție și esențializare lingvistică).',
+    'Balada „Riga Crypto și lapona Enigel” a văzut lumina tiparului mai întâi în mai 1924, în primul număr al „Revistei române”, fiind reluată ulterior în volumul programatic „Joc secund” (1930). Anterior tipăririi, textul fusese citit în cadrul cenaclului „Sburătorul”. Încadrat în etapa baladică și orientală, poemul depășește simplitatea epică aparentă, preschimbând o poveste de dragoste imposibilă într-o alegorie filozofică a cunoașterii.',
   ],
   timeline: [
     { year: '1895', label: 'Nașterea lui Dan Barbilian la Câmpulung-Muscel.' },
-    { year: '1919', label: 'Debutul poetic în revista „Sburătorul”, condusă de Eugen Lovinescu.' },
-    { year: '1924', label: 'Publicarea baladei în primul număr al „Revistei române” (luna mai).' },
+    { year: '1919', label: 'Debutul liric în revista „Sburătorul”, condusă de Eugen Lovinescu.' },
+    { year: '1924', label: 'Publicarea operei în primul număr al „Revistei române” (luna mai).' },
     { year: '1930', label: 'Includerea textului în volumul reprezentativ „Joc secund”.' },
     { year: '1961', label: 'Sfârșitul vieții poetului și matematicianului la București.' },
   ],
 };
 
-export const CRT_LITERAR_CONTENT = {
-  title: 'Curentul literar: Modernismul',
-  subtitle: 'Repere generale și argumentarea încadrării estetice a poemului',
-  generalOverview: [
-    'Modernismul românesc interbelic, teoretizat și promovat de Eugen Lovinescu prin cenaclul și revista „Sburătorul”, a urmărit sincronizarea literaturii autohtone cu spiritul european al epocii. Principiile sale esențiale — formulate în jurul noțiunilor de sincronism și mutație a valorilor estetice — presupun citadinizarea și intelectualizarea literaturii, trecerea de la epic la liric, respingerea clișeelor tradiționale ori idilice și valorificarea ambiguității metaforice.',
-    'În poezie, modernismul impune formula poeziei-idee, reflexivă și adesea ermetică, în care limbajul renunță la transparența sentimentală în favoarea sugestiei dense, a muzicalității neconvenționale și a inovației prozodice. Creația „Riga Crypto și lapona Enigel” ilustrează exemplar această orientare, situându-se în etapa baladică și orientală a liricii lui Ion Barbu, marcată de un ermetism moderat.',
+export const CRT_LITERAR_GENERAL_CONTENT = {
+  title: 'Curentul literar — date generale',
+  subtitle: 'Teoria modernismului poetic în lucrări de autoritate',
+  intro:
+    'Sub zodia înnoirii interbelice, modernismul desprinde poezia de confesiunea sentimentală și o îndrumă spre luciditate, sugestie rafinată și armonii inedite.',
+  overview: [
+    'În spațiul românesc, direcția modernistă interbelică a fost teoretizată și susținută de Eugen Lovinescu prin cenaclul și revista „Sburătorul” (începând din 1919). În lucrarea sa capitală, „Istoria literaturii române contemporane” (1926–1929), criticul formulează două principii fundamentale: sincronismul (adaptarea culturii autohtone la ritmul civilizației europene moderne) și mutația valorilor estetice (schimbarea treptată a criteriilor gustului artistic). Pe plan concret, programul urmărește citadinizarea și intelectualizarea literaturii, trecerea de la epic la liric, respingerea clișeelor tradiționale ori idilice și valorificarea sugestiei metaforice.',
+    'La nivel european, poetica modernă a fost sistematizată de romanistul german Hugo Friedrich în studiul de referință „Structura liricii moderne” (1956). El demonstrează că poezia secolului al XX-lea se îndepărtează de confesiunea sentimentală și de imitația fidelă a realității, mizând pe depersonalizare, tensiune intelectuală, disonanță, ambiguitate semantică și libertate imaginativă. Cititorul nu mai primește un mesaj didactic ușor de descifrat, ci este invitat să participe activ la reconstituirea sensurilor.',
   ],
+  authorities: [
+    {
+      author: 'Eugen Lovinescu',
+      work: 'Istoria literaturii române contemporane (1926–1929)',
+      text: 'Stabilește temeiul teoretic al modernismului românesc: sincronizarea cu Occidentul, intelectualizarea emoției, depășirea semănătorismului ori a poporanismului și afirmarea poeziei pure, concentrate asupra esențelor.',
+    },
+    {
+      author: 'Tudor Vianu',
+      work: 'Estetica (1934–1936) · Introducere în poezia lui Ion Barbu (1935)',
+      text: 'Subliniază că lirica modernă cultivă o expresivitate autonomă, în care muzicalitatea cuvântului și simbolul nu mai descriu lumea exterioară, ci o transfigurează într-o ordine spirituală nouă.',
+    },
+    {
+      author: 'George Călinescu',
+      work: 'Principii de estetică (1939) · Istoria literaturii române... (1941)',
+      text: 'Observă că poezia autentică a modernității refuză retorica sentimentală și banalitatea cotidiană, aspirând spre rigoare formală, viziune mitică și corespondențe oculte între imagini.',
+    },
+    {
+      author: 'Hugo Friedrich',
+      work: 'Structura liricii moderne (1956)',
+      text: 'Definește poeticitatea modernă prin trei piloni: tensiunea intelect–imaginație, obscuritatea fertilă (sugestia care stimulează interpretarea) și autonomia limbajului față de obiectul concret.',
+    },
+    {
+      author: 'Matei Călinescu',
+      work: 'Conceptul modern de poezie (1972) · Cinci fețe ale modernității (1987)',
+      text: 'Analizează ruptura estetică dintre tradiție și modernitate, arătând că poetul modern își problematizează propriul meșteșug, cultivă reflexivitatea lucidă și experimentează neîncetat la nivelul formei.',
+    },
+    {
+      author: 'Nicolae Manolescu',
+      work: 'Metamorfozele poeziei (1968) · Istoria critică a literaturii române (2008)',
+      text: 'Evidențiază trecerea de la lirismul confesiv la poezia-idee și la conștiința critică a limbajului, arătând că în spațiul interbelic Ion Barbu reprezintă vârful abstracțiunii și al purității lirice.',
+    },
+  ],
+  traits: [
+    {
+      heading: 'Intelectualizarea și poezia-idee',
+      text: 'Meditația filozofică și problema cunoașterii înlocuiesc confesiunea directă și sentimentalismul ușor.',
+    },
+    {
+      heading: 'Ambiguitatea metaforică și ermetismul',
+      text: 'Metaforele neobișnuite, asocierea contrastantă a termenilor și sintaxa eliptică sporesc densitatea sugestivă.',
+    },
+    {
+      heading: 'Depășirea convențiilor clasice',
+      text: 'Speciile tradiționale sunt reinterpretate ironic, apar antieroul, grotescul și punerea în abis, iar estetica urâtului intră firesc în literatură.',
+    },
+    {
+      heading: 'Înnoirea prozodiei',
+      text: 'Strofele inegale, versul variabil, rima necanonică și rimele interioare se adaptează fidel mișcării ideii.',
+    },
+  ],
+};
+
+export const CRT_LITERAR_ARG_CONTENT = {
+  title: 'Curentul literar — argumente',
+  subtitle: 'Aplicarea trăsăturilor moderniste asupra baladei „Riga Crypto și lapona Enigel”',
+  intro:
+    'În țesătura aparent limpede a cântecului de menestrel pulsează neliniștile modernității; versurile de mai jos dezvăluie felul în care spiritul epocii modelează viziunea, personajele și limbajul.',
   arguments: [
     {
       number: '1',
-      heading: 'Dimensiunea filozofică, alegorică și problematica cunoașterii',
+      heading: 'Dimensiunea filozofică și alegoria cunoașterii',
       explanation:
-        'Spre deosebire de lirica tradițională centrată pe sentimentalism, natură idilică sau pitoresc folcloric, poezia modernistă devine reflexivă și problematizează condiția umană, precum și aspirația către absolut. Povestea iubirii neîmplinite se convertește într-o alegorie filozofică despre incompatibilitatea dintre două principii existențiale aflate în antiteză: instinctul și materia (principiul dionisiac, întruchipat de Crypto) față de rațiune și spirit (principiul apolinic, întruchipat de Enigel).',
+        'Spre deosebire de lirica tradițională centrată pe sentimentalism, natură idilică sau pitoresc folcloric, poezia modernistă devine reflexivă și problematizează condiția umană ori aspirația către absolut. Povestea iubirii neîmplinite se convertește într-o alegorie filozofică despre incompatibilitatea dintre două principii existențiale opuse: instinctul și materia (principiul dionisiac, întruchipat de Crypto) față de rațiune și spirit (principiul apolinic, întruchipat de Enigel).',
+      increatNote: {
+        heading: 'Semnificația „increatului” în viziunea nunții',
+        text: 'Alături de motivul oniric, exegeza subliniază centralitatea motivului nunții raportat la conceptul lui Ion Barbu al „increatului”. Momentul sublim și efemer al nunții simbolizează perfecțiunea pură — echilibrul dintre principiul masculin și cel feminin — cât timp cuplul rămâne în plan ideal, neconsumat. Odată cu nașterea existenței concrete începe degradarea; de aceea, la sfârșitul unei petreceri reale, nuntașul invocă nostalgica amintire a unei uniri imposibile, păstrate în puritatea ei teoretică.',
+      },
       examples: [
         {
           label: 'Antiteza umbră (instinct) – soare (cunoaștere)',
           quote: '„La soare, roata se mărește; / La umbră, numai carnea crește / Și somn e carnea, se dezumflă, / Dar vânt și umbră iar o umflă...”',
-          note: 'Enigel delimitează limpede existența limitată biologic de elevația spirituală.',
+          note: 'Enigel delimitează limpede viața limitată biologic de elevația spirituală.',
         },
         {
           label: 'Aspirația spre cunoașterea solară',
@@ -137,25 +202,25 @@ export const CRT_LITERAR_CONTENT = {
         {
           label: 'Teama de absolut a ființei inferioare',
           quote: '„...dar vezi, de soare, / Visuri sute, de măcel, / Mă despart. [...] Lasă-l, uită-l, Enigel, / În somn fraged și răcoare.”',
-          note: 'Pentru Crypto, absolutul solar nu aduce elevație, ci primejdie de distrugere.',
+          note: 'Pentru Crypto, absolutul solar nu aduce înălțare, ci primejdie de distrugere.',
         },
         {
           label: 'Reflecția filozofică din final',
           quote: '„Că sufletul nu e fântână / Decât la om, fiară bătrână, / Iar la făptură mai firavă / Pahar e gândul, cu otravă...”',
-          note: 'Sentința finală fixează limitele ontologice: cunoașterea este benefică doar omului, nu și făpturilor vegetative.',
+          note: 'Sentința finală fixează limitele ontologice: gândirea este rodnică doar omului, nu și făpturilor vegetative.',
         },
       ],
     },
     {
       number: '2',
-      heading: 'Subminarea convențiilor tradiționale: grotescul, antieroul și „punerea în abis”',
+      heading: 'Grotescul, antieroul și „punerea în abis”',
       explanation:
-        'Modernismul respinge clișeele romantice și folclorice. Deși subintitulată „baladă cultă”, opera răstoarnă orizontul de așteptare al speciei — inclusiv tiparul eminescian din „Luceafărul”, unde ființa superioară era cea masculină. Aici, bărbatul aparține regnului inferior, fără a putea accede la nivelul spiritual al eroinei. În plus, apar estetica urâtului (grotescul), ironia amară și tehnica narativă a povestirii în ramă folosită paradoxal.',
+        'Modernismul respinge clișeele romantice și folclorice. Deși subintitulată „baladă cultă”, opera răstoarnă orizontul de așteptare al speciei — inclusiv tiparul eminescian din „Luceafărul”, unde ființa superioară era cea masculină. Aici, bărbatul aparține regnului inferior, neputând accede la nivelul spiritual al eroinei. În plus, intervin estetica urâtului (grotescul), ironia amară și tehnica narativă a povestirii în ramă folosită paradoxal.',
       examples: [
         {
           label: 'Tehnica „punerii în abis” și caracterul paradoxal',
           quote: '„La spartul nunții, în cămară.” · „Ospățul tău limba mi-a fript-o...” · „Zi-mi de lapona Enigel / Și Crypto, regele-ciupearcă!”',
-          note: 'În cadrul unei nunți reale și vesele, nuntașul solicită un cântec despre o altă „nuntă”, însă eșuată și tragică.',
+          note: 'În cadrul unei petreceri nupțiale reale și vesele, nuntașul solicită cântecul despre o altă „nuntă”, însă eșuată și tragică.',
         },
         {
           label: 'Antieroul și portretul grotesc',
@@ -165,7 +230,7 @@ export const CRT_LITERAR_CONTENT = {
         {
           label: 'Degradarea finală și ironia tragică',
           quote: '„...în pielea-i cheală” · „Ascunsa-i inimă plesnește” · „Venin și roșu untdelemn / Mustesc din funduri de blestem” · „Cu măsălarița-mireasă” · „Cu Laurul-Balaurul”',
-          note: 'Metamorfoza este violentă și grotescă; nebunia îl condamnă la o nuntă parodică alături de plante toxice.',
+          note: 'Metamorfoza este violentă și grotescă; nebunia îl condamnă la o cununie parodică alături de plante toxice.',
         },
         {
           label: 'Cinismul replicii moderne',
@@ -176,9 +241,9 @@ export const CRT_LITERAR_CONTENT = {
     },
     {
       number: '3',
-      heading: 'Limbajul poetic inovator și prozodia necanonică',
+      heading: 'Limbajul inovator și prozodia necanonică',
       explanation:
-        'Discursul lui Ion Barbu cultivă un ermetism moderat, concentrat și polisemantic, îndepărtându-se de vorbirea poetică transparentă. Textul asociază registre lexicale contrastante, propune figuri semantice surprinzătoare și abandonează rigoarea metrică clasică în favoarea unei versificații oscilante, adaptate mișcărilor lăuntrice ale ideii.',
+        'Discursul lui Ion Barbu cultivă un ermetism moderat, concentrat și polisemantic, îndepărtându-se de vorbirea transparentă. Textul asociază registre lexicale contrastante, propune figuri semantice surprinzătoare și abandonează rigoarea metrică clasică în favoarea unei versificații oscilante, adaptate mișcărilor lăuntrice ale ideii.',
       examples: [
         {
           label: 'Metafore geometrice și ermetice (abstracte, circulare și încifrate)',
@@ -188,16 +253,16 @@ export const CRT_LITERAR_CONTENT = {
         {
           label: 'Asocieri metaforice neobișnuite și imagini contrastante',
           quote: '„Azi zi-mi-l stins, încetinel” · „Ca o lamă de blestem / Vorba-n inimă-ai înfipt-o!” · „în somn fraged și răcoare”',
-          note: 'Asocierea unor termeni concreți cu noțiuni abstracte (iar cuvântul „stins” are aici sensul de „spus încet”, cu glas potolit) sporește tensiunea sugestivă a versurilor.',
+          note: 'Alăturarea termenilor concreți cu noțiuni abstracte (iar cuvântul „stins” are aici sensul de „spus încet”, cu glas potolit) sporește tensiunea sugestivă a versurilor.',
         },
         {
           label: 'Amestecul registrelor stilistice',
           quote: 'Arhaisme și regionalisme („rigă”, „puiacă”, „mânătarcă”, „măsălariță”, „beteli cu funtă”, „pre”, „vecinic”) lângă lexic filozofic („suflet”, „carne”, „soarele-nțelept”, „făptură”).',
-          note: 'Contrastele lexicale sporesc expresivitatea alegoriei și individualizează cele două lumi.',
+          note: 'Contrastele lexicale amplifică expresivitatea alegoriei și individualizează cele două lumi.',
         },
         {
           label: 'Prozodia oscilantă și muzicalitatea modernă',
-          quote: '27 de strofe inegale (4–7 versuri: strofa 1 are 4 versuri, strofa 9 are 5, strofa 22 are 6, strofa 15 are 7); rime interioare („Nuntaș fruntaș!”) și versuri scurte expresive („De Enigel”).',
+          quote: '27 de str. inegale (4–7 versuri: str. 1 are 4 versuri, str. 9 are 5, str. 22 are 6, str. 15 are 7); rime interioare („Nuntaș fruntaș!”) și versuri scurte expresive („De Enigel”).',
           note: 'Variația bruscă a măsurii marchează afectiv momente-cheie, precum desprinderea dureroasă a rigăi de laponă.',
         },
       ],
@@ -209,68 +274,71 @@ export const STRUCTURA_CONTENT = {
   title: 'Structura: secvențe și idei poetice',
   subtitle: 'Construcția narativă în ramă și cele cinci tablouri ale baladei',
   intro:
-    'Opera este un text narativ în ramă alcătuit din 27 de strofe inegale, având între 4 și 7 versuri fiecare, cu rimă oscilantă, încrucișată și uneori împerecheată. La nivel compozițional, urmând planurile diegezei, balada cuprinde cinci secvențe principale. Remarcabil este faptul că rama inițială nu mai este reluată la sfârșit: vocea nuntașului și cadrul petrecerii dispar, iar finalul cântecului se confundă cu încheierea întregului poem.',
+    'Opera este un text narativ în ramă alcătuit din 27 de str. inegale, având între 4 și 7 versuri fiecare, cu rimă oscilantă, încrucișată și uneori împerecheată. La nivel compozițional, urmând planurile diegezei, balada cuprinde cinci secvențe principale. Remarcabil este faptul că rama inițială nu mai revine la sfârșit: vocea nuntașului și cadrul petrecerii dispar, iar finalul cântecului se confundă cu încheierea întregului poem.',
   sequences: [
     {
       roman: 'Secvența I',
-      stanzas: 'Strofele 1–4',
+      stanzaLabel: 'str. 1–4',
+      stanzaRange: [1, 4] as [number, number],
       label: 'Rama și „punerea în abis”',
       paragraphs: [
-        'Primele patru strofe fixează atmosfera crepusculară și prezintă protagoniștii cadrului exterior: menestrelul — echivalentul trubadurului medieval, cântăreț chemat să delecteze mesenii — și nuntașul „fruntaș”, care solicită relatarea poveștii: „Zi-mi de lapona Enigel / Și Crypto, regele-ciupearcă!”.',
-        'Solicitarea are loc „la spartul nunții, în cămară”, iar cântecul cerut „stins, încetinel” evocă, în mod paradoxal, în mijlocul unei petreceri nupțiale reale, eșecul unui cuplu simbolic. Se realizează astfel procedeul „punerii în abis”, prin care o nuntă concretă adăpostește amintirea unei uniuni neîmplinite.',
+        'Primele patru str. fixează atmosfera crepusculară și prezintă protagoniștii cadrului exterior: menestrelul — echivalentul trubadurului medieval, cântăreț chemat să delecteze mesenii — și nuntașul „fruntaș”, care solicită relatarea poveștii: „Zi-mi de lapona Enigel / Și Crypto, regele-ciupearcă!”.',
+        'Solicitarea are loc „la spartul nunții, în cămară”, iar cântecul cerut „stins, încetinel” evocă, în mod paradoxal, în mijlocul unei petreceri reale, eșecul unui cuplu simbolic. Se realizează astfel procedeul „punerii în abis”, prin care o ceremonie concretă adăpostește amintirea unei uniuni neîmplinite.',
       ],
     },
     {
       roman: 'Secvența II',
-      stanzas: 'Strofele 5–9',
+      stanzaLabel: 'str. 5–9',
+      stanzaRange: [5, 9] as [number, number],
       label: 'Portretele paralele în antiteză',
       paragraphs: [
-        'Cu strofa a cincea începe balada propriu-zisă, interiorul ramei. Menestrelul conturează succesiv portretele celor doi protagoniști, anticipând prin contrast deznodământul tragic. Craiul Crypto, ironizat prin titlul formal de „rigă”, poartă trăsături grotești și nu beneficiază de autoritatea cuvenită unui suveran: este bârfit de bureți, ocărât de ghioci și toporași, considerat „sterp” și „nărăvaș” fiindcă refuză să înflorească. Ființă a regnului fungilor, el viețuiește în mediul umed al umbrei („în pat de râu”, „la vecinic tron, de rouă parcă”).',
-        'În opoziție, lapona Enigel („mică, liniștită”) aparține lumii umane și caută căldura soarelui în plin proces de transhumanță, călătorind cu renii dinspre nord spre sud. Migrația ei periodică capătă valoarea unui drum inițiatic de maturizare spirituală, de la care eroina nu se va abate.',
+        'Cu str. a cincea începe balada propriu-zisă, interiorul ramei. Menestrelul conturează succesiv portretele celor doi protagoniști, anticipând prin contrast deznodământul tragic. Craiul Crypto, ironizat prin titlul formal de „rigă”, poartă trăsături grotești și nu beneficiază de autoritatea cuvenită unui suveran: este bârfit de bureți, ocărât de ghioci și toporași, considerat „sterp” și „nărăvaș” fiindcă refuză să înflorească. Ființă a regnului fungilor, el viețuiește în mediul umed al umbrei („în pat de râu”, „la vecinic tron, de rouă parcă”).',
+        'În opoziție, lapona Enigel („mică, liniștită”) aparține lumii umane și caută căldura astrului diurn în plin proces de transhumanță, călătorind cu renii dinspre nord spre sud. Migrația ei periodică capătă valoarea unui drum inițiatic de maturizare spirituală, de la care eroina nu se va abate.',
       ],
     },
     {
       roman: 'Tabloul III',
-      stanzas: 'Strofele 10–20',
+      stanzaLabel: 'str. 10–20',
+      stanzaRange: [10, 20] as [number, number],
       label: 'Visul laponei, dialogul și proba ispitelor',
       paragraphs: [
         'Cel mai amplu tablou al poemului plasează întâlnirea și dialogul dramatic al celor două ființe în plan oniric: poposind în poiana rigăi, Enigel adoarme („Lin adormi, torcând verdeață”). Întâlnirea devine un joc al ispitelor și al refuzului. Chemarea repetată („Enigel, Enigel”), însoțită de dulceață și fragi, exprimă dorința de autodepășire a lui Crypto. A „culege” ciuperca simbolizează atracția spre lumea caldă a sentimentelor, dar totodată renunțarea laponei la propriul drum solar.',
-        'Răspunsul laponei se întemeiază pe înțelepciune și prudență: ea își mărturisește aspirația neabătută către „soarele-nțelept”, metaforă a cunoașterii obiective. În antiteză, riga respinge ideea „coacerii” — care pentru o criptogamă înseamnă pieire — și se teme de astrul incandescent („Visuri sute, de măcel”). Cântecul culminează cu distincția limpede trasată de Enigel: „roata albă” reprezintă conștiința în expansiune sub lumină, pe când umbra hrănește doar existența biologică, trecătoare („carnea”).',
+        'Răspunsul fetei se întemeiază pe înțelepciune și prudență: ea își mărturisește aspirația neabătută către „soarele-nțelept”, metaforă a cunoașterii obiective. În antiteză, suveranul poienii respinge ideea „coacerii” — care pentru o criptogamă înseamnă pieire — și se teme de astrul incandescent („Visuri sute, de măcel”). Cântecul culminează cu distincția limpede trasată de Enigel: „roata albă” reprezintă conștiința în expansiune sub lumină, pe când umbra hrănește doar existența biologică, trecătoare („carnea”).',
       ],
     },
     {
       roman: 'Secvența IV',
-      stanzas: 'Strofele 21–23',
+      stanzaLabel: 'str. 21–23',
+      stanzaRange: [21, 23] as [number, number],
       label: 'Lumina la zenit și neputința retragerii',
       paragraphs: [
-        'Revenită exclusiv în vocea menestrelului, această secvență înregistrează clipa fatală. Distras de prezența laponei, Crypto a rămas prea mult sub puterea luminii solare. Timpul nu mai îngăduie amânare, iar soarele se află acum la zenit („Svârlit în sus, ca un inel”).',
-        'Naratorul manifestă empatie sinceră față de sacrificiul involuntar al ciupercii („Lumina iute cum să-i placă?”), iar Enigel îl compătimește („Plângi, preacuminte Enigel!”). Încercarea de retragere spre „partea umbrei moi” este însă tardivă: razele fierbinți se oglindesc „de zece ori, fără sfială” în „pielea-i cheală”, declanșând dezagregarea.',
+        'Revenită exclusiv în vocea naratorului, această parte înregistrează clipa fatală. Distras de prezența laponei, Crypto a rămas prea mult sub puterea razelor diurne. Timpul nu mai îngăduie amânare, iar soarele se află acum la zenit („Svârlit în sus, ca un inel”).',
+        'Menestrelul manifestă empatie sinceră față de sacrificiul involuntar al ciupercii („Lumina iute cum să-i placă?”), iar Enigel îl compătimește („Plângi, preacuminte Enigel!”). Încercarea de retragere spre „partea umbrei moi” este însă tardivă: razele fierbinți se oglindesc „de zece ori, fără sfială” în „pielea-i cheală”, declanșând dezagregarea.',
       ],
     },
     {
       roman: 'Tabloul final (V)',
-      stanzas: 'Strofele 24–27',
+      stanzaLabel: 'str. 24–27',
+      stanzaRange: [24, 27] as [number, number],
       label: 'Metamorfoza tragică și nunta parodică',
       paragraphs: [
-        'Ultimele patru strofe confirmă temerile exprimate anterior de Crypto. Contactul prelungit cu soarele îi aduce pieirea ființei comestibile („Ascunsa-i inimă plesnește”), sucul dulce se înăcrește, iar din interior mustește otrava. Metamorfoza într-o ciupercă toxică și pierderea minții reprezintă o moarte simbolică.',
-        'Împărăția vegetală ia forma unei caricaturi: lipsit de unirea visată cu lapona „preacuminte”, craiul rătăcește „cu altă față, mai crăiască”, sortit unei nunți parodice cu măsălarița — plantă toxică — în tovărășia „Laurului-Balaurul”. Poemul capătă sensul unei legende etiologice fantastice despre originea ciupercilor otrăvitoare și despre asumarea consecințelor propriilor aspirații. În timp ce Crypto decade neîntrerupt, tenacitatea și demnitatea laponei rămân repere morale exemplare.',
+        'Ultimele patru str. confirmă temerile exprimate anterior de Crypto. Contactul prelungit cu soarele îi aduce pieirea ființei comestibile („Ascunsa-i inimă plesnește”), sucul dulce se înăcrește, iar din interior mustește otrava. Metamorfoza într-o ciupercă toxică și pierderea minții reprezintă o moarte simbolică.',
+        'Împărăția vegetală ia forma unei caricaturi: lipsit de unirea visată cu lapona „preacuminte”, craiul rătăcește „cu altă față, mai crăiască”, sortit unei nunți parodice cu măsălarița — plantă toxică — în tovărășia „Laurului-Balaurul”. Poemul capătă sensul unei legende etiologice fantastice despre originea ciupercilor otrăvitoare și despre asumarea consecințelor propriilor aspirații. În timp ce Crypto decade neîntrerupt, tenacitatea și demnitatea fetei rămân repere morale exemplare.',
       ],
     },
   ],
-  increatNote: {
-    heading: 'Semnificația „increatului” în viziunea nunții',
-    text: 'Alături de motivul oniric, critica subliniază centralitatea motivului nunții raportat la conceptul lui Ion Barbu al „increatului”. Momentul sublim și efemer al nunții simbolizează perfecțiunea pură — echilibrul dintre principiul masculin și cel feminin — cât timp cuplul rămâne în plan ideal, neconsumat. Odată cu nașterea reală a existenței concrete începe degradarea; de aceea, la sfârșitul unei petreceri reale, nuntașul invocă nostalgica amintire a unei nunți imposibile, păstrate în puritatea ei teoretică.',
-  },
 };
 
 export const TITLUL_CONTENT = {
   title: 'Titlul',
   subtitle: 'Rezonanțe literare, ironie arhaică și anticipare tematică',
+  intro:
+    'Încă din pragul operei, două nume stranii deschid o fereastră către o lume de contraste, prevestind o întâlnire sortită neîmplinirii.',
   paragraphs: [
-    'Titlul „Riga Crypto și lapona Enigel” trezește rezonanțe stranii, fiind un intertext literar subtil prin evocarea altor cupluri din literatura universală, precum „Tristan și Isolda”¹ sau „Romeo și Julieta”². Prin această alăturare a două nume proprii, poemul avertizează încă din prag asupra dimensiunii sale narative și asupra conflictului erotic ce va fi desfășurat în cântecul menestrelului.',
-    'Originalitatea izbitoare constă în asocierea paradoxală dintre un personaj personificat al regnului vegetal inferior și o ființă umană venită din tărâmurile înghețate ale nordului. Cuvântul arhaic „rigă” (împrumutat din vechea limbă română cu sensul de „rege, suveran”) primește o nuanță ironică și parodică atunci când desemnează un stăpân al bureților lipsit de autoritate.',
-    'Substantivul „Crypto” trimite pe plan denotativ la termenul botanic „criptogame” (plante inferioare fără flori, dintre care fac parte și ciupercile), iar pe plan conotativ la ideea de taină, ascundere și interioritate închisă (în corelație cu sintagma „inimă ascunsă”). În schimb, numele „Enigel” — creație lexicală a lui Ion Barbu inspirată, potrivit exegezelor ulterioare, din limba suedeză — semnifică „înger, îngeresc”, sugerând puritatea, elevația spirituală și orientarea luminoasă.',
-    'Prin întreaga sa alcătuire, titlul fixează tema centrală a poemului: incompatibilitatea radicală dintre două lumi opuse și imposibilitatea „nuntirii” lor, cauzată de aspirații și destine ireconciliabile.',
+    'Alăturarea „Riga Crypto și lapona Enigel” trezește rezonanțe stranii, fiind un intertext literar subtil prin evocarea altor perechi celebre din literatura universală, precum „Tristan și Isolda”¹ sau „Romeo și Julieta”². Prin această asociere a două nume proprii, poemul avertizează asupra dimensiunii narative și asupra conflictului erotic desfășurat în cântecul menestrelului.',
+    'Originalitatea izbitoare constă în îmbinarea paradoxală dintre un personaj personificat al regnului vegetal inferior și o ființă umană venită din tărâmurile înghețate ale nordului. Cuvântul arhaic „rigă” (împrumutat din vechea limbă română cu sensul de „rege, suveran”) primește o nuanță ironică și parodică atunci când desemnează un stăpân al bureților lipsit de autoritate.',
+    'Substantivul „Crypto” trimite pe plan denotativ la termenul botanic „criptogame” (plante inferioare fără flori, dintre care fac parte și ciupercile), iar pe plan conotativ la ideea de taină, ascundere și interioritate închisă (în corelație cu sintagma „inimă ascunsă”). În schimb, „Enigel” — creație lexicală a lui Ion Barbu inspirată, potrivit exegezelor ulterioare, din limba suedeză — semnifică „înger, îngeresc”, sugerând puritatea, elevația spirituală și orientarea luminoasă.',
+    'Prin întreaga sa alcătuire, formula titulară fixează nucleul tematic al operei: incompatibilitatea radicală dintre două lumi opuse și imposibilitatea „nuntirii” lor, cauzată de aspirații și destine ireconciliabile.',
   ],
   footnotes: [
     {
@@ -287,15 +355,17 @@ export const TITLUL_CONTENT = {
 export const TEMA_CONTENT = {
   title: 'Tema literară',
   subtitle: 'Iubirea imposibilă și problematica cunoașterii absolute',
+  intro:
+    'Dincolo de vraja unei iubiri refuzate, balada înalță o întrebare veche cât omul: cât de departe poate urca o făptură spre lumina cunoașterii fără a se pierde pe sine?',
   paragraphs: [
-    'Tema centrală a baladei „Riga Crypto și lapona Enigel” o constituie iubirea imposibilă dintre două ființe aparținând unor lumi și regnuri incompatibile — omul (Enigel) și planta personificată (Crypto). În plan profund, însă, această poveste erotică eșuată devine o alegorie filozofică despre problematica cunoașterii și aspirația ființei umane către absolut.',
-    'Spre deosebire de viziunea romantică din „Luceafărul” eminescian, unde incompatibilitatea separa geniul nemuritor de fata de împărat, Ion Barbu răstoarnă perspectivele: de această dată, ființa masculină aparține regnului inferior, teluric și instinctual, lipsit de puterea de a se înălța la nivelul rațiunii. Astfel, tema operei nu mai este doar suferința erotică, ci și asumarea lucidă a propriilor limite ontologice.',
+    'Tema centrală o constituie iubirea imposibilă dintre două ființe aparținând unor lumi și regnuri incompatibile — omul (Enigel) și planta personificată (Crypto). În plan profund, însă, această istorie eșuată devine o alegorie despre problematica cunoașterii și aspirația spiritului către absolut.',
+    'Spre deosebire de viziunea romantică din „Luceafărul” eminescian, unde incompatibilitatea separa geniul nemuritor de fata de împărat, Ion Barbu răstoarnă perspectivele: de această dată, ființa masculină aparține regnului inferior, teluric și instinctual, lipsit de puterea de a se înălța la nivelul rațiunii. Astfel, opera nu evocă doar suferința sentimentală, ci și asumarea lucidă a propriilor limite ontologice.',
   ],
   axes: [
     {
       heading: 'Iubirea imposibilă (incompatibilitatea celor două regnuri)',
       quote: '„— Enigel, Enigel, / Ți-am adus dulceață, iacă.” · „— Rigă spân, de la sân, / Mulțumesc dumitale.”',
-      explanation: 'Întâlnirea dintre Crypto și Enigel se desfășoară numai în spațiul visului, fiind imposibilă în plan real. Chemările repetate ale ciupercii simbolizează încercarea de a atrage ființa umană într-o existență senzorială și umbroasă, însă lapona refuză cu blândețe și fermitate, înțelegând că o asemenea unire ar abate-o de la propria menire.',
+      explanation: 'Întâlnirea dintre Crypto și Enigel se desfășoară numai în spațiul visului, fiind irealizabilă în plan real. Chemările repetate ale ciupercii simbolizează încercarea de a atrage ființa umană într-o existență senzorială și umbroasă, însă lapona refuză cu blândețe și fermitate, înțelegând că o asemenea unire ar abate-o de la propria menire.',
     },
     {
       heading: 'Cunoașterea superioară și aspirația spre absolut',
@@ -312,17 +382,43 @@ export const TEMA_CONTENT = {
 
 export const SPECIA_CONTENT = {
   title: 'Specia literară: baladă cultă',
-  subtitle: 'De ce aparține poemul acestei specii și cum o modernizează',
-  paragraphs: [
-    'Încadrat în categoria textelor narative în versuri cu autor cunoscut, „Riga Crypto și lapona Enigel” reprezintă o baladă cultă. Specia este recunoscută prin caracterul său fabulativ, existența unui fir epic limpede, prezența personajelor implicate într-o aventură și inserarea elementelor de figurație naturală (plante personificate, peisaje polare și silvestre).',
-    'Totodată, textul împrumută tiparul unei legende etiologice fantastice, propunând o explicație poetică pentru apariția ciupercilor otrăvitoare din cele comestibile: metamorfoza este o pedeapsă declanșată de îndrăzneala nemăsurată de a aspira la o condiție superioară, inaccesibilă propriului regn.',
-    'Deși rădăcinile sale trimit către literatura populară tradițională și către cântecul bătrânesc rostit de un menestrel, balada lui Ion Barbu își transcende modelul prin profunzime filozofică și inovație formală. Ea valorifică o structură modernă de „Luceafăr întors”: dacă în poemul romantic ființa superioară masculină nu se poate coborî durabil la condiția terestră, aici ființa inferioară masculină nu izbutește să se ridice la înălțimea spirituală a laponei. Prin această sinteză dintre epica tradițională și ideea modernistă, specia dobândește un statut exemplar în literatura interbelică.',
+  intro:
+    'Veche precum cântecele spuse la ceas de taină, balada primește în mâinile lui Ion Barbu o strălucire nouă, unind farmecul poveștii cu rigoarea reflecției moderne.',
+  definitionHeading: 'Definiția baladei (în general)',
+  definitionParagraphs: [
+    'Balada este o specie literară narativă în versuri, cu rădăcini adânci în creația folclorică (cântecul bătrânesc), preluată ulterior de scriitori în literatura cultă. Ea îmbină epicul — o întâmplare memorabilă, adesea fabulativă sau legendară, cu personaje implicate într-un conflict tensionat — cu resursele liricului și ale dramaticului (atmosferă sugestivă, dialog, muzicalitate).',
+    'În forma sa clasică ori populară, balada înfățișează eroi excepționali confruntați cu încercări ale destinului, adesea într-un cadru natural expresiv, păstrând o morală subtilă ori o emoție durabilă.',
+  ],
+  specificsHeading: 'Specificul baladei „Riga Crypto și lapona Enigel” — argumente',
+  specifics: [
+    {
+      heading: '1. Caracterul narativ-fabulativ și construcția în ramă',
+      text: 'Textul aparține autorului cunoscut Ion Barbu și dezvoltă un fir epic limpede, așezat în interiorul unei rame care evocă atmosfera petrecerii nupțiale. Menestrelul, invitat de nuntașul „fruntaș” să rostească o poveste veche, devine vocea care mediază întâmplarea și îi conferă aură legendară.',
+      quote: '„Zi-mi de lapona Enigel / Și Crypto, regele-ciupearcă!” · „Azi zi-mi-l stins, încetinel, / La spartul nunții, în cămară.”',
+    },
+    {
+      heading: '2. Personajele, dialogul dramatic și conflictul',
+      text: 'Personajele sunt implicate într-o confruntare ireconciliabilă: regele-ciupercă Crypto întruchipează lumea umedă și instinctuală a umbrei, iar lapona Enigel reprezintă conștiința umană atrasă de lumina solară. Întâlnirea lor din vis se desfășoară prin replici alternate cu tensiune baladescă, culminând cu refuzul ferm al fetei.',
+      quote: '„— Enigel, Enigel, / Scade noaptea, ies lumine, / Dacă pleci să culegi, / Începi, rogu-te, cu mine.” · „— Rigă Crypto, rigă Crypto, / Ca o lamă de blestem / Vorba-n inimă-ai înfipt-o!”',
+    },
+    {
+      heading: '3. Figurația naturală și dimensiunea de legendă etiologică fantastică',
+      text: 'Balada valorifică o bogată figurație naturală — plante personificate, peisaje polare și poieni silvestre —, împrumutând totodată tiparul unei legende etiologice fantastice. Ea oferă o explicație poetică apariției ciupercilor otrăvitoare din cele comestibile: metamorfoza devine pedeapsa declanșată de îndrăzneala nemăsurată de a aspira la o condiție superioară, inaccesibilă propriului regn.',
+      quote: '„Și răi ghioci și toporași / Din gropi ieșeau să-l ocărască” · „Venin și roșu untdelemn / Mustesc din funduri de blestem”',
+    },
+    {
+      heading: '4. Modernizarea speciei: un „Luceafăr întors”',
+      text: 'Deși își trage rădăcinile din cântecul epic tradițional, creația lui Ion Barbu își transcende modelul prin profunzime filozofică și inovație formală. Ea răstoarnă tiparul romantic eminescian: dacă în „Luceafărul” ființa superioară masculină nu se putea coborî durabil la condiția terestră, aici ființa inferioară masculină nu izbutește să se ridice la înălțimea spirituală a laponei. Sintetizând epica veche, ironia amară și strofele variabile, opera dobândește un statut exemplar în literatura interbelică.',
+      quote: '„Că sufletul nu e fântână / Decât la om, fiară bătrână, / Iar la făptură mai firavă / Pahar e gândul, cu otravă”',
+    },
   ],
 };
 
 export const LIMBAJ_CONTENT = {
   title: 'Limbaj artistic',
   subtitle: 'Simboluri, figuri de stil semantice, motive literare și elemente de prozodie',
+  intro:
+    'Cuvântul lui Ion Barbu nu povestește doar, ci sculptează în lumină și sunet: simboluri dense, figuri surprinzătoare și ritmuri schimbătoare dau glas confruntării dintre umbră și soare.',
   categories: [
     {
       heading: 'Simboluri centrale',
@@ -394,8 +490,8 @@ export const LIMBAJ_CONTENT = {
         },
         {
           name: 'Oximoronul',
-          quote: '„lămpi de gheață” · „Crai Crypto, inimă ascunsă” · „nebunul rigă”',
-          interpretation: 'Prin asocierea unor termeni contradictorii, oximoronul amplifică tensiunea lăuntrică a poemului. „Lămpi de gheață” reunește ideea de lumină călăuzitoare cu răceala polară, sugerând că idealul intelectual cere luciditate și rigoare rece. Formulele „crai” cu „inimă ascunsă” și „nebunul rigă” subliniază prăpastia dintre titlul măreț și realitatea jalnică a personajului.',
+          quote: '„lămpi de gheață”',
+          interpretation: 'Această alăturare neașteptată dintre doi termeni contradictorii — „lămpi” (sursă de lumină, căldură și veghe) și „gheață” (frig absolut, încremenire și opacitate) — creează o imagine de o rară intensitate poetică. Ea evocă simultan luminile polare strălucitoare, dar lipsite de dogoare, și natura paradoxală a aspirației laponei: idealul intelectual către care năzuiește Enigel presupune o luciditate tăioasă, o puritate cristalină și o disciplină rece a spiritului, departe de căldura senzorială și comodă a umbrei. În contrast cu întunericul cald al pădurii lui Crypto, „lămpile de gheață” devin emblema unui ținut aspru, unde singurul vis luminos care se poate naște este dorul neabătut de soare și cunoaștere.',
         },
         {
           name: 'Metonimia',
@@ -449,7 +545,7 @@ export const LIMBAJ_CONTENT = {
         },
         {
           name: 'Versificație variabilă',
-          quote: 'Strofe de 4, 5, 6 sau 7 versuri; rime încrucișate, împerecheate și rime interioare („Nuntaș fruntaș!”, „sân / spân / bătrân”).',
+          quote: 'Str. de 4, 5, 6 sau 7 versuri; rime încrucișate, împerecheate și rime interioare („Nuntaș fruntaș!”, „sân / spân / bătrân”).',
           interpretation: 'Renunțarea la tiparul fix al catrenului permite versului să urmeze fidel mișcarea afectivă și dramatică a poveștii. Rupturile bruște de ritm și măsură — precum versul izolat „De Enigel” — adâncesc emoția și sugerează grafic și sonor fisura iremediabilă dintre cei doi protagoniști.',
         },
       ],
@@ -637,12 +733,37 @@ export const RECURENTA_CONTENT = {
 
 export const CONCEPTIA_POEZIE_CONTENT = {
   title: 'Concepția despre poezie',
-  subtitle: 'Viziunea estetică a lui Ion Barbu și legătura profundă dintre poezie și matematică',
+  subtitle: 'Viziunea estetică a lui Ion Barbu, etapele creației și legătura dintre poezie și matematică',
+  intro:
+    'Asemeni unui geometru care desenează în cerul pur al ideilor, Ion Barbu vede poezia ca pe o oglindă limpede a spiritului, unde lumea trecătoare se preschimbă în armonie durabilă.',
   paragraphs: [
-    'Pentru Ion Barbu (Dan Barbilian), poezia nu constituie un jurnal al emoțiilor cotidiene ori o simplă imitație pitorească a realității. Dimpotrivă, ea este un act lucid de cunoaștere intelectuală, o disciplină riguroasă menită să esențializeze lumea sensibilă și să extragă din ea structuri pure, eterne.',
-    'În celebra sa mărturisire despre înrudirea dintre lirică și știință, autorul definea poezia drept o formă superioară de geometrie: așa cum geometria cercetează spații și raporturi abstracte dincolo de aparențele imediate, cuvântul poetic construiește un univers paralel, ordonat după legi interioare de echilibru și simbol.',
-    'În volumul „Joc secund” (1930) — în special în poezia-manifest cu același titlu — Ion Barbu fixează conceptul de „joc secund”: lumea concretă, trecătoare, este filtrată și reflectată într-o oglindă superioară a spiritului, unde capătă puritate și sens absolut. Poezia devine astfel o „oglindire” esențializată, eliberată de balastul sentimental și anecdotic.',
-    'Deși „Riga Crypto și lapona Enigel” păstrează aparența narativă a unei balade culte, concepția lui Ion Barbu se vede limpede: întâmplarea este geometric structurată în antiteze precise (nord/sud, umbră/soare, materie/spirit), astrul solar devine un cerc ori un inel perfect, iar finalul formulează o lege despre cunoaștere accesibilă doar conștiinței omenești.',
+    'Opera lui Ion Barbu (Dan Barbilian) nu constituie un jurnal al emoțiilor cotidiene ori o simplă imitație pitorească a realității. Dimpotrivă, ea este o disciplină severă menită să esențializeze lumea sensibilă și să extragă structuri pure, durabile.',
+    'În celebra sa mărturisire despre înrudirea dintre lirică și știință, autorul definea poezia drept o formă superioară de geometrie: așa cum aceasta cercetează spații și raporturi abstracte dincolo de aparențele imediate, cuvântul artistic construiește un univers paralel, ordonat după legi proprii.',
+    'În volumul „Joc secund” (1930) — în special în arta poetică omonimă — scriitorul fixează noțiunea de „joc secund”: lumea concretă, trecătoare, este filtrată și reflectată într-o oglindă superioară a spiritului, unde capătă puritate și sens absolut. Astfel, creația devine o reflectare esențializată, eliberată de balastul sentimental și anecdotic.',
+    'Deși „Riga Crypto și lapona Enigel” păstrează aparența narativă a unei balade culte, această concepție se vede limpede: întâmplarea este structurată în antiteze precise (nord/sud, umbră/soare, materie/spirit), astrul diurn devine un cerc ori un inel perfect, iar finalul formulează o lege despre cunoaștere accesibilă doar conștiinței omenești.',
+  ],
+  stages: [
+    {
+      name: 'Etapa parnasiană',
+      years: '1919–1920',
+      description:
+        'Stabilită de Tudor Vianu în „Introducere în poezia lui Ion Barbu” (1935), această primă perioadă (numită și etapa „Sburătorului”) se remarcă prin lirism obiectiv, impersonal și contemplativ, forme fixe (în special sonetul), ton solemn și imagini ale forței cosmice ori minerale.',
+      poems: '„Lava”, „Munții”, „Copacul”, „Banchizele”, „Panteism”, „Pythagora”',
+    },
+    {
+      name: 'Etapa baladică și orientală',
+      years: '1921–1925',
+      description:
+        'Poezia se deschide către epic, pitoresc balcanic, mister folcloric și alegorie inițiatică. Lirismul se îmbină armonios cu narațiunea în versuri și cu ironia fină, pregătind saltul către abstracția pură.',
+      poems: '„După melci” (1921), „Riga Crypto și lapona Enigel” (1924), „Domnișoara Hus”, „Isarlâk”, „Nastratin Hogea la Isarlâk”',
+    },
+    {
+      name: 'Etapa ermetică',
+      years: '1925–1930 (vol. „Joc secund”)',
+      description:
+        'Marchează apogeul concentrației expresive: sintaxă eliptică, limbaj cifrat, abstracțiune filozofică și aspirație spre poezia pură. Realitatea concretă este transfigurată în simboluri absolute ale spiritului.',
+      poems: '„Joc secund” („Din ceas, dedus...”), „Oul dogmatic”, „Timbru”, „Ritmuri pentru nunțile necesare”, „Uvedenrode”',
+    },
   ],
   declarations: [
     {
@@ -661,15 +782,15 @@ export const CONCEPTIA_POEZIE_CONTENT = {
   pillars: [
     {
       heading: 'Rigoarea matematică a formei',
-      text: 'Chiar când strofele variază ca număr de versuri, compoziția păstrează o arhitectură lucidă: simetrii calculate, relații ferme de opoziție și o economie expresivă lipsită de prisos.',
+      text: 'Chiar când str. variază ca număr de versuri, compoziția păstrează o arhitectură lucidă: simetrii calculate, relații ferme de opoziție și economie expresivă.',
     },
     {
       heading: 'Esențializarea și ermetismul',
-      text: 'Poetul comprimă idei complexe în metafore concentrate („roata albă”, „sufletul-fântână”, „taler scump”), cerând cititorului o lectură activă, atentă și reflexivă.',
+      text: 'Autorul comprimă idei complexe în metafore dense („roata albă”, „sufletul-fântână”, „taler scump”), cerând cititorului o lectură atentă și reflexivă.',
     },
     {
       heading: 'Cunoașterea prin simbol',
-      text: 'Poezia autentică nu explică didactic realitatea, ci o revelează prin corespondențe ascunse — ceea ce George Călinescu a numit „pitagorism poetic”.',
+      text: 'Arta autentică nu explică didactic realitatea, ci o revelează prin corespondențe ascunse — ceea ce George Călinescu a numit „pitagorism poetic”.',
     },
   ],
 };
@@ -784,7 +905,9 @@ export const LITERARY_CONCEPTS: LiteraryConceptEntry[] = [
 
 export const INCHEIERE_CONTENT = {
   title: 'Încheiere',
-  subtitle: 'Sinteza valorii estetice și filozofice a operei',
+  subtitle: 'Sinteza valorii estetice și filozofice a operei · Eseul structurat',
+  intro:
+    'Când cântecul menestrelului se stinge, rămâne ecoul unei întrebări despre demnitate, măsură și lumină; aceste rânduri adună esența operei și deschid drumul către construcția eseului.',
   paragraphs: [
     '„Riga Crypto și lapona Enigel” rămâne una dintre cele mai originale creații ale literaturii române interbelice, realizând o sinteză desăvârșită între rădăcinile baladei tradiționale și profunzimea filozofică a modernismului. Aparent simplu în alcătuirea epică, poemul deschide un amplu spațiu de reflecție asupra cunoașterii, iubirii și asumării propriei condiții.',
     'Prin rigoarea construcției în ramă, densitatea simbolurilor solare și vegetale, amestecul inovator al registrelor lexicale și rafinamentul prozodic, Ion Barbu dovedește că rigoarea geometrică a spiritului poate da naștere unei muzicalități poetice inconfundabile. Eșecul tragic al rigăi Crypto și statornicia luminoasă a laponei Enigel alcătuiesc împreună o lecție perenă despre echilibrul dintre aspirație și limită.',
@@ -856,8 +979,8 @@ export const ESEU_STRUCTURE_SECTIONS = [
     pointsBadge: '6 puncte',
     pointsLabel: 'tema iubirii imposibile și a cunoașterii',
     paragraphs: [
-      'Prima imagine / idee poetică: Visul polar și aspirația spre „soarele-nțelept” (strofele 17–20). Aflată în transhumanță, Enigel își mărturisește idealul spiritual prin metafore geometrice și reflexive: „Greu taler scump cu margini verzi / De aur” și „roata albă mi-e stăpână, / Ce zace-n sufletul-fântână”. Distincția „La soare, roata se mărește; / La umbră, numai carnea crește” sintetizează tema incompatibilității dintre evoluția spirituală și stagnarea pur biologică.',
-      'A doua imagine / idee poetică: Metamorfoza rigăi Crypto sub soarele la zenit (strofele 23–27). Incapabil să suporte oglindirea astrală („De zece ori, fără sfială, / Se oglindi în pielea-i cheală”), sucul dulce al ciupercii se transformă în venin, iar inima îi plesnește. Pierderea minții și nunta parodică alături de „măsălarița-mireasă” și „Laurul-Balaurul” demonstrează tragic că încălcarea limitelor propriului regn conduce la autodistrugere.',
+      'Prima imagine / idee poetică: Visul polar și aspirația spre „soarele-nțelept” (str. 17–20). Aflată în transhumanță, Enigel își mărturisește idealul spiritual prin metafore geometrice și reflexive: „Greu taler scump cu margini verzi / De aur” și „roata albă mi-e stăpână, / Ce zace-n sufletul-fântână”. Distincția „La soare, roata se mărește; / La umbră, numai carnea crește” sintetizează tema incompatibilității dintre evoluția spirituală și stagnarea pur biologică.',
+      'A doua imagine / idee poetică: Metamorfoza rigăi Crypto sub soarele la zenit (str. 23–27). Incapabil să suporte oglindirea astrală („De zece ori, fără sfială, / Se oglindi în pielea-i cheală”), sucul dulce al ciupercii se transformă în venin, iar inima îi plesnește. Pierderea minții și nunta parodică alături de „măsălarița-mireasă” și „Laurul-Balaurul” demonstrează tragic că încălcarea limitelor propriului regn conduce la autodistrugere.',
     ],
   },
   {
@@ -866,7 +989,7 @@ export const ESEU_STRUCTURE_SECTIONS = [
     pointsLabel: 'titlu · construcție în ramă · opoziții · limbaj și prozodie',
     paragraphs: [
       'Elementul 1: Titlul și relațiile de opoziție. Titlul „Riga Crypto și lapona Enigel” amintește de cuplurile celebre din literatura universală, dar alătură paradoxal o ființă vegetală ironizată arhaic („rigă”, trimițând prin „Crypto” la criptogame și taină) și o prezență umană angelică (numele „Enigel” sugerând în suedeză „înger”). Întreaga construcție funcționează pe simetrii și antiteze: nord/sud, gheață/humă, soare/umbră, suflet/carne.',
-      'Elementul 2: Structura în ramă, limbajul inovator și prozodia. Textul se organizează ca o povestire în ramă (strofele 1–4 introduc menestrelul și nuntașul prin tehnica „punerii în abis”, însă rama nu se mai închide la final), împărțită în cinci secvențe. La nivelul expresivității, se îmbină arhaismele/regionalismele („puiacă”, „mânătarcă”, „beteli cu funtă”) cu lexicul filozofic, iar strofele inegale (4–7 versuri), rima oscilantă și versul scurt „De Enigel” creează o muzicalitate modernă, profund sugestivă.',
+      'Elementul 2: Structura în ramă, limbajul inovator și prozodia. Textul se organizează ca o povestire în ramă (str. 1–4 introduc menestrelul și nuntașul prin tehnica „punerii în abis”, însă rama nu se mai închide la final), împărțită în cinci secvențe. La nivelul expresivității, se îmbină arhaismele/regionalismele („puiacă”, „mânătarcă”, „beteli cu funtă”) cu lexicul filozofic, iar str. inegale (4–7 versuri), rima oscilantă și versul scurt „De Enigel” creează o muzicalitate modernă, profund sugestivă.',
     ],
   },
   {
@@ -885,102 +1008,119 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     category: 'arhaisme și regionalisme',
     definition: 'A zăbovi, a sta pe loc, a aștepta; în poem sugerează scurgerea implacabilă a timpului.',
     context: '„Dar timpul, vezi, nu adăsta” (str. 21).',
+    linkTarget: { section: 'text', stanza: 21 },
   },
   {
     term: 'bârfi (a)',
     category: 'arhaisme și regionalisme',
     definition: 'A vorbi pe ascuns, a murmura despre cineva, a ponegri sau a colporta zvonuri răutăcioase.',
     context: '„Dar printre ei bârfeau bureții / De-o vrăjitoare mânătarcă” (str. 6).',
+    linkTarget: { section: 'text', stanza: 6 },
   },
   {
     term: 'beteli',
     category: 'arhaisme și regionalisme',
     definition: 'Panglici înguste, șnururi ornamentale sau fire strălucitoare folosite la împodobirea pălăriilor ori a straielor festive de nuntă.',
     context: '„Cu pungi, panglici, beteli cu funtă” (str. 1).',
+    linkTarget: { section: 'text', stanza: 1 },
   },
   {
     term: 'eunuc',
     category: 'arhaisme și regionalisme',
     definition: 'Slujitor de curte aflat în preajma suveranului; simbolizează în poem sterilitatea și decrepitudinea împărăției lui Crypto.',
     context: '„Cu eunucul lui bătrân” (str. 10).',
+    linkTarget: { section: 'text', stanza: 10 },
   },
   {
     term: 'funtă',
     category: 'arhaisme și regionalisme',
     definition: 'Fundă (variantă arhaică sau regională), nod decorativ de panglică dăruit lăutarului la nuntă.',
     context: '„beteli cu funtă” (str. 1).',
+    linkTarget: { section: 'text', stanza: 1 },
   },
   {
     term: 'îndărătnic',
     category: 'arhaisme și regionalisme',
     definition: 'Încăpățânat, greu de înduplecat, reticent în a răspunde unei cereri.',
     context: '„Mult îndărătnic menestrel” (str. 2).',
+    linkTarget: { section: 'text', stanza: 2 },
   },
   {
     term: 'nărăvaș',
     category: 'arhaisme și regionalisme',
     definition: 'Capricios, încăpățânat, cu apucături rele, potrivnic rânduielii firești.',
     context: '„Sterp îl făceau și nărăvaș” (str. 7).',
+    linkTarget: { section: 'text', stanza: 7 },
   },
   {
     term: 'ocărî (a)',
     category: 'arhaisme și regionalisme',
     definition: 'A certa aspru, a mustra, a batjocori sau a insulta pe cineva.',
     context: '„Din gropi ieșeau să-l ocărască” (str. 7).',
+    linkTarget: { section: 'text', stanza: 7 },
   },
   {
     term: 'pecete',
     category: 'arhaisme și regionalisme',
-    definition: 'Sigiliu, semn întipărit; în strofa 24 sugerează stigmatele arzătoare ale soarelui care sparg pălăria ciupercii.',
+    definition: 'Sigiliu, semn întipărit; în str. 24 sugerează stigmatele arzătoare ale soarelui care sparg pălăria ciupercii.',
     context: '„Spre zece vii peceți de semn” (str. 24).',
+    linkTarget: { section: 'text', stanza: 24 },
   },
   {
     term: 'pre',
     category: 'arhaisme și regionalisme',
     definition: 'Formă veche a prepoziției „pe”, păstrată în vorbirea arhaică ori solemnă.',
     context: '„Laponă mică, liniștită, / Cu piei, pre nume Enigel.” (str. 8).',
+    linkTarget: { section: 'text', stanza: 8 },
   },
   {
     term: 'puiacă',
     category: 'arhaisme și regionalisme',
     definition: 'Termen regional sau creație poetică desemnând un săculeț, o traistă ori un vas în care se culeg fructe de pădure.',
     context: '„Ia-i și toarnă-i în puiacă.” (str. 11).',
+    linkTarget: { section: 'text', stanza: 11 },
   },
   {
     term: 'rigă',
     category: 'arhaisme și regionalisme',
     definition: 'Rege, suveran, cârmuitor; cuvânt cu valoare ironică în poem, aplicat unui conducător neputincios al ciupercilor.',
     context: '„Cu Enigel și riga Crypto.” (str. 3).',
+    linkTarget: { section: 'text', stanza: 3 },
   },
   {
     term: 'spân',
     category: 'arhaisme și regionalisme',
     definition: 'Lipsit de barbă și mustață; în folclorul românesc adesea purtător al unor trăsături echivoce sau rău-prevestitoare.',
     context: '„Când lângă sân, un rigă spân” (str. 10).',
+    linkTarget: { section: 'text', stanza: 10 },
   },
   {
     term: 'sterp',
     category: 'arhaisme și regionalisme',
     definition: 'Neroditor, lipsit de rod și de putere creatoare.',
     context: '„Sterp îl făceau și nărăvaș, / Că nu voia să înflorească.” (str. 7).',
+    linkTarget: { section: 'text', stanza: 7 },
   },
   {
     term: 'taler',
     category: 'arhaisme și regionalisme',
     definition: 'Monedă veche din argint sau aur, cu formă rotundă și plată; metaforă geometrică a discului solar.',
     context: '„Greu taler scump cu margini verzi / De aur” (str. 18).',
+    linkTarget: { section: 'text', stanza: 18 },
   },
   {
     term: 'urgisit',
     category: 'arhaisme și regionalisme',
     definition: 'Năpăstuit, nedreptățit, condamnat la o existență aspră și neprielnică.',
     context: '„În țări de gheață urgisită” (str. 8).',
+    linkTarget: { section: 'text', stanza: 8 },
   },
   {
     term: 'vecinic',
     category: 'arhaisme și regionalisme',
     definition: 'Formă arhaică pentru „veșnic, etern”.',
     context: '„La vecinic tron, de rouă parcă!” (str. 6).',
+    linkTarget: { section: 'text', stanza: 6 },
   },
 
   // ---------- elemente din natură ----------
@@ -988,58 +1128,70 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     term: 'burete',
     category: 'elemente din natură',
     definition: 'Denumire populară pentru ciupercile de pădure; în baladă desemnează supușii regnului inferior condus de Crypto.',
+    context: '„Împărățea peste bureți” (str. 5).',
+    linkTarget: { section: 'text', stanza: 5 },
   },
   {
     term: 'criptogame',
     category: 'elemente din natură',
     definition: 'Plante inferioare fără flori și semințe adevărate (ciuperci, alge, ferigi, mușchi), care se înmulțesc prin spori. Cuvântul a inspirat numele lui Crypto.',
+    linkTarget: { section: 'titlul', highlight: 'criptogame' },
   },
   {
     term: 'fragi',
     category: 'elemente din natură',
     definition: 'Fructe mici de pădure, dulci și aromate, folosite de Crypto drept ofrandă și ispită senzorială pentru Enigel.',
     context: '„Uite fragi, ție dragi” (str. 11).',
+    linkTarget: { section: 'text', stanza: 11 },
   },
   {
     term: 'ghioci și toporași',
     category: 'elemente din natură',
     definition: 'Flori timpurii de primăvară; spre deosebire de ciupercă, acestea înfloresc și au rolul de a-l mustra pe Crypto pentru sterilitatea lui.',
     context: '„Și răi ghioci și toporași / Din gropi ieșeau să-l ocărască” (str. 7).',
+    linkTarget: { section: 'text', stanza: 7 },
   },
   {
     term: 'humă',
     category: 'elemente din natură',
     definition: 'Pământ lutos, argilos, umed și alunecos, caracteristic locurilor umbroase unde trăiesc ciupercile.',
     context: '„În pat de râu și-n humă unsă” (str. 5).',
+    linkTarget: { section: 'text', stanza: 5 },
   },
   {
     term: 'Laurul-Balaurul',
     category: 'elemente din natură',
     definition: 'Denumire populară a ciumăfaiei (Datura stramonium), plantă sălbatică foarte otrăvitoare, cu efecte halucinogene; însoțitor al rigăi în nebunie.',
     context: '„Cu Laurul-Balaurul, / Să toarne-n lume aurul” (str. 27).',
+    linkTarget: { section: 'text', stanza: 27 },
   },
   {
     term: 'mânătarcă',
     category: 'elemente din natură',
     definition: 'Hrib, ciupercă mare de pădure; în poem este personificată ironic ca „vrăjitoare” a „fântânii tinereții”.',
     context: '„De-o vrăjitoare mânătarcă” (str. 6).',
+    linkTarget: { section: 'text', stanza: 6 },
   },
   {
     term: 'măsălariță',
     category: 'elemente din natură',
     definition: 'Plantă ierboasă toxică (Hyoscyamus niger), asociată popular cu nebunia și vrăjitoria; mireasa parodică a lui Crypto.',
     context: '„Cu măsălarița-mireasă, / Să-i ție de împărăteasă.” (str. 27).',
+    linkTarget: { section: 'text', stanza: 27 },
   },
   {
     term: 'transhumanță',
     category: 'elemente din natură',
     definition: 'Migrație sezonieră a păstorilor și a turmelor între zonele de iernat și cele de pășunat; simbolizează în baladă drumul inițiatic al laponei spre sud.',
+    context: '„De la iernat, la pășunat” (str. 9 · Structura).',
+    linkTarget: { section: 'structura', highlight: 'transhumanță' },
   },
   {
     term: 'ursul alb',
     category: 'elemente din natură',
     definition: 'Animal emblematic al ținuturilor polare înghețate; invocat de Enigel ca dovadă a originii ei nordice.',
     context: '„Și ursul alb mi-e vărul drept” (str. 17).',
+    linkTarget: { section: 'text', stanza: 17 },
   },
 
   // ---------- cuv. cu sens figurat ----------
@@ -1048,71 +1200,253 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     category: 'cuv. cu sens figurat',
     definition: 'La propriu, acoperit de abur; cu sens figurat în poem înseamnă cu privirea încețoșată, ușor amețit de vin și de atmosfera melancolică de la finalul nunții.',
     context: '„Menestrel trist, mai aburit / Ca vinul vechi ciocnit la nuntă” (str. 1).',
+    linkTarget: { section: 'text', stanza: 1 },
   },
   {
     term: 'aprins (inel)',
     category: 'cuv. cu sens figurat',
     definition: 'Nu desemnează doar focul material, ci intensitatea incandescentă a cunoașterii solare care devine fatală pentru făptura nepregătită.',
     context: '„Dar soarele, aprins inel, / Se oglindi adânc în el” (str. 23).',
+    linkTarget: { section: 'text', stanza: 23 },
   },
   {
     term: 'coace (a se)',
     category: 'cuv. cu sens figurat',
     definition: 'Pentru fructe înseamnă maturizare; folosit figurat și ironic de Enigel față de o ciupercă, sugerează imposibilitatea evoluției și echivalează cu pieirea.',
     context: '„Lasă. — Așteaptă de te coace.” (str. 14).',
+    linkTarget: { section: 'text', stanza: 14 },
   },
   {
     term: 'culege (a)',
     category: 'cuv. cu sens figurat',
     definition: 'La sens propriu, a strânge plante sau fructe; cu sens figurat exprimă atracția sentimentală, ispita de a accepta iubirea lui Crypto și de a renunța la idealul solar.',
     context: '„Dacă pleci să culegi, / Începi, rogu-te, cu mine.” (str. 13).',
+    linkTarget: { section: 'text', stanza: 13 },
   },
   {
     term: 'fiară (bătrână)',
     category: 'cuv. cu sens figurat',
     definition: 'Sugerează vechimea, forța interioară și rezistența omului pe scara evoluției — singura ființă în stare să îndure lumina necruțătoare a rațiunii.',
     context: '„Decât la om, fiară bătrână” (str. 25).',
+    linkTarget: { section: 'text', stanza: 25 },
   },
   {
     term: 'fraged (somn)',
     category: 'cuv. cu sens figurat',
     definition: 'Sensul propriu (tânăr, moale) este transferat asupra stării de somn, sugerând refugiul vulnerabil și lipsit de efort al ciupercii în umbră.',
     context: '„În somn fraged și răcoare.” (str. 15).',
+    linkTarget: { section: 'text', stanza: 15 },
   },
   {
     term: 'fântână (sufletul)',
     category: 'cuv. cu sens figurat',
     definition: 'Depășește înțelesul obișnuit de izvor de apă și desemnează adâncimea conștiinței omenești, capabilă să reflecte lumina cunoașterii fără a se distruge.',
     context: '„Că sufletu-i fântână-n piept” (str. 19).',
+    linkTarget: { section: 'text', stanza: 19 },
   },
   {
     term: 'înflori (a)',
     category: 'cuv. cu sens figurat',
     definition: 'Pentru Crypto, verbul capătă valoare figurată de desăvârșire, rodire biologică și afirmare plenară a vieții.',
     context: '„Sterp îl făceau și nărăvaș, / Că nu voia să înflorească.” (str. 7).',
+    linkTarget: { section: 'text', stanza: 7 },
   },
   {
     term: 'roată (albă)',
     category: 'cuv. cu sens figurat',
     definition: 'Reprezintă metaforic rațiunea pură, spiritul lucid și conștiința umană aflată în continuă expansiune sub lumina soarelui.',
     context: '„Și roata albă mi-e stăpână, / Ce zace-n sufletul-fântână.” (str. 19).',
+    linkTarget: { section: 'text', stanza: 19 },
   },
   {
     term: 'stins (cântec)',
     category: 'cuv. cu sens figurat',
     definition: 'În acest context, „stins” înseamnă „spus încet”, cu glas potolit, domol și melancolic, fără avântul vesel al petrecerii de odinioară.',
     context: '„Azi zi-mi-l stins, încetinel” (str. 4).',
+    linkTarget: { section: 'text', stanza: 4 },
   },
   {
     term: 'torcând (verdeață)',
     category: 'cuv. cu sens figurat',
     definition: 'A toarce nu trimite aici la firul de lână, ci la murmurul continuu al visului în care lapona absoarbe liniștea și prospețimea poienii.',
     context: '„Lin adormi, torcând verdeață” (str. 10).',
+    linkTarget: { section: 'text', stanza: 10 },
   },
   {
     term: 'umbră',
     category: 'cuv. cu sens figurat',
     definition: 'Dincolo de lipsa luminii fizice, desemnează existența instinctuală, limitată la materie și lipsită de aspirație spirituală.',
     context: '„La umbră, numai carnea crește” (str. 20).',
+    linkTarget: { section: 'text', stanza: 20 },
+  },
+
+  // ---------- neologisme (termeni din cadrul teoretic, analiză și interpretare) ----------
+  {
+    term: 'ambiguitate',
+    category: 'neologisme',
+    definition: 'Posibilitatea unui cuvânt ori a unui enunț de a primi mai multe interpretări simultane; în teoria modernismului sporește densitatea sugestivă a versurilor.',
+    linkTarget: { section: 'crt-lit-general', highlight: 'ambiguitate' },
+  },
+  {
+    term: 'apolinic',
+    category: 'neologisme',
+    definition: 'Principiu estetic și filozofic asociat rațiunii, ordinii, măsurii și luminii solare (de la zeul Apollo); în analiză o caracterizează pe Enigel.',
+    linkTarget: { section: 'crt-lit-arg', highlight: 'apolinic' },
+  },
+  {
+    term: 'contingent',
+    category: 'neologisme',
+    definition: 'Care ține de întâmplător, efemer și concret; în concepția lui Ion Barbu, realul contingent este transfigurat de artă într-o ordine ideală.',
+    linkTarget: { section: 'conceptia', highlight: 'contingent' },
+  },
+  {
+    term: 'decrepitudine',
+    category: 'neologisme',
+    definition: 'Stare avansată de slăbiciune, degradare fizică ori declin; ilustrează în interpretare neputința împărăției vegetale a lui Crypto.',
+    linkTarget: { section: 'crt-lit-arg', highlight: 'antieroul' },
+  },
+  {
+    term: 'depersonalizare',
+    category: 'neologisme',
+    definition: 'Îndepărtarea eului poetic de confesiunea sentimentală personală, pentru a exprima idei obiective și universale.',
+    linkTarget: { section: 'crt-lit-general', highlight: 'depersonalizare' },
+  },
+  {
+    term: 'diegeză',
+    category: 'neologisme',
+    definition: 'Universul narativ construit într-o operă, cu evenimentele, spațiile și planurile ei temporale; organizează cele cinci secvențe ale baladei.',
+    linkTarget: { section: 'structura', highlight: 'diegezei' },
+  },
+  {
+    term: 'dionisiac',
+    category: 'neologisme',
+    definition: 'Principiu filozofic legat de instinct, vitalitate telurică și impuls irațional (de la zeul Dionysos); îl definește în analiză pe Crypto.',
+    linkTarget: { section: 'crt-lit-arg', highlight: 'dionisiac' },
+  },
+  {
+    term: 'disonanță',
+    category: 'neologisme',
+    definition: 'Asociere neașteptată, tensionată și nearmonioasă de sunete, imagini ori sensuri, specifică poeticii moderne descrise de Hugo Friedrich.',
+    linkTarget: { section: 'crt-lit-general', highlight: 'disonanță' },
+  },
+  {
+    term: 'elevație',
+    category: 'neologisme',
+    definition: 'Ridicare spirituală, noblețe a cugetului și aspirație către idealuri înalte; definește atitudinea laponei față de cunoaștere.',
+    linkTarget: { section: 'titlul', highlight: 'elevația' },
+  },
+  {
+    term: 'eliptic',
+    category: 'neologisme',
+    definition: 'Concentrat prin omiterea unor cuvinte subînțelese; definește sintaxa densă din etapa ermetică a lui Ion Barbu.',
+    linkTarget: { section: 'conceptia', highlight: 'eliptică' },
+  },
+  {
+    term: 'ermetism',
+    category: 'neologisme',
+    definition: 'Orientare a liricii moderne ce mizează pe cifrare, abstracție, concizie maximă și sensuri ascunse accesibile prin reflecție atentă.',
+    linkTarget: { section: 'conceptia', highlight: 'ermetică' },
+  },
+  {
+    term: 'etiologic',
+    category: 'neologisme',
+    definition: 'Care explică originea ori cauza unui fenomen; în baladă trimite la explicația poetică a apariției ciupercilor otrăvitoare.',
+    linkTarget: { section: 'specia', highlight: 'etiologice' },
+  },
+  {
+    term: 'exegeză',
+    category: 'neologisme',
+    definition: 'Interpretare riguroasă, critică și documentată a unui text literar; exegetul este cercetătorul care îl comentează avizat.',
+    linkTarget: { section: 'opinii', highlight: 'Exegetul' },
+  },
+  {
+    term: 'fabulativ',
+    category: 'neologisme',
+    definition: 'Care cuprinde o întâmplare imaginară, cu caracter de poveste sau legendă; trăsătură definitorie a baladei culte.',
+    linkTarget: { section: 'specia', highlight: 'fabulativ' },
+  },
+  {
+    term: 'hybris',
+    category: 'neologisme',
+    definition: 'Îndrăzneală nemăsurată, trufie de a depăși limitele firești ale propriei condiții, pedepsită tragic; explică eșecul lui Crypto.',
+    linkTarget: { section: 'tema', highlight: 'hybrisul' },
+  },
+  {
+    term: 'incandescent',
+    category: 'neologisme',
+    definition: 'Aprins la o temperatură foarte înaltă, strălucitor și arzător; caracterizează în analiză soarele la zenit.',
+    linkTarget: { section: 'limbaj', highlight: 'incandescentă' },
+  },
+  {
+    term: 'incompatibilitate',
+    category: 'neologisme',
+    definition: 'Imposibilitatea ca două ființe ori principii opuse să coexiste armonios; axa conflictului dintre lumea lui Crypto și cea a lui Enigel.',
+    linkTarget: { section: 'tema', highlight: 'incompatibilitatea' },
+  },
+  {
+    term: 'intertext',
+    category: 'neologisme',
+    definition: 'Dialog implicit ori aluzie la alte opere literare anterioare (precum „Tristan și Isolda” sau „Romeo și Julieta”).',
+    linkTarget: { section: 'titlul', highlight: 'intertext' },
+  },
+  {
+    term: 'metamorfoză',
+    category: 'neologisme',
+    definition: 'Transformare profundă de formă și natură; în finalul baladei desemnează preschimbarea ciupercii comestibile în ciupercă toxică.',
+    linkTarget: { section: 'structura', highlight: 'Metamorfoza' },
+  },
+  {
+    term: 'ocult',
+    category: 'neologisme',
+    definition: 'Ascuns, tainic, accesibil doar privirii inițiate; folosit de George Călinescu pentru corespondențele secrete dintre simboluri.',
+    linkTarget: { section: 'opinii', highlight: 'oculte' },
+  },
+  {
+    term: 'ontologic',
+    category: 'neologisme',
+    definition: 'Care privește natura profundă a existenței și treptele ființării; în analiză separă regnul vegetal de cel uman.',
+    linkTarget: { section: 'tema', highlight: 'ontologice' },
+  },
+  {
+    term: 'parnasian',
+    category: 'neologisme',
+    definition: 'Care aparține orientării estetice a impersonalității, rigoarei formale și frumuseții plastice reci; desemnează prima etapă a liricii lui Ion Barbu.',
+    linkTarget: { section: 'conceptia', highlight: 'parnasiană' },
+  },
+  {
+    term: 'pitagorism',
+    category: 'neologisme',
+    definition: 'Viziune inspirată de filozoful și matematicianul Pitagora, potrivit căreia universul este guvernat de număr, armonie și proporție.',
+    linkTarget: { section: 'opinii', highlight: 'pitagorismul' },
+  },
+  {
+    term: 'polisemantic',
+    category: 'neologisme',
+    definition: 'Care reunește mai multe înțelesuri suprapuse în același cuvânt ori imagine poetică.',
+    linkTarget: { section: 'crt-lit-arg', highlight: 'polisemantic' },
+  },
+  {
+    term: 'prozodie',
+    category: 'neologisme',
+    definition: 'Totalitatea regulilor privind măsura versurilor, ritmul, rima și organizarea strofică a unei poezii.',
+    linkTarget: { section: 'crt-lit-general', highlight: 'prozodiei' },
+  },
+  {
+    term: 'sincronism',
+    category: 'neologisme',
+    definition: 'Principiu teoretic formulat de Eugen Lovinescu privind alinierea literaturii române la tendințele europene ale vremii.',
+    linkTarget: { section: 'crt-lit-general', highlight: 'sincronismul' },
+  },
+  {
+    term: 'teluric',
+    category: 'neologisme',
+    definition: 'Legat de pământ, de lumea materială și de instinctele inferioare; în opoziție cu idealul solar, îl caracterizează pe Crypto.',
+    linkTarget: { section: 'tema', highlight: 'teluric' },
+  },
+  {
+    term: 'zenit',
+    category: 'neologisme',
+    definition: 'Punctul cel mai înalt atins de soare pe bolta cerească, în amiază; marchează clipa fatală a arderii rigăi.',
+    linkTarget: { section: 'structura', highlight: 'zenit' },
   },
 ];

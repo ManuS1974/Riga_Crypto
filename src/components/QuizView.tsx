@@ -2,17 +2,18 @@ import { useState, useRef } from 'react';
 import { RotateCcw, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { generateQuizSet, scoreQuizItem } from '../data/quizData';
 import { FOOTER_PLATES } from '../data/studyData';
-import { QuizQuestion } from '../types';
+import { QuizQuestion, SectionId } from '../types';
+import { PageBanner } from './PageBanner';
 import { SectionFooter } from './SectionFooter';
 import { HairlineOrnament } from './BotanicalIcons';
 
 interface QuizViewProps {
-  onGoHome: () => void;
+  onNavigate: (section: SectionId) => void;
 }
 
 const OPTION_LETTERS = ['a', 'b', 'c', 'd', 'e'] as const;
 
-export function QuizView({ onGoHome }: QuizViewProps) {
+export function QuizView({ onNavigate }: QuizViewProps) {
   const [questions, setQuestions] = useState<QuizQuestion[]>(() => generateQuizSet());
   const [answers, setAnswers] = useState<Record<string, number[]>>({});
   const [limitNoticeId, setLimitNoticeId] = useState<string | null>(null);
@@ -63,45 +64,52 @@ export function QuizView({ onGoHome }: QuizViewProps) {
   const totalScore = Number((itemsScore + 1).toFixed(2));
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 projection-container">
-      <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-6 py-8 sm:px-10 sm:py-12">
+    <main className="mx-auto max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 projection-container">
+      <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
+        <PageBanner activeSection="teste" onSelectSection={onNavigate} compact />
+
         <header className="text-center">
-          <h1 className="font-bold text-2xl sm:text-3xl text-[var(--ink)] projection-scale-title">
+          <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
             Teste-grilă
           </h1>
-          <p className="mt-3 mx-auto max-w-3xl unified-text text-[var(--ink)]">
-            Bifează răspunsul/răspunsurile corecte (max. 2) pentru itemii de mai jos. Punctaj maxim:{' '}
-            <strong className="tabular-nums text-[var(--accent-secondary)]">10,00 p.</strong> (18 ×{' '}
-            <span className="tabular-nums">0,50 p.</span> + <span className="tabular-nums">1,00 p.</span> din oficiu) · Punctaj parțial (
-            <strong className="tabular-nums text-[var(--accent-secondary)]">0,25 p.</strong>) la itemii cu două răspunsuri corecte.
-          </p>
+          <div className="mt-2 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
+            <p>
+              Răspunde cu răbdare fiecărui popas al lecturii, încercându-ți atât memoria versurilor, cât și finețea înțelegerii literare.
+            </p>
+            <p className="text-[var(--ink)]">
+              Bifează varianta/variantele corecte (max. 2). Punctaj maxim:{' '}
+              <strong className="tabular-nums text-[var(--accent-secondary)]">10,00 p.</strong> (18 ×{' '}
+              <span className="tabular-nums">0,50 p.</span> + <span className="tabular-nums">1,00 p.</span> din oficiu) · Punctaj parțial (
+              <strong className="tabular-nums text-[var(--accent-secondary)]">0,25 p.</strong>) la itemii cu două răspunsuri corecte.
+            </p>
+          </div>
         </header>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--rule)] py-3 unified-text text-[var(--ink-muted)]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--rule)] py-2.5 unified-text text-[var(--ink-muted)]">
           <span className="tabular-nums">
             Răspunși: {answeredCount} / {questions.length}
           </span>
           <button
             type="button"
             onClick={handleRegenerate}
-            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[var(--rule)] bg-[var(--canvas)] px-4 py-2 unified-text font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3.5 py-1.5 text-[0.84rem] font-semibold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Generează un test nou</span>
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Alt test</span>
           </button>
         </div>
 
         {!submitted ? (
-          <div className="mt-8 space-y-8">
+          <div className="mt-7 space-y-7">
             {questions.map((q, index) => {
               const selected = answers[q.id] ?? [];
               return (
                 <fieldset
                   key={q.id}
-                  className="border-t border-[var(--rule)] pt-6 first:border-t-0 first:pt-0"
+                  className="border-t border-[var(--rule)] pt-5 first:border-t-0 first:pt-0"
                 >
                   <legend className="w-full">
-                    <p className="unified-text font-semibold text-[var(--ink)] text-left">
+                    <p className="unified-text font-semibold text-[var(--ink)] text-justify-ro">
                       <span className="text-[var(--accent)] tabular-nums mr-2">
                         {index + 1}.
                       </span>
@@ -115,7 +123,7 @@ export function QuizView({ onGoHome }: QuizViewProps) {
                       return (
                         <label
                           key={optIdx}
-                          className={`flex items-start gap-3 rounded-lg border px-4 py-2.5 cursor-pointer transition-colors ${
+                          className={`flex items-start gap-3 rounded-lg border px-4 py-2 cursor-pointer transition-colors ${
                             checked
                               ? 'border-[var(--accent)] bg-[var(--accent-soft)]/55 text-[var(--ink)]'
                               : 'border-[var(--rule)] bg-[var(--canvas)]/70 text-[var(--ink)] hover:border-[var(--ink-muted)]'
@@ -127,7 +135,7 @@ export function QuizView({ onGoHome }: QuizViewProps) {
                             onChange={() => toggleOption(q.id, optIdx)}
                             className="mt-1.5 h-4 w-4 shrink-0 accent-[var(--accent)] cursor-pointer"
                           />
-                          <span className="unified-text">
+                          <span className="unified-text text-justify-ro">
                             <strong className="mr-2 text-[var(--accent)]">
                               {OPTION_LETTERS[optIdx]})
                             </strong>
@@ -150,29 +158,29 @@ export function QuizView({ onGoHome }: QuizViewProps) {
 
             <HairlineOrnament />
 
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="inline-flex min-h-12 items-center justify-center rounded-md border border-[var(--accent)] bg-[var(--accent)] px-8 py-3 unified-text font-semibold text-[#fdfbf7] dark:text-[#141619] hover:opacity-92 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="inline-flex items-center justify-center rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-5 py-2 text-[0.88rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 Verifică și afișează rezultatul
               </button>
               <button
                 type="button"
                 onClick={handleRegenerate}
-                className="inline-flex min-h-12 items-center gap-2 rounded-md border border-[var(--rule)] bg-[var(--canvas)] px-6 py-3 unified-text font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-4 py-2 text-[0.88rem] font-semibold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Alt test</span>
               </button>
             </div>
           </div>
         ) : (
-          <div ref={resultsRef} className="mt-8 space-y-10 scroll-mt-20">
+          <div ref={resultsRef} className="mt-8 space-y-9 scroll-mt-20">
             <section
               aria-label="Rezultatul final al testului"
-              className="rounded-xl border border-[var(--accent)] bg-[var(--surface)]/80 px-6 py-8 text-center"
+              className="rounded-xl border border-[var(--accent)] bg-[var(--surface)]/80 px-6 py-7 text-center"
             >
               <div className="unified-text font-semibold text-[var(--ink-muted)]">
                 Rezultat final
@@ -189,14 +197,14 @@ export function QuizView({ onGoHome }: QuizViewProps) {
                 <strong className="tabular-nums text-[var(--accent-secondary)]">1,00 p.</strong>
               </p>
 
-              <div className="mt-6 flex justify-center">
+              <div className="mt-5 flex justify-center">
                 <button
                   type="button"
                   onClick={handleRegenerate}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-6 py-2.5 unified-text font-semibold text-[#fdfbf7] dark:text-[#141619] hover:opacity-92 transition-opacity cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-2 text-[0.88rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                  <span>Generează un test nou</span>
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Alt test</span>
                 </button>
               </div>
             </section>
@@ -239,7 +247,7 @@ export function QuizView({ onGoHome }: QuizViewProps) {
                       </span>
                     </div>
 
-                    <p className="unified-text font-semibold text-[var(--ink)]">
+                    <p className="unified-text font-semibold text-[var(--ink)] text-justify-ro">
                       {q.question}
                     </p>
 
@@ -265,7 +273,7 @@ export function QuizView({ onGoHome }: QuizViewProps) {
                             <span className="w-4 shrink-0 text-center" aria-hidden="true">
                               {marker}
                             </span>
-                            <span>
+                            <span className="text-justify-ro">
                               <strong className="mr-1.5">
                                 {OPTION_LETTERS[optIdx]})
                               </strong>
@@ -302,11 +310,7 @@ export function QuizView({ onGoHome }: QuizViewProps) {
           </div>
         )}
 
-        <SectionFooter
-          plates={[FOOTER_PLATES.dual, FOOTER_PLATES.geometry]}
-          isLong
-          onGoHome={onGoHome}
-        />
+        <SectionFooter plates={[FOOTER_PLATES.dual, FOOTER_PLATES.geometry]} />
       </article>
     </main>
   );

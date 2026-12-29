@@ -1,22 +1,23 @@
 import { useMemo, useState } from 'react';
 import { DICTIONARY_ENTRIES, FOOTER_PLATES } from '../data/studyData';
-import { DictionaryCategory, SectionId } from '../types';
+import { DictionaryCategory, NavTarget, SectionId } from '../types';
+import { PageBanner } from './PageBanner';
 import { SectionFooter } from './SectionFooter';
 import { HairlineOrnament } from './BotanicalIcons';
-import { GlobalSearchBar } from './GlobalSearchBar';
+import { renderWithRedStanzas } from './HighlightHelpers';
 
 interface DictionaryViewProps {
-  onGoHome: () => void;
-  onNavigate: (section: SectionId) => void;
+  onNavigate: (section: SectionId, target?: Omit<NavTarget, 'key'>) => void;
 }
 
 const FILTER_OPTIONS: DictionaryCategory[] = [
   'arhaisme și regionalisme',
   'elemente din natură',
   'cuv. cu sens figurat',
+  'neologisme',
 ];
 
-export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
+export function DictionaryView({ onNavigate }: DictionaryViewProps) {
   const [category, setCategory] = useState<DictionaryCategory>('arhaisme și regionalisme');
 
   const entriesInCategory = useMemo(() => {
@@ -27,19 +28,19 @@ export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
   }, [category]);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 projection-container">
-      <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-6 py-8 sm:px-12 sm:py-12">
-        <div className="mb-7">
-          <GlobalSearchBar onNavigate={onNavigate} />
-        </div>
+    <main className="mx-auto max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 projection-container">
+      <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
+        <PageBanner activeSection="dictionar" onSelectSection={(id) => onNavigate(id)} compact />
 
         <header className="text-center">
-          <h1 className="font-bold text-2xl sm:text-3xl text-[var(--ink)] projection-scale-title">
+          <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
             Dicționar
           </h1>
-          <p className="mt-2 mx-auto max-w-2xl unified-text italic text-[var(--ink-muted)]">
-            Arhaisme, regionalisme, elemente din natură și cuvinte folosite cu sens figurat în baladă
-          </p>
+          <div className="mt-2 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
+            <p>
+              Sub bolta fiecărui cuvânt vechi, neobișnuit ori purtător de sens tainic se ascunde o întreagă lume; răsfoind acest glosar, fiecare termen deschide puntea directă către versul sau pasajul în care își capătă strălucirea.
+            </p>
+          </div>
         </header>
 
         <HairlineOrnament />
@@ -47,7 +48,7 @@ export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
         <div
           role="tablist"
           aria-label="Categorii din dicționar"
-          className="flex flex-wrap items-center justify-center gap-2.5"
+          className="flex flex-wrap items-center justify-center gap-2"
         >
           {FILTER_OPTIONS.map((opt) => {
             const active = category === opt;
@@ -58,10 +59,10 @@ export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(opt)}
-                className={`unified-text rounded-md px-4 py-2 font-medium lowercase transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                className={`rounded-md border px-3 py-1.5 text-[0.84rem] font-semibold lowercase text-center transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   active
-                    ? 'bg-[var(--accent)] text-[#fdfbf7] dark:text-[#141619]'
-                    : 'border border-[var(--rule)] bg-[var(--surface)]/70 text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                    ? 'border-[#7a2e28] bg-[#f4e2e0] text-[#111111] ring-1 ring-[#7a2e28]/30'
+                    : 'border-[#c9bfb0] bg-[#fdfbf7] text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea]'
                 }`}
               >
                 {opt}
@@ -70,11 +71,7 @@ export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
           })}
         </div>
 
-        <p className="mt-3 text-center unified-text text-[var(--ink-muted)] tabular-nums">
-          {entriesInCategory.length} termeni în categoria selectată
-        </p>
-
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-start">
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-start">
           {(() => {
             const midpoint = Math.ceil(entriesInCategory.length / 2);
             const columns = [
@@ -88,15 +85,24 @@ export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
                     key={entry.term}
                     className="border-t border-[var(--rule)] pt-4 flex flex-col gap-1"
                   >
-                    <dt className="unified-text font-bold text-[var(--accent)]">
-                      {entry.term}
+                    <dt>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onNavigate(entry.linkTarget.section, entry.linkTarget)
+                        }
+                        title={`Deschide locul unde apare „${entry.term}”`}
+                        className="unified-text font-bold text-[var(--accent)] underline decoration-[var(--accent)]/45 underline-offset-4 hover:decoration-[var(--accent)] hover:text-[var(--poem-red)] transition-colors cursor-pointer text-left"
+                      >
+                        {entry.term}
+                      </button>
                     </dt>
                     <dd className="editorial-prose text-[var(--ink)]">
-                      <p>{entry.definition}</p>
+                      <p>{renderWithRedStanzas(entry.definition)}</p>
                     </dd>
                     {entry.context && (
-                      <p className="unified-text italic text-[var(--accent-secondary)]">
-                        {entry.context}
+                      <p className="unified-text italic text-[var(--accent-secondary)] text-justify-ro">
+                        {renderWithRedStanzas(entry.context)}
                       </p>
                     )}
                   </div>
@@ -106,11 +112,7 @@ export function DictionaryView({ onGoHome, onNavigate }: DictionaryViewProps) {
           })()}
         </div>
 
-        <SectionFooter
-          plates={[FOOTER_PLATES.dual, FOOTER_PLATES.salon]}
-          isLong
-          onGoHome={onGoHome}
-        />
+        <SectionFooter plates={[FOOTER_PLATES.dual, FOOTER_PLATES.salon]} />
       </article>
     </main>
   );

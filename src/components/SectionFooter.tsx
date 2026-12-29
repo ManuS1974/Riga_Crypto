@@ -1,13 +1,9 @@
-import { ArrowUp, Home, ArrowLeft } from 'lucide-react';
-import { FooterPlate } from '../types';
 import { useState } from 'react';
+import { FooterPlate } from '../types';
 
 interface SectionFooterProps {
   plate?: FooterPlate;
   plates?: FooterPlate[];
-  isLong?: boolean;
-  onGoHome: () => void;
-  onGoAnalysis?: () => void;
 }
 
 function PlateCard({ plate }: { plate: FooterPlate }) {
@@ -30,28 +26,18 @@ function PlateCard({ plate }: { plate: FooterPlate }) {
           </div>
         )}
       </div>
-      <figcaption className="mt-2.5 text-center unified-text italic text-[var(--ink-muted)]">
+      <figcaption className="mt-2 text-center unified-text italic text-[var(--ink-muted)]">
         {plate.caption}
       </figcaption>
     </figure>
   );
 }
 
-export function SectionFooter({
-  plate,
-  plates,
-  isLong = false,
-  onGoHome,
-  onGoAnalysis,
-}: SectionFooterProps) {
+export function SectionFooter({ plate, plates }: SectionFooterProps) {
   const displayPlates = plates && plates.length > 0 ? plates : plate ? [plate] : [];
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
-    <footer className="mt-12 pt-9 border-t border-[var(--rule)]">
-      {/* Poetic & section-relevant visual plates distinct from pag pornire — NO stanza number references */}
+    <footer className="mt-10 pt-8 border-t border-[var(--rule)]">
       {displayPlates.length === 1 && (
         <div className="mx-auto max-w-3xl">
           <PlateCard plate={displayPlates[0]} />
@@ -59,48 +45,14 @@ export function SectionFooter({
       )}
 
       {displayPlates.length >= 2 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
           {displayPlates.map((p) => (
             <PlateCard key={p.id} plate={p} />
           ))}
         </div>
       )}
 
-      {/* Quick return navigation */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3 pb-2">
-        {isLong && (
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--rule)] bg-[var(--surface-elevated)] px-5 py-2.5 unified-text font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <ArrowUp className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Sus</span>
-          </button>
-        )}
-
-        {onGoAnalysis && (
-          <button
-            type="button"
-            onClick={onGoAnalysis}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--rule)] bg-[var(--surface-elevated)] px-5 py-2.5 unified-text font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Analiză</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 unified-text font-medium text-[#fdfbf7] dark:text-[#141619] hover:opacity-92 transition-opacity whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        >
-          <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>pag pornire</span>
-        </button>
-      </div>
-
-      <p className="mt-4 text-center unified-text text-[var(--ink-muted)]/85">
+      <p className="mt-6 text-center unified-text text-[var(--ink-muted)]/85">
         Material educațional cu acces rezervat grupei · Redistribuirea neautorizată este interzisă.
       </p>
     </footer>
