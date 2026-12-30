@@ -299,7 +299,7 @@ export default function App() {
       )}
 
       <ForestCrittersOverlay />
-      <FloatingTopButton />
+      <FloatingTopButton alwaysVisible={activeSection === 'teste'} />
     </div>
   );
 }
