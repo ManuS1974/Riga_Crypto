@@ -32,7 +32,6 @@ export function UtilityBar({
           isJoaca ? 'min-h-12 sm:min-h-20 py-1.5 sm:py-2' : 'h-13'
         }`}
       >
-        {/* Left: Search bar (normal pages) or "Joacă" button (when inside a game on Joacă) */}
         <div className={isJoaca ? 'flex items-center gap-2 shrink-0 sm:flex-1 sm:min-w-0' : 'flex-1 min-w-0'}>
           {isJoaca ? (
             <>
@@ -40,7 +39,7 @@ export function UtilityBar({
                 <button
                   type="button"
                   onClick={onRequestJoacaHome}
-                  className="inline-flex items-center justify-center rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-1 text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="inline-flex items-center justify-center rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-1 text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   Joacă
                 </button>
@@ -56,22 +55,13 @@ export function UtilityBar({
           )}
         </div>
 
-        {/* Right: Projection toggle (shows "Esc" label instead of arrows when active) + Light/Dark symbol switch */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleProjection}
             aria-pressed={isProjection}
-            aria-label={
-              isProjection
-                ? 'Revino la dimensiunea inițială'
-                : 'Activează modul proiecție pentru ecran mare'
-            }
-            title={
-              isProjection
-                ? 'Revino la dimensiunea inițială'
-                : 'Mod proiecție pe ecran'
-            }
+            aria-label={isProjection ? 'Revino la dimensiunea inițială' : 'Activează modul proiecție pentru ecran mare'}
+            title={isProjection ? 'Revino la dimensiunea inițială' : 'Mod proiecție pe ecran'}
             className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md border px-2 text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isProjection
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[#fdfbf7] dark:text-[#141619]'
@@ -85,7 +75,6 @@ export function UtilityBar({
             )}
           </button>
 
-          {/* Theme toggle switch with sun & moon symbols */}
           <button
             type="button"
             role="switch"
@@ -95,14 +84,8 @@ export function UtilityBar({
             title={isDark ? 'Mod luminos' : 'Mod nocturn'}
             className="relative inline-flex h-8 w-14 items-center rounded-full border border-[var(--rule)] bg-[var(--surface)] px-1 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            <Sun
-              className="w-3.5 h-3.5 text-[#8c661c] ml-0.5 shrink-0"
-              aria-hidden="true"
-            />
-            <Moon
-              className="w-3.5 h-3.5 text-[var(--ink-muted)] ml-auto mr-0.5 shrink-0"
-              aria-hidden="true"
-            />
+            <Sun className="w-3.5 h-3.5 text-[#8c661c] ml-0.5 shrink-0" aria-hidden="true" />
+            <Moon className="w-3.5 h-3.5 text-[var(--ink-muted)] ml-auto mr-0.5 shrink-0" aria-hidden="true" />
             <span
               className={`absolute top-0.5 h-6.5 w-6.5 rounded-full border border-[var(--rule)] bg-[#fdfbf7] shadow-sm transition-transform duration-200 flex items-center justify-center ${
                 isDark ? 'translate-x-6' : 'translate-x-0'
