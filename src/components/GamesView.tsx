@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDown,
-  ArrowLeft,
   ArrowUp,
   CheckCircle2,
   Lightbulb,
@@ -22,14 +21,13 @@ import {
   VERSE_CHALLENGES,
   VerseChallenge,
 } from '../data/gamesData';
-import { DictionaryEntry, GameId, SectionId } from '../types';
+import { DictionaryEntry, GameId } from '../types';
 import { SectionFooter } from './SectionFooter';
 import { MushroomEmblem } from './BotanicalIcons';
 import { renderWithRedStanzas } from './HighlightHelpers';
 import { FugaCiupercutelorGame } from './FugaGame';
 
 interface GamesViewProps {
-  onNavigate: (section: SectionId) => void;
   onInsideGameChange: (insideGame: boolean) => void;
   joacaHomeNonce: number;
 }
@@ -667,11 +665,11 @@ function ChronologicGame({ seed, onFinish, onRestart }: { seed: number; onFinish
   );
 }
 
-export function GamesView({ onNavigate, onInsideGameChange, joacaHomeNonce }: GamesViewProps) {
+export function GamesView({ onInsideGameChange, joacaHomeNonce }: GamesViewProps) {
   const [selectedGame, setSelectedGame] = useState<GameId | null>(null);
   const [gameStarted, setGameStarted] = useState(false);
   const [roundKey, setRoundKey] = useState(0);
-  const [pendingExit, setPendingExit] = useState<'coperta' | 'joaca-start' | null>(null);
+  const [confirmJoacaHome, setConfirmJoacaHome] = useState(false);
   const lastHandledHomeNonce = useRef(joacaHomeNonce);
   const [bestScores, setBestScores] = useState<Partial<Record<GameId, number>>>(() => loadBestScores());
 
@@ -685,7 +683,7 @@ export function GamesView({ onNavigate, onInsideGameChange, joacaHomeNonce }: Ga
     lastHandledHomeNonce.current = joacaHomeNonce;
     if (!selectedGame) return;
     if (gameStarted) {
-      setPendingExit('joaca-start');
+      setConfirmJoacaHome(true);
       return;
     }
     setSelectedGame(null);
@@ -700,13 +698,13 @@ export function GamesView({ onNavigate, onInsideGameChange, joacaHomeNonce }: Ga
   const handleSelectGame = (id: GameId) => {
     setSelectedGame(id);
     setGameStarted(false);
-    setPendingExit(null);
+    setConfirmJoacaHome(false);
     window.requestAnimationFrame(scrollToGamesTitle);
   };
 
   const handleStartOrRegenerate = () => {
     setGameStarted(true);
-    setPendingExit(null);
+    setConfirmJoacaHome(false);
     setRoundKey((k) => k + 1);
   };
 
@@ -714,219 +712,180 @@ export function GamesView({ onNavigate, onInsideGameChange, joacaHomeNonce }: Ga
     setBestScores((prev) => saveBestScore(gameId, score, prev));
   };
 
-  const handleConfirmExit = () => {
-    const dest = pendingExit ?? 'coperta';
-    setPendingExit(null);
+  const handleConfirmJoacaHome = () => {
+    setConfirmJoacaHome(false);
     setSelectedGame(null);
     setGameStarted(false);
     setRoundKey(0);
-    if (dest === 'joaca-start') {
-      window.requestAnimationFrame(scrollToGamesTitle);
-    } else {
-      onNavigate('coperta');
-    }
+    window.requestAnimationFrame(scrollToGamesTitle);
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.25rem)] sm:min-h-[calc(100vh-5rem)] flex flex-col">
-      <main className="flex-1 mx-auto w-full max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 projection-container">
-        <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
-          <header className="mb-5 border-b border-[var(--rule)] pb-4 text-center">
-            <div className="mx-auto max-w-2xl">
-              <h1 className="text-center font-calligraphy leading-[1.12] text-[var(--accent)] text-balance text-[clamp(1.65rem,3.6vw,2.75rem)]">
-                Riga Crypto și lapona Enigel
-              </h1>
-              <p className="mt-0.5 text-center sm:text-right unified-text font-semibold tracking-wide text-[var(--ink)] sm:pr-4 md:pr-10">
-                de Ion Barbu
+    <main className="mx-auto max-w-6xl py-4 sm:py-6 projection-container">
+      <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
+        <header className="mb-5 border-b border-[var(--rule)] pb-4 text-center">
+          <div className="mx-auto max-w-2xl">
+            <h1 className="text-center font-calligraphy leading-[1.12] text-[var(--accent)] text-balance text-[clamp(1.65rem,3.6vw,2.75rem)]">
+              Riga Crypto și lapona Enigel
+            </h1>
+            <p className="mt-0.5 text-center sm:text-right unified-text font-semibold tracking-wide text-[var(--ink)] sm:pr-4 md:pr-10">
+              de Ion Barbu
+            </p>
+            <div className="mt-2 flex items-center justify-center gap-2 sm:gap-3 text-center">
+              <MushroomEmblem className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[var(--accent)]" />
+              <p className="font-body italic text-[0.86rem] sm:text-[0.94rem] text-[var(--ink)]">
+                text poetic modernist, baladă cultă, per. interbelică: 1924, 1930
               </p>
-              <div className="mt-2 flex items-center justify-center gap-2 sm:gap-3 text-center">
-                <MushroomEmblem className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[var(--accent)]" />
-                <p className="font-body italic text-[0.86rem] sm:text-[0.94rem] text-[var(--ink)]">
-                  text poetic modernist, baladă cultă, per. interbelică: 1924, 1930
-                </p>
-                <MushroomEmblem className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[var(--accent)]" />
-              </div>
+              <MushroomEmblem className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[var(--accent)]" />
             </div>
-          </header>
+          </div>
+        </header>
 
-          {!selectedGame ? (
-            <div className="mx-auto max-w-2xl grid grid-cols-2 gap-3 sm:gap-4">
-              {GAMES_META.map((game, idx) => (
-                <button
-                  key={game.id}
-                  type="button"
-                  onClick={() => handleSelectGame(game.id)}
-                  className={`group rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 p-2.5 sm:p-3 flex flex-col items-center gap-2 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/35 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-                    GAMES_META.length === 5 && idx === 4
-                      ? 'col-span-2 w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.5rem)] mx-auto'
-                      : ''
-                  }`}
-                >
-                  <div className="w-full overflow-hidden rounded-md border border-[var(--rule)] bg-[var(--canvas)] aspect-[4/3]">
-                    <img
-                      src={game.imageSrc}
-                      alt={game.imageAlt}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover plate-image transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <h2 className="section-artistic-title text-[0.98rem] sm:text-lg leading-snug text-[var(--accent)] text-center px-0.5">
-                    {game.funnyTitle}
-                  </h2>
-                </button>
-              ))}
-            </div>
-          ) : (
-            activeMeta && (
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[var(--rule)] pb-3.5">
-                  {otherGames.map((g) => (
-                    <button
-                      key={g.id}
-                      type="button"
-                      onClick={() => handleSelectGame(g.id)}
-                      className="rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-1.5 text-[0.8rem] sm:text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
-                    >
-                      {g.shortTitle}
-                    </button>
-                  ))}
+        {!selectedGame ? (
+          <div className="mx-auto max-w-2xl grid grid-cols-2 gap-3 sm:gap-4">
+            {GAMES_META.map((game, idx) => (
+              <button
+                key={game.id}
+                type="button"
+                onClick={() => handleSelectGame(game.id)}
+                className={`group rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 p-2.5 sm:p-3 flex flex-col items-center gap-2 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/35 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  GAMES_META.length === 5 && idx === 4
+                    ? 'col-span-2 w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.5rem)] mx-auto'
+                    : ''
+                }`}
+              >
+                <div className="w-full overflow-hidden rounded-md border border-[var(--rule)] bg-[var(--canvas)] aspect-[4/3]">
+                  <img
+                    src={game.imageSrc}
+                    alt={game.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover plate-image transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 </div>
-
-                <h2 className="section-artistic-title text-2xl sm:text-3xl text-[var(--accent)] text-center">
-                  {activeMeta.funnyTitle}
+                <h2 className="section-artistic-title text-[0.98rem] sm:text-lg leading-snug text-[var(--accent)] text-center px-0.5">
+                  {game.funnyTitle}
                 </h2>
-
-                <section className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 px-5 py-4 space-y-2.5">
-                  <div>
-                    <h3 className="unified-text font-bold text-[var(--accent-secondary)]">Cum se joacă</h3>
-                    <div className="mt-1 editorial-prose text-[var(--ink)]">
-                      <p>{activeMeta.instructions}</p>
-                    </div>
-                  </div>
-                  <div className="pt-2 border-t border-[var(--rule)]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="unified-text font-bold text-[var(--accent-secondary)]">Punctaj</h3>
-                      {bestScores[activeMeta.id] !== undefined && (
-                        <span className="unified-text text-[var(--ink-muted)] tabular-nums">
-                          Record personal: {bestScores[activeMeta.id]} / {activeMeta.maxScore} p.
-                        </span>
-                      )}
-                    </div>
-                    <ul className="mt-1 space-y-1 unified-text text-[var(--ink)] list-disc pl-5">
-                      {activeMeta.scoring.map((line, i) => (
-                        <li key={i} className="text-justify-ro">{line}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex justify-center pt-2">
-                    <button
-                      type="button"
-                      onClick={handleStartOrRegenerate}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-6 py-2 text-[0.92rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                    >
-                      <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>(Re)începe</span>
-                    </button>
-                  </div>
-                </section>
-
-                {gameStarted && (
-                  <>
-                    {activeMeta.id === 'vama' && (
-                      <VamaGame key={`vama-${roundKey}`} onFinish={(score) => handleFinishRound('vama', score)} onRestart={handleStartOrRegenerate} />
-                    )}
-                    {activeMeta.id === 'detectiv' && (
-                      <DetectivGame key={`detectiv-${roundKey}`} onFinish={(score) => handleFinishRound('detectiv', score)} onRestart={handleStartOrRegenerate} />
-                    )}
-                    {activeMeta.id === 'menestrel' && (
-                      <MenestrelGame key={`menestrel-${roundKey}`} onFinish={(score) => handleFinishRound('menestrel', score)} onRestart={handleStartOrRegenerate} />
-                    )}
-                    {activeMeta.id === 'cronologic' && (
-                      <ChronologicGame key={`cronologic-${roundKey}`} seed={roundKey} onFinish={(score) => handleFinishRound('cronologic', score)} onRestart={handleStartOrRegenerate} />
-                    )}
-                    {activeMeta.id === 'fuga' && (
-                      <FugaCiupercutelorGame key={`fuga-${roundKey}`} onFinish={(score) => handleFinishRound('fuga', score)} onRestart={handleStartOrRegenerate} />
-                    )}
-                  </>
-                )}
+              </button>
+            ))}
+          </div>
+        ) : (
+          activeMeta && (
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[var(--rule)] pb-3.5">
+                {otherGames.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => handleSelectGame(g.id)}
+                    className="rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-1.5 text-[0.8rem] sm:text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
+                  >
+                    {g.shortTitle}
+                  </button>
+                ))}
               </div>
-            )
-          )}
 
-          <SectionFooter plates={[FOOTER_PLATES.minstrel, FOOTER_PLATES.forest]} />
-        </article>
-      </main>
+              <h2 className="section-artistic-title text-2xl sm:text-3xl text-[var(--accent)] text-center">
+                {activeMeta.funnyTitle}
+              </h2>
 
-      <div className="sticky bottom-0 z-40 border-t border-[var(--rule)] bg-[var(--canvas)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2 sm:px-5 projection-container">
-          <button
-            type="button"
-            onClick={() => setPendingExit('coperta')}
-            aria-label="Spre lecții"
-            title="Spre lecții"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#7a2e28]/70 bg-[#fdfbf7]/95 px-3.5 text-[0.84rem] font-bold text-[#111111] shadow-xs hover:bg-[#f4e2e0] hover:border-[#7a2e28] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Spre lecții</span>
-          </button>
+              <section className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 px-5 py-4 space-y-2.5">
+                <div>
+                  <h3 className="unified-text font-bold text-[var(--accent-secondary)]">Cum se joacă</h3>
+                  <div className="mt-1 editorial-prose text-[var(--ink)]">
+                    <p>{activeMeta.instructions}</p>
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-[var(--rule)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="unified-text font-bold text-[var(--accent-secondary)]">Punctaj</h3>
+                    {bestScores[activeMeta.id] !== undefined && (
+                      <span className="unified-text text-[var(--ink-muted)] tabular-nums">
+                        Record personal: {bestScores[activeMeta.id]} / {activeMeta.maxScore} p.
+                      </span>
+                    )}
+                  </div>
+                  <ul className="mt-1 space-y-1 unified-text text-[var(--ink)] list-disc pl-5">
+                    {activeMeta.scoring.map((line, i) => (
+                      <li key={i} className="text-justify-ro">{line}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={handleStartOrRegenerate}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-6 py-2 text-[0.92rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  >
+                    <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>(Re)începe</span>
+                  </button>
+                </div>
+              </section>
 
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Sus"
-            title="Sus"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#7a2e28]/70 bg-[#fdfbf7]/95 px-3.5 text-[0.84rem] font-bold text-[#111111] shadow-xs hover:bg-[#f4e2e0] hover:border-[#7a2e28] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <ArrowUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Sus</span>
-          </button>
-        </div>
-      </div>
+              {gameStarted && (
+                <>
+                  {activeMeta.id === 'vama' && (
+                    <VamaGame key={`vama-${roundKey}`} onFinish={(score) => handleFinishRound('vama', score)} onRestart={handleStartOrRegenerate} />
+                  )}
+                  {activeMeta.id === 'detectiv' && (
+                    <DetectivGame key={`detectiv-${roundKey}`} onFinish={(score) => handleFinishRound('detectiv', score)} onRestart={handleStartOrRegenerate} />
+                  )}
+                  {activeMeta.id === 'menestrel' && (
+                    <MenestrelGame key={`menestrel-${roundKey}`} onFinish={(score) => handleFinishRound('menestrel', score)} onRestart={handleStartOrRegenerate} />
+                  )}
+                  {activeMeta.id === 'cronologic' && (
+                    <ChronologicGame key={`cronologic-${roundKey}`} seed={roundKey} onFinish={(score) => handleFinishRound('cronologic', score)} onRestart={handleStartOrRegenerate} />
+                  )}
+                  {activeMeta.id === 'fuga' && (
+                    <FugaCiupercutelorGame key={`fuga-${roundKey}`} onFinish={(score) => handleFinishRound('fuga', score)} onRestart={handleStartOrRegenerate} />
+                  )}
+                </>
+              )}
+            </div>
+          )
+        )}
 
-      {pendingExit && (
+        <SectionFooter plates={[FOOTER_PLATES.minstrel, FOOTER_PLATES.forest]} />
+      </article>
+
+      {confirmJoacaHome && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="exit-game-warning-title"
+          aria-labelledby="exit-game-home-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-4 backdrop-blur-[2px]"
         >
           <div className="w-full max-w-md rounded-xl border border-[var(--accent)] bg-[var(--surface-elevated)] p-6 shadow-xl space-y-4">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-6 h-6 shrink-0 text-[var(--poem-red)] mt-0.5" aria-hidden="true" />
               <div className="space-y-1.5">
-                <h2 id="exit-game-warning-title" className="section-artistic-title text-xl text-[var(--ink)]">
-                  {pendingExit === 'joaca-start'
-                    ? 'Atenție — reveniți la pagina Joacă?'
-                    : 'Atenție — părăsiți secțiunea Joacă?'}
+                <h2 id="exit-game-home-title" className="section-artistic-title text-xl text-[var(--ink)]">
+                  Atenție — reveniți la pagina Joacă?
                 </h2>
                 <p className="unified-text text-justify-ro text-[var(--ink-muted)]">
-                  {pendingExit === 'joaca-start'
-                    ? 'Jocul este în desfășurare. Dacă confirmați întoarcerea la pagina de start Joacă, performanța acumulată în această rundă se va pierde, iar jocul va fi restartat.'
-                    : 'Dacă părăsiți secțiunea Joacă și mergeți spre lecții, performanța de la jocuri se va pierde, iar la revenire runda va fi restartată.'}
+                  Jocul este în desfășurare. Dacă confirmați întoarcerea la pagina de start Joacă, performanța acumulată în această rundă se va pierde, iar jocul va fi restartat.
                 </p>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[var(--rule)]">
               <button
                 type="button"
-                onClick={() => setPendingExit(null)}
+                onClick={() => setConfirmJoacaHome(false)}
                 className="rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
               >
-                Rămân la jocuri
+                Rămân în joc
               </button>
               <button
                 type="button"
-                onClick={handleConfirmExit}
+                onClick={handleConfirmJoacaHome}
                 className="rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
               >
-                {pendingExit === 'joaca-start'
-                  ? 'Confirmă și revino la Joacă'
-                  : 'Confirmă și mergi la lecții'}
+                Confirmă și revino la Joacă
               </button>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }
