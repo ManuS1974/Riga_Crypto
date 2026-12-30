@@ -88,12 +88,15 @@ export interface LiteraryOpinion {
   quote?: string;
 }
 
+export type QuizLinkTarget = Omit<NavTarget, 'key'>;
+
 export interface QuizQuestion {
   id: string;
   category: 'lectura' | 'teorie';
   question: string;
   options: [string, string, string, string, string];
   correctIndices: number[]; // 1 or max 2 indices (0..4)
+  correctLinks: Record<number, QuizLinkTarget>;
   explanation: string;
 }
 
