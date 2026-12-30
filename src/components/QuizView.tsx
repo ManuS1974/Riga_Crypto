@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
-  AlertTriangle,
-  ArrowLeft,
-  ArrowUp,
   CheckCircle2,
   RotateCcw,
   XCircle,
@@ -22,7 +19,12 @@ import { SectionFooter } from './SectionFooter';
 import { HairlineOrnament } from './BotanicalIcons';
 
 interface QuizViewProps {
-  onNavigate: (section: SectionId, target?: Omit<NavTarget, 'key'>) => void;
+  onOpenFeedbackLink: (
+    section: SectionId,
+    target: Omit<NavTarget, 'key'>,
+    itemId: string
+  ) => void;
+  onRequestExit: (targetSection: SectionId) => void;
 }
 
 const OPTION_LETTERS = ['a', 'b', 'c', 'd', 'e'] as const;
@@ -56,7 +58,10 @@ function scrollToQuizTitle() {
   }
 }
 
-export function QuizView({ onNavigate }: QuizViewProps) {
+export function QuizView({
+  onOpenFeedbackLink,
+  onRequestExit,
+}: QuizViewProps) {
   const [questions, setQuestions] = useState<QuizQuestion[]>(() => generateQuizSet());
   const [answers, setAnswers] = useState<Record<string, number[]>>({});
   const [limitNoticeId, setLimitNoticeId] = useState<string | null>(null);
@@ -65,7 +70,6 @@ export function QuizView({ onNavigate }: QuizViewProps) {
   const [remainingSeconds, setRemainingSeconds] = useState<number>(() =>
     estimateQuizTime(questions).minutes * 60
   );
-  const [pendingExitTarget, setPendingExitTarget] = useState<SectionId | null>(null);
   const [bucketCursor, setBucketCursor] = useState<Record<ResultBucket, number>>({
     max: 0,
     partial: 0,
@@ -129,7 +133,6 @@ export function QuizView({ onNavigate }: QuizViewProps) {
     setAnswers({});
     setLimitNoticeId(null);
     setFinishReason(null);
-    setPendingExitTarget(null);
     setBucketCursor({ max: 0, partial: 0, zero: 0 });
     setRemainingSeconds(nextEstimate.minutes * 60);
     setPhase('intro');
@@ -153,18 +156,6 @@ export function QuizView({ onNavigate }: QuizViewProps) {
     });
   };
 
-  const handleRequestExit = (targetSection: SectionId) => {
-    setPendingExitTarget(targetSection);
-  };
-
-  const handleConfirmExit = () => {
-    const target = pendingExitTarget ?? 'coperta';
-    finishedGuardRef.current = true;
-    endAtRef.current = null;
-    setPendingExitTarget(null);
-    onNavigate(target);
-  };
-
   const itemResults = useMemo(
     () =>
       questions.map((q) => {
@@ -178,21 +169,36 @@ export function QuizView({ onNavigate }: QuizViewProps) {
   const totalScore = Number((itemsScore + QUIZ_OFFICE_POINTS).toFixed(2));
   const finalGrade = Number((totalScore / 10).toFixed(2));
 
+  const singleEligibleTotal = useMemo(
+    () => questions.filter((q) => q.correctIndices.length === 1).length,
+    [questions]
+  );
+  const dualEligibleTotal = useMemo(
+    () => questions.filter((q) => q.correctIndices.length > 1).length,
+    [questions]
+  );
+
   const bucketItems = useMemo(
     () => ({
-      max: itemResults.filter((r) => r.points === QUIZ_ITEM_MAX_POINTS).map((r) => r.q.id),
+      max: itemResults
+        .filter((r) => r.q.correctIndices.length === 1 && r.points === QUIZ_ITEM_MAX_POINTS)
+        .map((r) => r.q.id),
       partial: itemResults
-        .filter((r) => r.points > 0 && r.points < QUIZ_ITEM_MAX_POINTS)
+        .filter((r) => r.q.correctIndices.length > 1 && r.points > 0)
         .map((r) => r.q.id),
       zero: itemResults.filter((r) => r.points === 0).map((r) => r.q.id),
     }),
     [itemResults]
   );
 
-  const partialEligibleTotal = useMemo(
-    () => questions.filter((q) => q.correctIndices.length > 1).length,
-    [questions]
+  const dualPerfectCount = useMemo(
+    () =>
+      itemResults.filter(
+        (r) => r.q.correctIndices.length > 1 && r.points === QUIZ_ITEM_MAX_POINTS
+      ).length,
+    [itemResults]
   );
+  const dualPartialOnlyCount = bucketItems.partial.length - dualPerfectCount;
 
   const jumpToBucketItem = (bucket: ResultBucket) => {
     const ids = bucketItems[bucket];
@@ -215,13 +221,13 @@ export function QuizView({ onNavigate }: QuizViewProps) {
   const isLowTime = phase === 'active' && remainingSeconds <= LOW_TIME_SECONDS;
 
   return (
-    <div className="min-h-[calc(100vh-3.25rem)] flex flex-col">
+    <main className="mx-auto max-w-6xl py-4 sm:py-6 projection-container">
       {phase === 'active' && (
         <div
           role="timer"
           aria-live="off"
           aria-label={`Timp rămas: ${formatTimer(remainingSeconds)}`}
-          className={`fixed top-15 right-3 sm:right-5 z-40 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 shadow-md backdrop-blur-xs transition-colors ${
+          className={`fixed top-15 right-9 sm:right-12 z-40 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 shadow-md backdrop-blur-xs transition-colors ${
             isLowTime
               ? 'border-[var(--poem-red)] bg-[#fef2f2] text-[var(--poem-red)] dark:bg-[#3b1518] dark:text-[#f87171]'
               : 'border-[#7a2e28]/60 bg-[#fdfbf7]/95 text-[#111111]'
@@ -246,470 +252,411 @@ export function QuizView({ onNavigate }: QuizViewProps) {
         </div>
       )}
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 projection-container">
-        <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
-          <header className="text-center">
-            <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
+      <article className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
+        <header className="text-center">
+          <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
+            <button
+              type="button"
+              onClick={() => onRequestExit('introducere')}
+              title="Deschide secțiunea Introducere"
+              aria-label="Teste-grilă — revino la secțiunea Introducere"
+              className="hover:text-[var(--accent)] hover:underline decoration-[var(--accent)]/50 underline-offset-4 transition-colors cursor-pointer"
+            >
+              Teste-grilă
+            </button>
+          </h1>
+        </header>
+
+        {phase === 'intro' && (
+          <section
+            aria-label="Instrucțiuni și pornire test"
+            className="mt-6 mx-auto max-w-3xl rounded-xl border border-[var(--rule)] bg-[var(--surface)]/75 px-5 py-5 sm:px-7 sm:py-6 space-y-4"
+          >
+            <div className="space-y-2.5 unified-text text-[var(--ink)] text-justify-ro">
+              <p>
+                <strong className="text-[var(--accent)]">Cerință:</strong> Testul cuprinde{' '}
+                <strong className="tabular-nums">18 itemi</strong> (9 de lectură/versuri și 9 de
+                teorie/analiză). Bifează varianta sau variantele corecte (maximum 2 din 5).
+              </p>
+              <p>
+                <strong className="text-[var(--accent)]">Barem:</strong> Punctaj maxim{' '}
+                <strong className="tabular-nums text-[var(--accent-secondary)]">
+                  {QUIZ_TOTAL_MAX_POINTS},00 p.
+                </strong>{' '}
+                (<span className="tabular-nums">18 × {formatRo(QUIZ_ITEM_MAX_POINTS)} p. = 90,00 p.</span> +{' '}
+                <span className="tabular-nums">{formatRo(QUIZ_OFFICE_POINTS)} p.</span> din oficiu). La
+                itemii cu două răspunsuri corecte se acordă punctaj parțial:{' '}
+                <strong className="tabular-nums text-[var(--accent-secondary)]">+2,50 p.</strong> pentru
+                fiecare alegere corectă și{' '}
+                <strong className="tabular-nums text-[var(--accent)]">-2,50 p.</strong> pentru fiecare
+                alegere greșită (minim 0 p.). Nota finală = (punctaj itemi +{' '}
+                <span className="tabular-nums">10</span>) / <span className="tabular-nums">10</span>.
+              </p>
+              <p>
+                <strong className="text-[var(--accent)]">Desfășurare:</strong> Cronometrul pornește la
+                apăsarea butonului de mai jos; în ultimele 5 minute devine roșu. Testul se încheie și se
+                notează automat la expirarea timpului, la apăsarea simbolului{' '}
+                <strong className="font-bold">■</strong> de pe cronometru sau a butonului „Punctaj final și
+                explicații”. Părăsirea secțiunii prin „Spre lecții” pierde punctajul și restartează cu alt test.
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-[var(--accent)]/35 bg-[var(--surface-elevated)] px-4 py-3 text-center unified-text text-[var(--ink)]">
+              <span>Timp maxim estimat pentru acest test: </span>
+              <strong className="tabular-nums text-[var(--accent)]">
+                {timeEstimate.minutes} minute
+              </strong>
+              <span className="block text-[0.84rem] italic text-[var(--ink-muted)] mt-0.5">
+                Calculat dinamic pentru lectura enunțurilor, gândire și reacție, bifare și răzgândire.
+              </span>
+            </div>
+
+            <div className="pt-1 flex justify-center">
               <button
                 type="button"
-                onClick={() => handleRequestExit('introducere')}
-                title="Deschide secțiunea Introducere"
-                aria-label="Teste-grilă — revino la secțiunea Introducere"
-                className="hover:text-[var(--accent)] hover:underline decoration-[var(--accent)]/50 underline-offset-4 transition-colors cursor-pointer"
+                onClick={handleStartTest}
+                className="inline-flex items-center justify-center rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-7 py-2.5 text-[0.94rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
-                Teste-grilă
+                Începe testul
               </button>
-            </h1>
-          </header>
+            </div>
+          </section>
+        )}
 
-          {phase === 'intro' && (
+        {phase === 'active' && (
+          <>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--rule)] py-2.5 unified-text text-[var(--ink-muted)]">
+              <span className="tabular-nums">
+                Răspunși: {answeredCount} / {questions.length}
+              </span>
+              <button
+                type="button"
+                onClick={handleRegenerate}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3.5 py-1.5 text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Alt test</span>
+              </button>
+            </div>
+
+            <div className="mt-7 space-y-7">
+              {questions.map((q, index) => {
+                const selected = answers[q.id] ?? [];
+                return (
+                  <fieldset
+                    key={q.id}
+                    className="border-t border-[var(--rule)] pt-5 first:border-t-0 first:pt-0"
+                  >
+                    <legend className="w-full">
+                      <p className="unified-text font-semibold text-[var(--ink)] text-justify-ro">
+                        <span className="text-[var(--accent)] tabular-nums mr-2">
+                          {index + 1}.
+                        </span>
+                        {q.question}
+                      </p>
+                    </legend>
+
+                    <div className="mt-3 space-y-2">
+                      {q.options.map((opt, optIdx) => {
+                        const checked = selected.includes(optIdx);
+                        return (
+                          <label
+                            key={optIdx}
+                            className={`flex items-start gap-3 rounded-lg border px-4 py-2 cursor-pointer transition-colors ${
+                              checked
+                                ? 'border-[var(--accent)] bg-[var(--accent-soft)]/55 text-[var(--ink)]'
+                                : 'border-[var(--rule)] bg-[var(--canvas)]/70 text-[var(--ink)] hover:border-[var(--ink-muted)]'
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleOption(q.id, optIdx)}
+                              className="mt-1.5 h-4 w-4 shrink-0 accent-[var(--accent)] cursor-pointer"
+                            />
+                            <span className="unified-text text-justify-ro">
+                              <strong className="mr-2 text-[var(--accent)]">
+                                {OPTION_LETTERS[optIdx]})
+                              </strong>
+                              {opt}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    {limitNoticeId === q.id && (
+                      <p className="mt-2 flex items-center gap-1.5 unified-text text-[var(--accent)]">
+                        <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Puteți selecta maximum două variante de răspuns pentru un item.</span>
+                      </p>
+                    )}
+                  </fieldset>
+                );
+              })}
+
+              <HairlineOrnament />
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => finalizeTest('manual')}
+                  className="inline-flex items-center justify-center rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-5 py-2 text-[0.88rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  Punctaj final și explicații
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRegenerate}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-4 py-2 text-[0.88rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Alt test</span>
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        {phase === 'finished' && (
+          <div ref={resultsRef} className="mt-6 space-y-9 scroll-mt-20">
             <section
-              aria-label="Instrucțiuni și pornire test"
-              className="mt-6 mx-auto max-w-3xl rounded-xl border border-[var(--rule)] bg-[var(--surface)]/75 px-5 py-5 sm:px-7 sm:py-6 space-y-4"
+              aria-label="Rezultatul final al testului"
+              className="rounded-xl border border-[#2563eb] bg-[#1e40af] dark:bg-[#172554] px-5 py-7 sm:px-8 text-center text-white shadow-sm space-y-5"
             >
-              <div className="space-y-2.5 unified-text text-[var(--ink)] text-justify-ro">
-                <p>
-                  <strong className="text-[var(--accent)]">Cerință:</strong> Testul cuprinde{' '}
-                  <strong className="tabular-nums">18 itemi</strong> (9 de lectură/versuri și 9 de
-                  teorie/analiză). Bifează varianta sau variantele corecte (maximum 2 din 5).
-                </p>
-                <p>
-                  <strong className="text-[var(--accent)]">Barem:</strong> Punctaj maxim{' '}
-                  <strong className="tabular-nums text-[var(--accent-secondary)]">
-                    {QUIZ_TOTAL_MAX_POINTS},00 p.
+              <div className="space-y-1.5">
+                <div className="unified-text font-semibold text-[#dbeafe]">
+                  Rezultat final
+                </div>
+                {finishReason === 'timeout' && (
+                  <p className="unified-text italic text-[#fde68a]">
+                    Timpul alocat a expirat — rezultatul a fost calculat automat.
+                  </p>
+                )}
+                {finishReason === 'stopped' && (
+                  <p className="unified-text italic text-[#bfdbfe]">
+                    Test oprit din cronometru — rezultatul a fost calculat pentru răspunsurile date până în acest moment.
+                  </p>
+                )}
+                <div className="text-3xl sm:text-4xl font-bold tabular-nums text-white">
+                  {formatRo(totalScore)} / {QUIZ_TOTAL_MAX_POINTS},00 p.
+                </div>
+                <p className="unified-text text-[#e0e7ff]">
+                  Punctaj itemi:{' '}
+                  <strong className="tabular-nums text-white">
+                    {formatRo(itemsScore)} p.
                   </strong>{' '}
-                  (<span className="tabular-nums">18 × {formatRo(QUIZ_ITEM_MAX_POINTS)} p. = 90,00 p.</span> +{' '}
-                  <span className="tabular-nums">{formatRo(QUIZ_OFFICE_POINTS)} p.</span> din oficiu). La
-                  itemii cu două răspunsuri corecte se acordă punctaj parțial:{' '}
-                  <strong className="tabular-nums text-[var(--accent-secondary)]">+2,50 p.</strong> pentru
-                  fiecare alegere corectă și{' '}
-                  <strong className="tabular-nums text-[var(--accent)]">-2,50 p.</strong> pentru fiecare
-                  alegere greșită (minim 0 p.). Nota finală = (punctaj itemi +{' '}
-                  <span className="tabular-nums">10</span>) / <span className="tabular-nums">10</span>.
+                  + din oficiu:{' '}
+                  <strong className="tabular-nums text-white">
+                    {formatRo(QUIZ_OFFICE_POINTS)} p.
+                  </strong>
                 </p>
-                <p>
-                  <strong className="text-[var(--accent)]">Desfășurare:</strong> Cronometrul pornește la
-                  apăsarea butonului de mai jos; în ultimele 5 minute devine roșu. Testul se încheie și se
-                  notează automat la expirarea timpului, la apăsarea simbolului{' '}
-                  <strong className="font-bold">■</strong> de pe cronometru sau a butonului „Punctaj final și
-                  explicații”. Părăsirea paginii pierde punctajul și restartează cu alt test.
-                </p>
+
+                <div className="pt-1.5">
+                  <span className="inline-block rounded-lg bg-white/95 px-5 py-1.5 text-2xl sm:text-3xl font-bold tabular-nums text-[#dc2626] shadow-xs">
+                    Nota: {formatRo(finalGrade)}
+                  </span>
+                </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--accent)]/35 bg-[var(--surface-elevated)] px-4 py-3 text-center unified-text text-[var(--ink)]">
-                <span>Timp maxim estimat pentru acest test: </span>
-                <strong className="tabular-nums text-[var(--accent)]">
-                  {timeEstimate.minutes} minute
-                </strong>
-                <span className="block text-[0.84rem] italic text-[var(--ink-muted)] mt-0.5">
-                  Calculat dinamic pentru lectura enunțurilor, gândire și reacție, bifare și răzgândire.
-                </span>
+              <div className="mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <button
+                  type="button"
+                  disabled={bucketItems.max.length === 0}
+                  onClick={() => jumpToBucketItem('max')}
+                  title={
+                    bucketItems.max.length > 0
+                      ? 'Sari pe rând la itemii cu un singur răspuns corect rezolvați cu punctaj maxim'
+                      : 'Nu există itemi în această categorie'
+                  }
+                  className={`rounded-lg border border-[#bfdbfe] bg-white px-4 py-3 text-center text-[#111111] shadow-xs transition-all ${
+                    bucketItems.max.length > 0
+                      ? 'hover:bg-[#eff6ff] hover:border-[#60a5fa] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+                      : 'opacity-75 cursor-default'
+                  }`}
+                >
+                  <div className="text-[0.84rem] font-bold text-[#15803d]">Punctaj maxim</div>
+                  <div className="text-[0.75rem] text-[#585249]">răspuns unic</div>
+                  <div className="mt-0.5 text-2xl font-bold tabular-nums text-[#111111]">
+                    {bucketItems.max.length}/{singleEligibleTotal}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={bucketItems.partial.length === 0}
+                  onClick={() => jumpToBucketItem('partial')}
+                  title={
+                    bucketItems.partial.length > 0
+                      ? 'Sari pe rând la itemii cu două răspunsuri corecte care au primit punctaj'
+                      : 'Nu există itemi în această categorie'
+                  }
+                  className={`rounded-lg border border-[#bfdbfe] bg-white px-4 py-3 text-center text-[#111111] shadow-xs transition-all ${
+                    bucketItems.partial.length > 0
+                      ? 'hover:bg-[#eff6ff] hover:border-[#60a5fa] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+                      : 'opacity-75 cursor-default'
+                  }`}
+                >
+                  <div className="text-[0.84rem] font-bold text-[#92400e]">Punctaj parțial</div>
+                  <div className="text-[0.75rem] text-[#585249]">2 răspunsuri corecte</div>
+                  <div className="mt-0.5 text-2xl font-bold tabular-nums text-[#111111]">
+                    {bucketItems.partial.length}/{dualEligibleTotal}
+                  </div>
+                  {bucketItems.partial.length > 0 && (
+                    <div className="mt-0.5 text-[0.73rem] text-[#585249] tabular-nums">
+                      {dualPerfectCount} max. · {dualPartialOnlyCount} parț.
+                    </div>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={bucketItems.zero.length === 0}
+                  onClick={() => jumpToBucketItem('zero')}
+                  title={
+                    bucketItems.zero.length > 0
+                      ? 'Sari pe rând la itemii complet greșiți / 0 p.'
+                      : 'Nu există itemi în această categorie'
+                  }
+                  className={`rounded-lg border border-[#bfdbfe] bg-white px-4 py-3 text-center text-[#111111] shadow-xs transition-all ${
+                    bucketItems.zero.length > 0
+                      ? 'hover:bg-[#eff6ff] hover:border-[#60a5fa] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+                      : 'opacity-75 cursor-default'
+                  }`}
+                >
+                  <div className="text-[0.84rem] font-bold text-[#b91c1c]">Itemi complet greșiți / 0 p.</div>
+                  <div className="text-[0.75rem] text-[#585249]">din total test</div>
+                  <div className="mt-0.5 text-2xl font-bold tabular-nums text-[#111111]">
+                    {bucketItems.zero.length}/{questions.length}
+                  </div>
+                </button>
               </div>
 
               <div className="pt-1 flex justify-center">
                 <button
                   type="button"
-                  onClick={handleStartTest}
-                  className="inline-flex items-center justify-center rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-7 py-2.5 text-[0.94rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                >
-                  Începe testul
-                </button>
-              </div>
-            </section>
-          )}
-
-          {phase === 'active' && (
-            <>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--rule)] py-2.5 unified-text text-[var(--ink-muted)]">
-                <span className="tabular-nums">
-                  Răspunși: {answeredCount} / {questions.length}
-                </span>
-                <button
-                  type="button"
                   onClick={handleRegenerate}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3.5 py-1.5 text-[0.84rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#93c5fd] bg-white px-4 py-2 text-[0.88rem] font-bold text-[#111111] hover:bg-[#eff6ff] transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Alt test</span>
                 </button>
               </div>
+            </section>
 
-              <div className="mt-7 space-y-7">
-                {questions.map((q, index) => {
-                  const selected = answers[q.id] ?? [];
-                  return (
-                    <fieldset
-                      key={q.id}
-                      className="border-t border-[var(--rule)] pt-5 first:border-t-0 first:pt-0"
-                    >
-                      <legend className="w-full">
-                        <p className="unified-text font-semibold text-[var(--ink)] text-justify-ro">
-                          <span className="text-[var(--accent)] tabular-nums mr-2">
-                            {index + 1}.
-                          </span>
-                          {q.question}
-                        </p>
-                      </legend>
+            <section aria-label="Feedback individual pentru fiecare item" className="space-y-5">
+              <h2 className="unified-text font-bold text-[var(--ink)] border-b border-[var(--rule)] pb-2">
+                Feedback individual
+              </h2>
 
-                      <div className="mt-3 space-y-2">
-                        {q.options.map((opt, optIdx) => {
-                          const checked = selected.includes(optIdx);
-                          return (
-                            <label
-                              key={optIdx}
-                              className={`flex items-start gap-3 rounded-lg border px-4 py-2 cursor-pointer transition-colors ${
-                                checked
-                                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]/55 text-[var(--ink)]'
-                                  : 'border-[var(--rule)] bg-[var(--canvas)]/70 text-[var(--ink)] hover:border-[var(--ink-muted)]'
-                              }`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={() => toggleOption(q.id, optIdx)}
-                                className="mt-1.5 h-4 w-4 shrink-0 accent-[var(--accent)] cursor-pointer"
-                              />
-                              <span className="unified-text text-justify-ro">
-                                <strong className="mr-2 text-[var(--accent)]">
-                                  {OPTION_LETTERS[optIdx]})
-                                </strong>
-                                {opt}
-                              </span>
-                            </label>
-                          );
-                        })}
-                      </div>
+              {itemResults.map(({ q, selected, points }, index) => {
+                const isFull = points === QUIZ_ITEM_MAX_POINTS;
+                const isPartial = points > 0 && points < QUIZ_ITEM_MAX_POINTS;
 
-                      {limitNoticeId === q.id && (
-                        <p className="mt-2 flex items-center gap-1.5 unified-text text-[var(--accent)]">
+                return (
+                  <div
+                    key={q.id}
+                    id={`quiz-result-${q.id}`}
+                    className="scroll-mt-24 rounded-lg border border-[var(--rule)] bg-[var(--canvas)]/70 px-5 py-4 space-y-2.5 transition-colors"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="unified-text font-semibold text-[var(--ink-muted)] tabular-nums">
+                        Itemul {index + 1}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 unified-text font-semibold tabular-nums ${
+                          isFull
+                            ? 'text-[#15803d] dark:text-[#4ade80]'
+                            : isPartial
+                            ? 'text-[var(--gold)]'
+                            : 'text-[var(--accent)]'
+                        }`}
+                      >
+                        {isFull ? (
+                          <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        ) : isPartial ? (
                           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span>Puteți selecta maximum două variante de răspuns pentru un item.</span>
-                        </p>
-                      )}
-                    </fieldset>
-                  );
-                })}
+                        ) : (
+                          <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        )}
+                        {formatRo(points)} p.
+                      </span>
+                    </div>
 
-                <HairlineOrnament />
-
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => finalizeTest('manual')}
-                    className="inline-flex items-center justify-center rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-5 py-2 text-[0.88rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                  >
-                    Punctaj final și explicații
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleRegenerate}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-4 py-2 text-[0.88rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Alt test</span>
-                  </button>
-                </div>
-              </div>
-            </>
-          )}
-
-          {phase === 'finished' && (
-            <div ref={resultsRef} className="mt-6 space-y-9 scroll-mt-20">
-              <section
-                aria-label="Rezultatul final al testului"
-                className="rounded-xl border border-[#2563eb] bg-[#1e40af] dark:bg-[#172554] px-5 py-7 sm:px-8 text-center text-white shadow-sm space-y-5"
-              >
-                <div className="space-y-1.5">
-                  <div className="unified-text font-semibold text-[#dbeafe]">
-                    Rezultat final
-                  </div>
-                  {finishReason === 'timeout' && (
-                    <p className="unified-text italic text-[#fde68a]">
-                      Timpul alocat a expirat — rezultatul a fost calculat automat.
+                    <p className="unified-text font-semibold text-[var(--ink)] text-justify-ro">
+                      {q.question}
                     </p>
-                  )}
-                  {finishReason === 'stopped' && (
-                    <p className="unified-text italic text-[#bfdbfe]">
-                      Test oprit din cronometru — rezultatul a fost calculat pentru răspunsurile date până în acest moment.
-                    </p>
-                  )}
-                  <div className="text-3xl sm:text-4xl font-bold tabular-nums text-white">
-                    {formatRo(totalScore)} / {QUIZ_TOTAL_MAX_POINTS},00 p.
-                  </div>
-                  <p className="unified-text text-[#e0e7ff]">
-                    Punctaj itemi:{' '}
-                    <strong className="tabular-nums text-white">
-                      {formatRo(itemsScore)} p.
-                    </strong>{' '}
-                    + din oficiu:{' '}
-                    <strong className="tabular-nums text-white">
-                      {formatRo(QUIZ_OFFICE_POINTS)} p.
-                    </strong>
-                  </p>
 
-                  <div className="pt-1.5">
-                    <span className="inline-block rounded-lg bg-white/95 px-5 py-1.5 text-2xl sm:text-3xl font-bold tabular-nums text-[#dc2626] shadow-xs">
-                      Nota: {formatRo(finalGrade)}
-                    </span>
-                  </div>
-                </div>
+                    <div className="space-y-1.5 unified-text">
+                      {q.options.map((opt, optIdx) => {
+                        const isSelected = selected.includes(optIdx);
+                        const isCorrect = q.correctIndices.includes(optIdx);
+                        const linkTarget = q.correctLinks[optIdx];
 
-                <div className="mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <button
-                    type="button"
-                    disabled={bucketItems.max.length === 0}
-                    onClick={() => jumpToBucketItem('max')}
-                    title={
-                      bucketItems.max.length > 0
-                        ? 'Sari pe rând la itemii cu punctaj maxim'
-                        : 'Nu există itemi în această categorie'
-                    }
-                    className={`rounded-lg border border-[#bfdbfe] bg-white px-4 py-3 text-center text-[#111111] shadow-xs transition-all ${
-                      bucketItems.max.length > 0
-                        ? 'hover:bg-[#eff6ff] hover:border-[#60a5fa] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-                        : 'opacity-75 cursor-default'
-                    }`}
-                  >
-                    <div className="text-[0.84rem] font-bold text-[#15803d]">Punctaj maxim</div>
-                    <div className="mt-0.5 text-2xl font-bold tabular-nums text-[#111111]">
-                      {bucketItems.max.length}/{questions.length}
+                        let marker = '—';
+                        let tone = 'text-[var(--ink-muted)]';
+                        if (isCorrect) {
+                          marker = isSelected ? '✓' : '○';
+                          tone = 'text-[#15803d] dark:text-[#4ade80]';
+                        } else if (isSelected) {
+                          marker = '✕';
+                          tone = 'text-[var(--accent)]';
+                        }
+
+                        return (
+                          <div key={optIdx} className={`flex items-start gap-2 ${tone}`}>
+                            <span className="w-4 shrink-0 text-center" aria-hidden="true">
+                              {marker}
+                            </span>
+                            <span className="text-justify-ro">
+                              <strong className="mr-1.5">{OPTION_LETTERS[optIdx]})</strong>
+                              {isCorrect && linkTarget ? (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenFeedbackLink(linkTarget.section, linkTarget, q.id)}
+                                  className="inline text-left font-semibold text-[#15803d] dark:text-[#4ade80] underline decoration-[#15803d]/45 dark:decoration-[#4ade80]/50 underline-offset-4 hover:decoration-[#15803d] dark:hover:decoration-[#4ade80] cursor-pointer"
+                                >
+                                  {opt}
+                                </button>
+                              ) : (
+                                <span className={isSelected && !isCorrect ? 'line-through' : ''}>
+                                  {opt}
+                                </span>
+                              )}
+                              {isCorrect && (
+                                <span className="ml-2 font-normal text-[#15803d]/85 dark:text-[#4ade80]/85">
+                                  (variantă corectă)
+                                </span>
+                              )}
+                              {isSelected && !isCorrect && (
+                                <span className="ml-2 no-underline inline-block">
+                                  (selecție eronată)
+                                </span>
+                              )}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
-                  </button>
 
-                  <button
-                    type="button"
-                    disabled={bucketItems.partial.length === 0}
-                    onClick={() => jumpToBucketItem('partial')}
-                    title={
-                      bucketItems.partial.length > 0
-                        ? 'Sari pe rând la itemii cu punctaj parțial'
-                        : 'Nu există itemi în această categorie'
-                    }
-                    className={`rounded-lg border border-[#bfdbfe] bg-white px-4 py-3 text-center text-[#111111] shadow-xs transition-all ${
-                      bucketItems.partial.length > 0
-                        ? 'hover:bg-[#eff6ff] hover:border-[#60a5fa] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-                        : 'opacity-75 cursor-default'
-                    }`}
-                  >
-                    <div className="text-[0.84rem] font-bold text-[#92400e]">Punctaj parțial</div>
-                    <div className="mt-0.5 text-2xl font-bold tabular-nums text-[#111111]">
-                      {bucketItems.partial.length}/{partialEligibleTotal}
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled={bucketItems.zero.length === 0}
-                    onClick={() => jumpToBucketItem('zero')}
-                    title={
-                      bucketItems.zero.length > 0
-                        ? 'Sari pe rând la itemii complet greșiți / 0 p.'
-                        : 'Nu există itemi în această categorie'
-                    }
-                    className={`rounded-lg border border-[#bfdbfe] bg-white px-4 py-3 text-center text-[#111111] shadow-xs transition-all ${
-                      bucketItems.zero.length > 0
-                        ? 'hover:bg-[#eff6ff] hover:border-[#60a5fa] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-                        : 'opacity-75 cursor-default'
-                    }`}
-                  >
-                    <div className="text-[0.84rem] font-bold text-[#b91c1c]">Itemi complet greșiți / 0 p.</div>
-                    <div className="mt-0.5 text-2xl font-bold tabular-nums text-[#111111]">
-                      {bucketItems.zero.length}/{questions.length}
-                    </div>
-                  </button>
-                </div>
-
-                <div className="pt-1 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={handleRegenerate}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#93c5fd] bg-white px-4 py-2 text-[0.88rem] font-bold text-[#111111] hover:bg-[#eff6ff] transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Alt test</span>
-                  </button>
-                </div>
-              </section>
-
-              <section aria-label="Feedback individual pentru fiecare item" className="space-y-5">
-                <h2 className="unified-text font-bold text-[var(--ink)] border-b border-[var(--rule)] pb-2">
-                  Feedback individual
-                </h2>
-
-                {itemResults.map(({ q, selected, points }, index) => {
-                  const isFull = points === QUIZ_ITEM_MAX_POINTS;
-                  const isPartial = points > 0 && points < QUIZ_ITEM_MAX_POINTS;
-
-                  return (
-                    <div
-                      key={q.id}
-                      id={`quiz-result-${q.id}`}
-                      className="scroll-mt-24 rounded-lg border border-[var(--rule)] bg-[var(--canvas)]/70 px-5 py-4 space-y-2.5 transition-colors"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="unified-text font-semibold text-[var(--ink-muted)] tabular-nums">
-                          Itemul {index + 1}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 unified-text font-semibold tabular-nums ${
-                            isFull
-                              ? 'text-[#15803d] dark:text-[#4ade80]'
-                              : isPartial
-                              ? 'text-[var(--gold)]'
-                              : 'text-[var(--accent)]'
-                          }`}
-                        >
-                          {isFull ? (
-                            <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          ) : isPartial ? (
-                            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          )}
-                          {formatRo(points)} p.
-                        </span>
-                      </div>
-
-                      <p className="unified-text font-semibold text-[var(--ink)] text-justify-ro">
-                        {q.question}
+                    {selected.length === 0 && (
+                      <p className="unified-text italic text-[var(--accent)]">
+                        Nu a fost selectată nicio variantă pentru acest item.
                       </p>
+                    )}
 
-                      <div className="space-y-1.5 unified-text">
-                        {q.options.map((opt, optIdx) => {
-                          const isSelected = selected.includes(optIdx);
-                          const isCorrect = q.correctIndices.includes(optIdx);
-                          const linkTarget = q.correctLinks[optIdx];
-
-                          let marker = '—';
-                          let tone = 'text-[var(--ink-muted)]';
-                          if (isCorrect) {
-                            marker = isSelected ? '✓' : '○';
-                            tone = 'text-[#15803d] dark:text-[#4ade80]';
-                          } else if (isSelected) {
-                            marker = '✕';
-                            tone = 'text-[var(--accent)]';
-                          }
-
-                          return (
-                            <div key={optIdx} className={`flex items-start gap-2 ${tone}`}>
-                              <span className="w-4 shrink-0 text-center" aria-hidden="true">
-                                {marker}
-                              </span>
-                              <span className="text-justify-ro">
-                                <strong className="mr-1.5">{OPTION_LETTERS[optIdx]})</strong>
-                                {isCorrect && linkTarget ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => onNavigate(linkTarget.section, linkTarget)}
-                                    className="inline text-left font-semibold text-[#15803d] dark:text-[#4ade80] underline decoration-[#15803d]/45 dark:decoration-[#4ade80]/50 underline-offset-4 hover:decoration-[#15803d] dark:hover:decoration-[#4ade80] cursor-pointer"
-                                  >
-                                    {opt}
-                                  </button>
-                                ) : (
-                                  <span className={isSelected && !isCorrect ? 'line-through' : ''}>
-                                    {opt}
-                                  </span>
-                                )}
-                                {isCorrect && (
-                                  <span className="ml-2 font-normal text-[#15803d]/85 dark:text-[#4ade80]/85">
-                                    (variantă corectă)
-                                  </span>
-                                )}
-                                {isSelected && !isCorrect && (
-                                  <span className="ml-2 no-underline inline-block">
-                                    (selecție eronată)
-                                  </span>
-                                )}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {selected.length === 0 && (
-                        <p className="unified-text italic text-[var(--accent)]">
-                          Nu a fost selectată nicio variantă pentru acest item.
-                        </p>
-                      )}
-
-                      <div className="pt-2 border-t border-[var(--rule)] editorial-prose text-[var(--ink-muted)]">
-                        <p>{q.explanation}</p>
-                      </div>
+                    <div className="pt-2 border-t border-[var(--rule)] editorial-prose text-[var(--ink-muted)]">
+                      <p>{q.explanation}</p>
                     </div>
-                  );
-                })}
-              </section>
-            </div>
-          )}
-
-          <SectionFooter plates={[FOOTER_PLATES.dual, FOOTER_PLATES.geometry]} />
-        </article>
-      </main>
-
-      <div className="sticky bottom-0 z-40 border-t border-[var(--rule)] bg-[var(--canvas)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2 sm:px-5 projection-container">
-          <button
-            type="button"
-            onClick={() => handleRequestExit('coperta')}
-            aria-label="Spre lecții"
-            title="Spre lecții"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#7a2e28]/70 bg-[#fdfbf7]/95 px-3.5 text-[0.84rem] font-bold text-[#111111] shadow-xs hover:bg-[#f4e2e0] hover:border-[#7a2e28] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Spre lecții</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Sus"
-            title="Sus"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#7a2e28]/70 bg-[#fdfbf7]/95 px-3.5 text-[0.84rem] font-bold text-[#111111] shadow-xs hover:bg-[#f4e2e0] hover:border-[#7a2e28] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <ArrowUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Sus</span>
-          </button>
-        </div>
-      </div>
-
-      {pendingExitTarget && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="exit-quiz-warning-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-4 backdrop-blur-[2px]"
-        >
-          <div className="w-full max-w-md rounded-xl border border-[var(--accent)] bg-[var(--surface-elevated)] p-6 shadow-xl space-y-4">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="w-6 h-6 shrink-0 text-[var(--poem-red)] mt-0.5" aria-hidden="true" />
-              <div className="space-y-1.5">
-                <h2 id="exit-quiz-warning-title" className="section-artistic-title text-xl text-[var(--ink)]">
-                  Atenție — părăsiți secțiunea Teste?
-                </h2>
-                <p className="unified-text text-justify-ro text-[var(--ink-muted)]">
-                  Dacă părăsiți această pagină și mergeți spre lecții, punctajul și răspunsurile din test se vor pierde, iar la revenire va trebui să reîncepeți cu alt test.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[var(--rule)]">
-              <button
-                type="button"
-                onClick={() => setPendingExitTarget(null)}
-                className="rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea] transition-colors cursor-pointer"
-              >
-                Rămân la test
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmExit}
-                className="rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
-              >
-                Confirmă și mergi la lecții
-              </button>
-            </div>
+                  </div>
+                );
+              })}
+            </section>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+
+        <SectionFooter plates={[FOOTER_PLATES.dual, FOOTER_PLATES.geometry]} />
+      </article>
+    </main>
   );
 }
