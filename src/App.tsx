@@ -70,7 +70,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Sync projection state when user exits browser fullscreen
   useEffect(() => {
     const handleFsChange = () => {
       if (!document.fullscreenElement) {
@@ -86,19 +85,13 @@ export default function App() {
       target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
     const handleContextMenu = (e: MouseEvent) => {
-      if (!isEditable(e.target)) {
-        e.preventDefault();
-      }
+      if (!isEditable(e.target)) e.preventDefault();
     };
     const handleCopyOrCut = (e: ClipboardEvent) => {
-      if (!isEditable(e.target)) {
-        e.preventDefault();
-      }
+      if (!isEditable(e.target)) e.preventDefault();
     };
     const handleDragStart = (e: DragEvent) => {
-      if (e.target instanceof HTMLImageElement) {
-        e.preventDefault();
-      }
+      if (e.target instanceof HTMLImageElement) e.preventDefault();
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey;
@@ -139,7 +132,6 @@ export default function App() {
     });
   };
 
-  // Apply Romanian soft-hyphenation across all justified prose and card text nodes
   useEffect(() => {
     if (!isUnlocked) return;
     const root = appRef.current;
@@ -153,7 +145,6 @@ export default function App() {
     return () => observer.disconnect();
   }, [isUnlocked, activeSection]);
 
-  // Jump immediately (no scrolling animation) to the active section's title when a nav button is pressed
   useEffect(() => {
     if (!isUnlocked || navNonce === 0 || navTarget) return;
 
@@ -299,7 +290,7 @@ export default function App() {
       )}
 
       <ForestCrittersOverlay />
-      <FloatingTopButton alwaysVisible={activeSection === 'teste'} />
+      {activeSection !== 'teste' && activeSection !== 'joaca' && <FloatingTopButton />}
     </div>
   );
 }
