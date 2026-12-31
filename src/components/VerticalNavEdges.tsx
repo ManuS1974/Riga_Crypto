@@ -5,7 +5,6 @@ interface VerticalNavEdgesProps {
   onLessonsClick: () => void;
   onRightClick: () => void;
 }
-
 export function VerticalNavEdges({
   rightMode,
   onLessonsClick,

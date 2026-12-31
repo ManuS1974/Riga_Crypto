@@ -310,7 +310,6 @@ export function QuizView({
                 Calculat dinamic pentru lectura enunțurilor, gândire și reacție, bifare și răzgândire.
               </span>
             </div>
-
             <div className="pt-1 flex justify-center">
               <button
                 type="button"

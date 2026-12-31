@@ -297,7 +297,7 @@ export default function App() {
       />
 
       {/* Reserved side padding when vertical edge buttons are active so text is never covered */}
-      <div className={showVerticalEdges ? 'px-8 sm:px-12' : ''}>
+      <div className={showVerticalEdges ? 'pb-24' : ''}>
         {activeSection === 'coperta' && (
           <CoverView onSelectSection={navigateTo} />
         )}
