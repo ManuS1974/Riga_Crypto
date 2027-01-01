@@ -66,6 +66,7 @@ export default function App() {
   );
   const [restoreNonce, setRestoreNonce] = useState(0);
   const pendingRestoreScrollRef = useRef<number | null>(null);
+  const skipNextTopScrollRef = useRef(false);
   const appRef = useRef<HTMLDivElement | null>(null);
 
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
@@ -85,8 +86,7 @@ export default function App() {
   const [isProjection, setIsProjection] = useState(false);
 
   const isFeedbackReturnMode = quizReturnItemId !== null && activeSection !== 'teste';
-  const showVerticalEdges =
-    activeSection === 'teste' || activeSection === 'joaca' || isFeedbackReturnMode;
+  const showVerticalEdges = activeSection === 'teste' || activeSection === 'joaca';
 
   useEffect(() => {
     const root = document.documentElement;
@@ -176,6 +176,10 @@ export default function App() {
     if (!isUnlocked || navNonce === 0 || navTarget || pendingRestoreScrollRef.current !== null) {
       return;
     }
+    if (skipNextTopScrollRef.current) {
+      skipNextTopScrollRef.current = false;
+      return;
+    }
 
     const rafId = window.requestAnimationFrame(() => {
       if (activeSection === 'coperta') {
@@ -243,28 +247,13 @@ export default function App() {
   const backTarget: BackTargetKind | null =
     activeSection === 'coperta'
       ? null
+      : isFeedbackReturnMode
+      ? 'feedback'
       : dictReturnScroll !== null
       ? 'dictionar'
       : ANALYSIS_SUB_SECTIONS.includes(activeSection)
       ? 'analiza'
       : 'coperta';
-
-  const handleFloatingBack = () => {
-    if (dictReturnScroll !== null) {
-      const y = dictReturnScroll;
-      setDictReturnScroll(null);
-      pendingRestoreScrollRef.current = y;
-      setNavTarget(null);
-      setActiveSection('dictionar');
-      setRestoreNonce((n) => n + 1);
-      return;
-    }
-    if (ANALYSIS_SUB_SECTIONS.includes(activeSection)) {
-      navigateTo('analiza');
-      return;
-    }
-    navigateTo('coperta');
-  };
 
   const handleOpenFeedbackLink = (
     section: SectionId,
@@ -279,24 +268,47 @@ export default function App() {
 
   const handleReturnToQuiz = () => {
     const targetItemId = quizReturnItemId;
+    skipNextTopScrollRef.current = true;
     setQuizReturnItemId(null);
     setNavTarget(null);
     setActiveSection('teste');
 
     if (targetItemId) {
+      const scrollToResult = () => {
+        const el = document.getElementById(`quiz-result-${targetItemId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('jump-highlight');
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          window.setTimeout(() => el.classList.remove('jump-highlight'), 2500);
+        }
+      };
       window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          const el = document.getElementById(`quiz-result-${targetItemId}`);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.classList.remove('jump-highlight');
-            void el.offsetWidth;
-            el.classList.add('jump-highlight');
-            window.setTimeout(() => el.classList.remove('jump-highlight'), 2500);
-          }
-        });
+        window.requestAnimationFrame(scrollToResult);
       });
     }
+  };
+
+  const handleFloatingBack = () => {
+    if (isFeedbackReturnMode) {
+      handleReturnToQuiz();
+      return;
+    }
+    if (dictReturnScroll !== null) {
+      const y = dictReturnScroll;
+      setDictReturnScroll(null);
+      pendingRestoreScrollRef.current = y;
+      setNavTarget(null);
+      setActiveSection('dictionar');
+      setRestoreNonce((n) => n + 1);
+      return;
+    }
+    if (ANALYSIS_SUB_SECTIONS.includes(activeSection)) {
+      navigateTo('analiza');
+      return;
+    }
+    navigateTo('coperta');
   };
 
   const handleRequestLessonsExit = () => {
@@ -451,13 +463,8 @@ export default function App() {
 
       {showVerticalEdges ? (
         <VerticalNavEdges
-          rightMode={isFeedbackReturnMode ? 'back' : 'top'}
           onLessonsClick={handleRequestLessonsExit}
-          onRightClick={
-            isFeedbackReturnMode
-              ? handleReturnToQuiz
-              : () => window.scrollTo({ top: 0, behavior: 'smooth' })
-          }
+          onRightClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         />
       ) : (
         <>

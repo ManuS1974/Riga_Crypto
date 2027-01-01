@@ -755,6 +755,7 @@ export interface QuizTimeEstimate {
   readingSeconds: number;
   thinkingSeconds: number;
   checkingSeconds: number;
+  revisionSeconds: number;
 }
 
 function countWords(text: string): number {
@@ -763,32 +764,37 @@ function countWords(text: string): number {
 
 /**
  * Dynamically estimates the maximum allowed time in minutes for a quiz set
- * based on reading time, thinking/reaction time, and selection/revision time.
+ * based on reading time, thinking/reaction time, option selection, and
+ * explicit revision/reconsideration/final-check buffers.
  */
 export function estimateQuizTime(questions: QuizQuestion[]): QuizTimeEstimate {
   let readingSeconds = 0;
   let thinkingSeconds = 0;
   let checkingSeconds = 0;
+  let revisionSeconds = 90; // ~1.5 min final full-test verification pass
 
   for (const q of questions) {
     const words =
       countWords(q.question) +
       q.options.reduce((sum, opt) => sum + countWords(opt), 0);
-    // ~150 cuvinte/minut (0,40 s / cuvânt)
-    readingSeconds += Math.round(words * 0.4);
+    // ~133 cuvinte/minut (0,45 s / cuvânt) pentru lectură atentă a enunțului și a celor 5 variante
+    readingSeconds += Math.round(words * 0.45);
 
     const isDual = q.correctIndices.length > 1;
     if (q.category === 'lectura') {
-      thinkingSeconds += isDual ? 26 : 18;
+      thinkingSeconds += isDual ? 28 : 20;
     } else {
-      thinkingSeconds += isDual ? 32 : 24;
+      thinkingSeconds += isDual ? 35 : 26;
     }
 
-    checkingSeconds += isDual ? 15 : 10;
+    checkingSeconds += isDual ? 18 : 12;
+    // Timp dedicat ezitării, răzgândirii (debifare/rebifare) și recitirii comparative
+    revisionSeconds += isDual ? 18 : 12;
   }
 
-  const totalSeconds = readingSeconds + thinkingSeconds + checkingSeconds;
-  const minutes = Math.max(10, Math.ceil(totalSeconds / 60));
+  const totalSeconds =
+    readingSeconds + thinkingSeconds + checkingSeconds + revisionSeconds;
+  const minutes = Math.max(12, Math.ceil(totalSeconds / 60));
 
   return {
     minutes,
@@ -796,6 +802,7 @@ export function estimateQuizTime(questions: QuizQuestion[]): QuizTimeEstimate {
     readingSeconds,
     thinkingSeconds,
     checkingSeconds,
+    revisionSeconds,
   };
 }
 

@@ -1,11 +1,12 @@
 import { Undo2 } from 'lucide-react';
 
-export type BackTargetKind = 'coperta' | 'analiza' | 'dictionar';
+export type BackTargetKind = 'coperta' | 'analiza' | 'dictionar' | 'feedback';
 
 const TARGET_LABELS: Record<BackTargetKind, string> = {
   coperta: 'Copertă',
   analiza: 'Analiză',
   dictionar: 'Dicționar',
+  feedback: 'Feedback test',
 };
 
 interface FloatingBackButtonProps {

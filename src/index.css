@@ -23,18 +23,19 @@
   }
 
   .dark {
+    color-scheme: dark;
     --canvas: #141619;
     --surface: #1c2026;
     --surface-elevated: #22272e;
-    --ink: #ece7dd;
-    --ink-muted: #b1aa9e;
-    --rule: #343b45;
-    --accent: #df8d83;
-    --accent-soft: #312122;
+    --ink: #f1ece3;
+    --ink-muted: #c2bbb0;
+    --rule: #464f5d;
+    --accent: #ea998f;
+    --accent-soft: #3a2325;
     --accent-secondary: #83c2ba;
     --poem-red: #f87171;
     --button-ink: #111111;
-    --gold: #dfb867;
+    --gold: #e7c270;
   }
 
   html {
