@@ -18,21 +18,12 @@ import { renderWithRedStanzas, useJumpHighlight } from './HighlightHelpers';
 
 interface AnalysisHubProps {
   onSelectSubSection: (id: SectionId) => void;
+  navTarget?: NavTarget | null;
 }
 
-const HUB_SUBS: Array<{ id: SectionId; label: string }> = [
-  { id: 'crt-lit-general', label: 'Crt. lit-date generale' },
-  { id: 'crt-lit-arg', label: 'Crt. lit-argumente' },
-  { id: 'structura', label: 'Structura' },
-  { id: 'titlul', label: 'Titlul' },
-  { id: 'tema', label: 'Tema lit.' },
-  { id: 'limbaj', label: 'Limbaj artistic' },
-  { id: 'opozitii', label: 'Relații de opoziție/simetrie' },
-  { id: 'recurenta', label: 'Elemente de recurență' },
-  { id: 'opinii', label: 'Opinii critice' },
-];
+export function AnalysisHubView({ onSelectSubSection, navTarget = null }: AnalysisHubProps) {
+  useJumpHighlight(navTarget, 'analiza');
 
-export function AnalysisHubView({ onSelectSubSection }: AnalysisHubProps) {
   return (
     <main className="mx-auto max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 projection-container">
       <section className="rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)]/90 px-4 py-5 sm:px-8 sm:py-8">
@@ -40,7 +31,7 @@ export function AnalysisHubView({ onSelectSubSection }: AnalysisHubProps) {
 
         <header className="text-center">
           <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
-            Analiză
+            Repere de interpretare critică
           </h1>
           <div className="mt-2 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
             <p>
@@ -51,17 +42,33 @@ export function AnalysisHubView({ onSelectSubSection }: AnalysisHubProps) {
 
         <HairlineOrnament />
 
-        <div className="mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {HUB_SUBS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectSubSection(item.id)}
-              className="flex items-center justify-center rounded-md border border-[#c9bfb0] bg-[#fdfbf7] px-3 py-2 text-[0.86rem] font-bold text-[#111111] text-center leading-snug transition-colors hover:border-[#7a2e28] hover:bg-[#f6ecea] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 px-5 py-4 space-y-1.5">
+            <h2 className="unified-text font-bold text-[var(--accent)]">
+              Direcție estetică și construcție
+            </h2>
+            <p className="unified-text text-justify-ro text-[var(--ink)]">
+              Urmărește încadrarea în lirica interbelică, susținerea argumentată a apartenenței la modernism și decupajul compozițional în secvențe și planuri narative.
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 px-5 py-4 space-y-1.5">
+            <h2 className="unified-text font-bold text-[var(--accent)]">
+              Sensuri, simboluri și contraste
+            </h2>
+            <p className="unified-text text-justify-ro text-[var(--ink)]">
+              Aprofundează semnificația numelor din frontispiciu, drama cunoașterii dintre regnul umed și idealul solar, precum și oglindirile simetrice dintre lumi.
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 px-5 py-4 space-y-1.5">
+            <h2 className="unified-text font-bold text-[var(--accent)]">
+              Expresivitate și ecou în critică
+            </h2>
+            <p className="unified-text text-justify-ro text-[var(--ink)]">
+              Pune în lumină alchimia lexicală și recurența motivelor-cheie alături de judecățile esențiale formulate de exegeții operei barbiene.
+            </p>
+          </div>
         </div>
 
         <SectionFooter plates={[FOOTER_PLATES.dual, FOOTER_PLATES.tema]} />

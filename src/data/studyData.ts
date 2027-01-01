@@ -358,7 +358,7 @@ export const TEMA_CONTENT = {
   intro:
     'Dincolo de vraja unei iubiri refuzate, balada înalță o întrebare veche cât omul: cât de departe poate urca o făptură spre lumina cunoașterii fără a se pierde pe sine?',
   paragraphs: [
-    'Tema centrală o constituie iubirea imposibilă dintre două ființe aparținând unor lumi și regnuri incompatibile — omul (Enigel) și planta personificată (Crypto). În plan profund, însă, această istorie eșuată devine o alegorie despre problematica cunoașterii și aspirația spiritului către absolut.',
+    'Tema o constituie iubirea imposibilă dintre două ființe aparținând unor lumi și regnuri incompatibile — omul (Enigel) și planta personificată (Crypto). În plan profund, însă, această istorie eșuată devine o alegorie despre problematica cunoașterii și aspirația spiritului către absolut.',
     'Spre deosebire de viziunea romantică din „Luceafărul” eminescian, unde incompatibilitatea separa geniul nemuritor de fata de împărat, Ion Barbu răstoarnă perspectivele: de această dată, ființa masculină aparține regnului inferior, teluric și instinctual, lipsit de puterea de a se înălța la nivelul rațiunii. Astfel, opera nu evocă doar suferința sentimentală, ci și asumarea lucidă a propriilor limite ontologice.',
   ],
   axes: [
@@ -1025,6 +1025,13 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'text', stanza: 1 },
   },
   {
+    term: 'crai',
+    category: 'arhaisme și regionalisme',
+    definition: 'Rege, principe, domnitor; folosit în poem alături de „rigă” pentru a accentua contrastul ironic dintre titulatura măreață și neputința personajului.',
+    context: '„Crai Crypto, inimă ascunsă” (str. 5).',
+    linkTarget: { section: 'text', stanza: 5 },
+  },
+  {
     term: 'eunuc',
     category: 'arhaisme și regionalisme',
     definition: 'Slujitor de curte aflat în preajma suveranului; simbolizează în poem sterilitatea și decrepitudinea împărăției lui Crypto.',
@@ -1046,6 +1053,13 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'text', stanza: 2 },
   },
   {
+    term: 'menestrel',
+    category: 'arhaisme și regionalisme',
+    definition: 'Cântăreț și poet rătăcitor din Evul Mediu occidental, invitat la ospețe nobiliare; în baladă este povestitorul liric îndemnat să cânte legenda lui Crypto.',
+    context: '„Menestrel trist, mai aburit” (str. 1).',
+    linkTarget: { section: 'text', stanza: 1 },
+  },
+  {
     term: 'nărăvaș',
     category: 'arhaisme și regionalisme',
     definition: 'Capricios, încăpățânat, cu apucături rele, potrivnic rânduielii firești.',
@@ -1060,6 +1074,13 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'text', stanza: 7 },
   },
   {
+    term: 'pădureț',
+    category: 'arhaisme și regionalisme',
+    definition: 'Sălbatic, crescut liber în pădure; desemnează aici viețuitoarele mărunte ale codrului care cercetează poiana rigăi.',
+    context: '„Des cercetat de pădureți” (str. 5).',
+    linkTarget: { section: 'text', stanza: 5 },
+  },
+  {
     term: 'pecete',
     category: 'arhaisme și regionalisme',
     definition: 'Sigiliu, semn întipărit; în str. 24 sugerează stigmatele arzătoare ale soarelui care sparg pălăria ciupercii.',
@@ -1072,6 +1093,13 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     definition: 'Formă veche a prepoziției „pe”, păstrată în vorbirea arhaică ori solemnă.',
     context: '„Laponă mică, liniștită, / Cu piei, pre nume Enigel.” (str. 8).',
     linkTarget: { section: 'text', stanza: 8 },
+  },
+  {
+    term: 'preacuminte',
+    category: 'arhaisme și regionalisme',
+    definition: 'Foarte înțeleaptă, chibzuită, stăpână pe sine; epitet moral arhaic atribuit laponei Enigel.',
+    context: '„— Plângi, preacuminte Enigel!” (str. 22).',
+    linkTarget: { section: 'text', stanza: 22 },
   },
   {
     term: 'puiacă',
@@ -1180,6 +1208,20 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'text', stanza: 27 },
   },
   {
+    term: 'mușchi (crud)',
+    category: 'elemente din natură',
+    definition: 'Plantă criptogamă mică, verde și catifelată, care formează un covor moale pe solul umed al pădurii; loc de popas pentru Enigel și turmele ei.',
+    context: '„Ea poposi pe mușchiul crud” (str. 9).',
+    linkTarget: { section: 'text', stanza: 9 },
+  },
+  {
+    term: 'ren',
+    category: 'elemente din natură',
+    definition: 'Mamifer rumegător adaptat zonelor polare reci, cu coarne ramificate; însoțitor al laponei în drumul transhumanței spre sud.',
+    context: '„În noul an, să-și ducă renii” (str. 9).',
+    linkTarget: { section: 'text', stanza: 9 },
+  },
+  {
     term: 'transhumanță',
     category: 'elemente din natură',
     definition: 'Migrație sezonieră a păstorilor și a turmelor între zonele de iernat și cele de pășunat; simbolizează în baladă drumul inițiatic al laponei spre sud.',
@@ -1201,6 +1243,12 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     definition: 'La propriu, acoperit de abur; cu sens figurat în poem înseamnă cu privirea încețoșată, ușor amețit de vin și de atmosfera melancolică de la finalul nunții.',
     context: '„Menestrel trist, mai aburit / Ca vinul vechi ciocnit la nuntă” (str. 1).',
     linkTarget: { section: 'text', stanza: 1 },
+  },
+  {
+    term: 'alchimie (lexicală)',
+    category: 'cuv. cu sens figurat',
+    definition: 'Sensul propriu trimite la știința străveche de a preschimba metalele în aur; folosit figurat, desemnează meșteșugul subtil al poetului de a concentra și transfigura cuvintele în imagini sugestive.',
+    linkTarget: { section: 'analiza', highlight: 'alchimia' },
   },
   {
     term: 'aprins (inel)',
@@ -1259,6 +1307,13 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'text', stanza: 19 },
   },
   {
+    term: 'spartul (nunții)',
+    category: 'cuv. cu sens figurat',
+    definition: 'Sensul propriu evocă spargerea unui obiect; în expresia „la spartul nunții” capătă înțelesul de sfârșit al petrecerii, când oaspeții se retrag în tihnă.',
+    context: '„La spartul nunții, în cămară.” (str. 4).',
+    linkTarget: { section: 'text', stanza: 4 },
+  },
+  {
     term: 'stins (cântec)',
     category: 'cuv. cu sens figurat',
     definition: 'În acest context, „stins” înseamnă „spus încet”, cu glas potolit, domol și melancolic, fără avântul vesel al petrecerii de odinioară.',
@@ -1292,6 +1347,12 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     category: 'neologisme',
     definition: 'Principiu estetic și filozofic asociat rațiunii, ordinii, măsurii și luminii solare (de la zeul Apollo); în analiză o caracterizează pe Enigel.',
     linkTarget: { section: 'crt-lit-arg', highlight: 'apolinic' },
+  },
+  {
+    term: 'baladesc',
+    category: 'neologisme',
+    definition: 'Care ține de structura, tonul narativ și tensiunea dramatică specifice baladei.',
+    linkTarget: { section: 'opinii', highlight: 'baladescului' },
   },
   {
     term: 'contingent',
@@ -1366,6 +1427,12 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'specia', highlight: 'fabulativ' },
   },
   {
+    term: 'frontispiciu',
+    category: 'neologisme',
+    definition: 'Partea de deschidere a unei cărți ori a unei clădiri; cu sens literar, desemnează titlul și formulele inițiale care anunță tema unei opere.',
+    linkTarget: { section: 'analiza', highlight: 'frontispiciu' },
+  },
+  {
     term: 'hybris',
     category: 'neologisme',
     definition: 'Îndrăzneală nemăsurată, trufie de a depăși limitele firești ale propriei condiții, pedepsită tragic; explică eșecul lui Crypto.',
@@ -1390,6 +1457,12 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     linkTarget: { section: 'titlul', highlight: 'intertext' },
   },
   {
+    term: 'lexic / lexical',
+    category: 'neologisme',
+    definition: 'Totalitatea cuvintelor unei limbi ori ale unui text literar; modul în care poetul îmbină arhaismele cu neologismele și termenii rari.',
+    linkTarget: { section: 'crt-lit-arg', highlight: 'lexicale' },
+  },
+  {
     term: 'metamorfoză',
     category: 'neologisme',
     definition: 'Transformare profundă de formă și natură; în finalul baladei desemnează preschimbarea ciupercii comestibile în ciupercă toxică.',
@@ -1406,6 +1479,12 @@ export const DICTIONARY_ENTRIES: DictionaryEntry[] = [
     category: 'neologisme',
     definition: 'Care privește natura profundă a existenței și treptele ființării; în analiză separă regnul vegetal de cel uman.',
     linkTarget: { section: 'tema', highlight: 'ontologice' },
+  },
+  {
+    term: 'oximoron',
+    category: 'neologisme',
+    definition: 'Figură de stil constând în alăturarea a doi termeni cu sensuri contradictorii, pentru a crea o imagine poetică surprinzătoare (de ex., „lămpi de gheață”).',
+    linkTarget: { section: 'limbaj', highlight: 'Oximoronul' },
   },
   {
     term: 'parnasian',

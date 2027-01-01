@@ -297,7 +297,7 @@ export function QuizView({
                 apăsarea butonului de mai jos; în ultimele 5 minute devine roșu. Testul se încheie și se
                 notează automat la expirarea timpului, la apăsarea simbolului{' '}
                 <strong className="font-bold">■</strong> de pe cronometru sau a butonului „Punctaj final și
-                explicații”. Părăsirea secțiunii prin „Spre lecții” pierde punctajul și restartează cu alt test.
+                explicații”. Părăsirea secțiunii prin „Copertă” pierde punctajul și restartează cu alt test.
               </p>
             </div>
 

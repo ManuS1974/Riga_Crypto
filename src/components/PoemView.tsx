@@ -1,4 +1,4 @@
-import { POEM_AUTHOR, POEM_STANZAS, POEM_SUBTITLE, POEM_TITLE } from '../data/poemData';
+import { POEM_STANZAS } from '../data/poemData';
 import { FOOTER_PLATES } from '../data/studyData';
 import { NavTarget, PoemStanza, SectionId } from '../types';
 import { PageBanner } from './PageBanner';
@@ -66,15 +66,9 @@ export function PoemView({ onNavigate, navTarget }: PoemViewProps) {
 
         <header className="text-center">
           <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
-            {POEM_TITLE}
+            Textul integral al baladei
           </h1>
-          <p className="mt-1.5 unified-text italic text-[var(--ink-muted)]">
-            — {POEM_SUBTITLE} —
-          </p>
-          <p className="mt-1 unified-text font-semibold text-[var(--ink)]">
-            de {POEM_AUTHOR}
-          </p>
-          <div className="mt-3 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
+          <div className="mt-2.5 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
             <p>
               Cântecul menestrelului se desface aici în toată întregimea sa, despărțit în cele cinci tablouri ale poveștii; numerele roșii însoțesc fiecare treaptă a drumului dintre umbră și soare.
             </p>

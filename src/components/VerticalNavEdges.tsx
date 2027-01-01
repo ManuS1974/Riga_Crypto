@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUp, Undo2 } from 'lucide-react';
+import { ArrowUp, Undo2 } from 'lucide-react';
 
 interface VerticalNavEdgesProps {
   rightMode: 'top' | 'back';
@@ -15,8 +15,8 @@ export function VerticalNavEdges({
       <button
         type="button"
         onClick={onLessonsClick}
-        aria-label="Spre lecții"
-        title="Spre lecții"
+        aria-label="Înapoi la Copertă"
+        title="Copertă"
         style={{
           position: 'fixed',
           left: '16px',
@@ -38,8 +38,8 @@ export function VerticalNavEdges({
           whiteSpace: 'nowrap',
         }}
       >
-        <ArrowLeft size={16} color="#7a2e28" aria-hidden="true" />
-        <span>Spre lecții</span>
+        <Undo2 size={16} color="#7a2e28" aria-hidden="true" />
+        <span>Copertă</span>
       </button>
 
       <button

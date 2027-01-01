@@ -133,14 +133,12 @@ function RoundSummary({
   correctCount,
   totalCount,
   hintsUsed,
-  onRestart,
 }: {
   score: number;
   maxScore: number;
   correctCount: number;
   totalCount: number;
   hintsUsed: number;
-  onRestart: () => void;
 }) {
   const ratio = maxScore > 0 ? score / maxScore : 0;
   const verdict =
@@ -164,21 +162,11 @@ function RoundSummary({
         · Indicii folosite: <strong className="tabular-nums">{hintsUsed}</strong>
       </p>
       <p className="unified-text italic text-[var(--ink-muted)]">{verdict}</p>
-      <div className="pt-2">
-        <button
-          type="button"
-          onClick={onRestart}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Alt set</span>
-        </button>
-      </div>
     </div>
   );
 }
 
-function VamaGame({ onFinish, onRestart }: { onFinish: (score: number) => void; onRestart: () => void }) {
+function VamaGame({ onFinish }: { onFinish: (score: number) => void }) {
   const items = useMemo<CustomsItem[]>(() => shuffle(VAMA_ITEMS).slice(0, 8), []);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -216,7 +204,7 @@ function VamaGame({ onFinish, onRestart }: { onFinish: (score: number) => void; 
     <div className="space-y-4">
       {feedback && <LastFeedbackCard feedback={feedback} />}
       {done ? (
-        <RoundSummary score={score} maxScore={80} correctCount={correctCount} totalCount={items.length} hintsUsed={hintsUsed} onRestart={onRestart} />
+        <RoundSummary score={score} maxScore={80} correctCount={correctCount} totalCount={items.length} hintsUsed={hintsUsed} />
       ) : (
         <div className="rounded-xl border border-[var(--rule)] bg-[var(--canvas)]/75 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-2.5 unified-text text-[var(--ink-muted)]">
@@ -268,7 +256,7 @@ interface DictRoundItem {
   options: Array<{ term: string; definition: string }>;
 }
 
-function DetectivGame({ onFinish, onRestart }: { onFinish: (score: number) => void; onRestart: () => void }) {
+function DetectivGame({ onFinish }: { onFinish: (score: number) => void }) {
   const rounds = useMemo<DictRoundItem[]>(() => {
     const selected = shuffle(DICTIONARY_ENTRIES).slice(0, 8);
     return selected.map((entry) => {
@@ -325,7 +313,7 @@ function DetectivGame({ onFinish, onRestart }: { onFinish: (score: number) => vo
     <div className="space-y-4">
       {feedback && <LastFeedbackCard feedback={feedback} />}
       {done ? (
-        <RoundSummary score={score} maxScore={80} correctCount={correctCount} totalCount={rounds.length} hintsUsed={hintsUsed} onRestart={onRestart} />
+        <RoundSummary score={score} maxScore={80} correctCount={correctCount} totalCount={rounds.length} hintsUsed={hintsUsed} />
       ) : (
         <div className="rounded-xl border border-[var(--rule)] bg-[var(--canvas)]/75 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-2.5 unified-text text-[var(--ink-muted)]">
@@ -374,7 +362,7 @@ function DetectivGame({ onFinish, onRestart }: { onFinish: (score: number) => vo
   );
 }
 
-function MenestrelGame({ onFinish, onRestart }: { onFinish: (score: number) => void; onRestart: () => void }) {
+function MenestrelGame({ onFinish }: { onFinish: (score: number) => void }) {
   const items = useMemo<Array<VerseChallenge & { shuffledOptions: string[] }>>(
     () => shuffle(VERSE_CHALLENGES).slice(0, 7).map((c) => ({ ...c, shuffledOptions: shuffle([...c.options]) })),
     []
@@ -415,7 +403,7 @@ function MenestrelGame({ onFinish, onRestart }: { onFinish: (score: number) => v
     <div className="space-y-4">
       {feedback && <LastFeedbackCard feedback={feedback} />}
       {done ? (
-        <RoundSummary score={score} maxScore={84} correctCount={correctCount} totalCount={items.length} hintsUsed={hintsUsed} onRestart={onRestart} />
+        <RoundSummary score={score} maxScore={84} correctCount={correctCount} totalCount={items.length} hintsUsed={hintsUsed} />
       ) : (
         <div className="rounded-xl border border-[var(--rule)] bg-[var(--canvas)]/75 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-2.5 unified-text text-[var(--ink-muted)]">
@@ -466,7 +454,7 @@ function MenestrelGame({ onFinish, onRestart }: { onFinish: (score: number) => v
   );
 }
 
-function ChronologicGame({ seed, onFinish, onRestart }: { seed: number; onFinish: (score: number) => void; onRestart: () => void }) {
+function ChronologicGame({ seed, onFinish }: { seed: number; onFinish: (score: number) => void }) {
   const { setTitle, correctOrder, initialOrder } = useMemo(() => {
     const presetIdx = seed % (TIMELINE_SET_PRESETS.length + 1);
     let chosen: TimelineEvent[];
@@ -634,16 +622,6 @@ function ChronologicGame({ seed, onFinish, onRestart }: { seed: number; onFinish
                   <strong className="tabular-nums text-[var(--accent-secondary)]">{result.exactCount} / 6</strong>
                   {result.bonus > 0 && ' · Bonus fără indicii: +15 p.!'}
                 </p>
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={onRestart}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Alt set</span>
-                  </button>
-                </div>
               </div>
               {result.exactCount < 6 && (
                 <div className="space-y-2">
@@ -825,19 +803,19 @@ export function GamesView({ onInsideGameChange, joacaHomeNonce }: GamesViewProps
               {gameStarted && (
                 <>
                   {activeMeta.id === 'vama' && (
-                    <VamaGame key={`vama-${roundKey}`} onFinish={(score) => handleFinishRound('vama', score)} onRestart={handleStartOrRegenerate} />
+                    <VamaGame key={`vama-${roundKey}`} onFinish={(score) => handleFinishRound('vama', score)} />
                   )}
                   {activeMeta.id === 'detectiv' && (
-                    <DetectivGame key={`detectiv-${roundKey}`} onFinish={(score) => handleFinishRound('detectiv', score)} onRestart={handleStartOrRegenerate} />
+                    <DetectivGame key={`detectiv-${roundKey}`} onFinish={(score) => handleFinishRound('detectiv', score)} />
                   )}
                   {activeMeta.id === 'menestrel' && (
-                    <MenestrelGame key={`menestrel-${roundKey}`} onFinish={(score) => handleFinishRound('menestrel', score)} onRestart={handleStartOrRegenerate} />
+                    <MenestrelGame key={`menestrel-${roundKey}`} onFinish={(score) => handleFinishRound('menestrel', score)} />
                   )}
                   {activeMeta.id === 'cronologic' && (
-                    <ChronologicGame key={`cronologic-${roundKey}`} seed={roundKey} onFinish={(score) => handleFinishRound('cronologic', score)} onRestart={handleStartOrRegenerate} />
+                    <ChronologicGame key={`cronologic-${roundKey}`} seed={roundKey} onFinish={(score) => handleFinishRound('cronologic', score)} />
                   )}
                   {activeMeta.id === 'fuga' && (
-                    <FugaCiupercutelorGame key={`fuga-${roundKey}`} onFinish={(score) => handleFinishRound('fuga', score)} onRestart={handleStartOrRegenerate} />
+                    <FugaCiupercutelorGame key={`fuga-${roundKey}`} onFinish={(score) => handleFinishRound('fuga', score)} />
                   )}
                 </>
               )}

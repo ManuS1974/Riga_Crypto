@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { hyphenateRomanianDom } from './utils/hyphenateRo';
-import { NavTarget, SectionId } from './types';
+import { DictionaryCategory, NavTarget, SectionId } from './types';
 import { UtilityBar } from './components/UtilityBar';
 import { CoverView } from './components/CoverView';
 import { PoemView } from './components/PoemView';
@@ -28,11 +28,24 @@ import { QuizView } from './components/QuizView';
 import { GamesView } from './components/GamesView';
 import { AccessGate } from './components/AccessGate';
 import { FloatingTopButton } from './components/FloatingTopButton';
+import { BackTargetKind, FloatingBackButton } from './components/FloatingBackButton';
 import { VerticalNavEdges } from './components/VerticalNavEdges';
 import { ForestCrittersOverlay } from './components/ForestCrittersOverlay';
 
 const THEME_STORAGE_KEY = 'riga-crypto-theme';
 const ACCESS_SESSION_KEY = 'riga-crypto-unlocked';
+
+const ANALYSIS_SUB_SECTIONS: SectionId[] = [
+  'crt-lit-general',
+  'crt-lit-arg',
+  'structura',
+  'titlul',
+  'tema',
+  'limbaj',
+  'opozitii',
+  'recurenta',
+  'opinii',
+];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('coperta');
@@ -47,6 +60,12 @@ export default function App() {
   } | null>(null);
   const [isInsideGame, setIsInsideGame] = useState(false);
   const [joacaHomeNonce, setJoacaHomeNonce] = useState(0);
+  const [dictReturnScroll, setDictReturnScroll] = useState<number | null>(null);
+  const [dictionaryCategory, setDictionaryCategory] = useState<DictionaryCategory>(
+    'arhaisme și regionalisme'
+  );
+  const [restoreNonce, setRestoreNonce] = useState(0);
+  const pendingRestoreScrollRef = useRef<number | null>(null);
   const appRef = useRef<HTMLDivElement | null>(null);
 
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
@@ -154,7 +173,9 @@ export default function App() {
   }, [isUnlocked, activeSection]);
 
   useEffect(() => {
-    if (!isUnlocked || navNonce === 0 || navTarget) return;
+    if (!isUnlocked || navNonce === 0 || navTarget || pendingRestoreScrollRef.current !== null) {
+      return;
+    }
 
     const rafId = window.requestAnimationFrame(() => {
       if (activeSection === 'coperta') {
@@ -179,7 +200,29 @@ export default function App() {
     return () => window.cancelAnimationFrame(rafId);
   }, [isUnlocked, activeSection, navNonce, navTarget]);
 
+  useEffect(() => {
+    if (!isUnlocked || pendingRestoreScrollRef.current === null) return;
+    const targetY = pendingRestoreScrollRef.current;
+    pendingRestoreScrollRef.current = null;
+
+    const applyScroll = () => {
+      window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+    };
+    const rafId = window.requestAnimationFrame(() => {
+      applyScroll();
+      window.requestAnimationFrame(applyScroll);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isUnlocked, activeSection, restoreNonce]);
+
   const navigateTo = (section: SectionId, target?: Omit<NavTarget, 'key'>) => {
+    if (activeSection === 'dictionar' && target && section !== 'dictionar') {
+      setDictReturnScroll(window.scrollY);
+    } else {
+      setDictReturnScroll(null);
+    }
+
+    pendingRestoreScrollRef.current = null;
     if (section === 'teste') {
       setQuizReturnItemId(null);
       setQuizMounted(true);
@@ -195,6 +238,32 @@ export default function App() {
       setNavTarget(null);
       setNavNonce((n) => n + 1);
     }
+  };
+
+  const backTarget: BackTargetKind | null =
+    activeSection === 'coperta'
+      ? null
+      : dictReturnScroll !== null
+      ? 'dictionar'
+      : ANALYSIS_SUB_SECTIONS.includes(activeSection)
+      ? 'analiza'
+      : 'coperta';
+
+  const handleFloatingBack = () => {
+    if (dictReturnScroll !== null) {
+      const y = dictReturnScroll;
+      setDictReturnScroll(null);
+      pendingRestoreScrollRef.current = y;
+      setNavTarget(null);
+      setActiveSection('dictionar');
+      setRestoreNonce((n) => n + 1);
+      return;
+    }
+    if (ANALYSIS_SUB_SECTIONS.includes(activeSection)) {
+      navigateTo('analiza');
+      return;
+    }
+    navigateTo('coperta');
   };
 
   const handleOpenFeedbackLink = (
@@ -254,6 +323,8 @@ export default function App() {
       setQuizMounted(false);
       setQuizSessionKey((k) => k + 1);
     }
+    pendingRestoreScrollRef.current = null;
+    setDictReturnScroll(null);
     setNavTarget(null);
     setActiveSection(targetSection);
     setNavNonce((n) => n + 1);
@@ -296,8 +367,8 @@ export default function App() {
         onRequestJoacaHome={() => setJoacaHomeNonce((n) => n + 1)}
       />
 
-      {/* Reserved side padding when vertical edge buttons are active so text is never covered */}
-      <div className={showVerticalEdges ? 'pb-24' : ''}>
+      {/* Reserved bottom padding when floating edge buttons are active so text is never covered */}
+      <div className={showVerticalEdges || backTarget !== null ? 'pb-24' : ''}>
         {activeSection === 'coperta' && (
           <CoverView onSelectSection={navigateTo} />
         )}
@@ -308,7 +379,7 @@ export default function App() {
           <PoemView onNavigate={navigateTo} navTarget={navTarget} />
         )}
         {activeSection === 'analiza' && (
-          <AnalysisHubView onSelectSubSection={navigateTo} />
+          <AnalysisHubView onSelectSubSection={navigateTo} navTarget={navTarget} />
         )}
         {activeSection === 'crt-lit-general' && (
           <CrtLiterarGeneralView onNavigate={navigateTo} navTarget={navTarget} />
@@ -350,7 +421,11 @@ export default function App() {
           <IncheiereView onNavigate={navigateTo} navTarget={navTarget} />
         )}
         {activeSection === 'dictionar' && (
-          <DictionaryView onNavigate={navigateTo} />
+          <DictionaryView
+            onNavigate={navigateTo}
+            activeCategory={dictionaryCategory}
+            onCategoryChange={setDictionaryCategory}
+          />
         )}
 
         {/* Quiz stays mounted while hidden during feedback link inspection so corrected state is preserved */}
@@ -385,7 +460,13 @@ export default function App() {
           }
         />
       ) : (
-        <FloatingTopButton />
+        <>
+          <FloatingBackButton
+            target={backTarget}
+            onBack={handleFloatingBack}
+          />
+          <FloatingTopButton />
+        </>
       )}
 
       {pendingExit && (
@@ -409,8 +490,8 @@ export default function App() {
                 </h2>
                 <p className="unified-text text-justify-ro text-[var(--ink-muted)]">
                   {pendingExit.mode === 'joaca'
-                    ? 'Dacă părăsiți secțiunea Joacă și mergeți spre lecții, performanța de la jocuri se va pierde, iar la revenire runda va fi restartată.'
-                    : 'Dacă părăsiți secțiunea Teste și mergeți spre lecții, punctajul și răspunsurile din test se vor pierde, iar la revenire va trebui să reîncepeți cu alt test.'}
+                    ? 'Dacă părăsiți secțiunea Joacă și reveniți la Copertă, performanța de la jocuri se va pierde, iar la revenire runda va fi restartată.'
+                    : 'Dacă părăsiți secțiunea Teste și reveniți la Copertă, punctajul și răspunsurile din test se vor pierde, iar la revenire va trebui să reîncepeți cu alt test.'}
                 </p>
               </div>
             </div>
@@ -427,7 +508,7 @@ export default function App() {
                 onClick={handleConfirmExit}
                 className="rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
               >
-                Confirmă și mergi la lecții
+                Confirmă și revino la Copertă
               </button>
             </div>
           </div>

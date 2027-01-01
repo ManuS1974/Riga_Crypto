@@ -1,4 +1,5 @@
-import { Sun, Moon, Monitor } from 'lucide-react';
+import { useState } from 'react';
+import { BookOpen, Sun, Moon, Monitor } from 'lucide-react';
 import { SectionId } from '../types';
 import { GlobalSearchBar } from './GlobalSearchBar';
 
@@ -23,8 +24,11 @@ export function UtilityBar({
   onNavigate,
   onRequestJoacaHome,
 }: UtilityBarProps) {
+  const [searchExpanded, setSearchExpanded] = useState(false);
   const isTeste = activeSection === 'teste';
   const isJoaca = activeSection === 'joaca';
+  const isDictionar = activeSection === 'dictionar';
+
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[var(--canvas)]/95 backdrop-blur-sm transition-colors">
       <div
@@ -32,7 +36,13 @@ export function UtilityBar({
           isJoaca ? 'min-h-12 sm:min-h-20 py-1.5 sm:py-2' : 'h-13'
         }`}
       >
-        <div className={isJoaca ? 'flex items-center gap-2 shrink-0 sm:flex-1 sm:min-w-0' : 'flex-1 min-w-0'}>
+        <div
+          className={
+            isJoaca
+              ? 'flex items-center gap-2 shrink-0 sm:flex-1 sm:min-w-0'
+              : 'flex items-center gap-2 flex-1 min-w-0'
+          }
+        >
           {isJoaca ? (
             <>
               {isInsideGame && onRequestJoacaHome && (
@@ -51,7 +61,29 @@ export function UtilityBar({
           ) : isTeste ? (
             <div aria-hidden="true" />
           ) : (
-            <GlobalSearchBar onNavigate={onNavigate} compact />
+            <>
+              <GlobalSearchBar
+                onNavigate={onNavigate}
+                compact
+                onExpandedChange={setSearchExpanded}
+              />
+              <button
+                type="button"
+                onClick={() => onNavigate('dictionar')}
+                aria-current={isDictionar ? 'page' : undefined}
+                title="Dicționar"
+                className={`${
+                  searchExpanded ? 'hidden sm:inline-flex' : 'inline-flex'
+                } h-8 items-center gap-1.5 rounded-md border px-3 text-[0.84rem] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  isDictionar
+                    ? 'border-[#7a2e28] bg-[#f4e2e0] text-[#111111] ring-1 ring-[#7a2e28]/30'
+                    : 'border-[#c9bfb0] bg-[#fdfbf7] text-[#111111] hover:border-[#7a2e28] hover:bg-[#f6ecea]'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 shrink-0 text-[#7a2e28]" aria-hidden="true" />
+                <span>Dicționar</span>
+              </button>
+            </>
           )}
         </div>
 

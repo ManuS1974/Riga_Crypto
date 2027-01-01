@@ -8,12 +8,10 @@ import {
   Flame,
   Heart,
   Lightbulb,
-  RotateCcw,
 } from 'lucide-react';
 
 interface FugaGameProps {
   onFinish: (score: number) => void;
-  onRestart: () => void;
 }
 
 interface Vec2 {
@@ -92,7 +90,7 @@ function spawnSafeDew(player: Vec2, reindeer: ReindeerEntity[]): Vec2 {
   return best;
 }
 
-export function FugaCiupercutelorGame({ onFinish, onRestart }: FugaGameProps) {
+export function FugaCiupercutelorGame({ onFinish }: FugaGameProps) {
   const arenaRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<{ dx: number; dy: number; pointerTarget: Vec2 | null }>({
     dx: 0,
@@ -400,16 +398,6 @@ export function FugaCiupercutelorGame({ onFinish, onRestart }: FugaGameProps) {
               · Vieți păstrate: <strong className="tabular-nums">{view.lives}</strong> ·
               Indicii folosite: <strong className="tabular-nums">{view.hintsUsed}</strong>
             </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={onRestart}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#7a2e28] bg-[#f4e2e0] px-4 py-1.5 text-[0.86rem] font-bold text-[#111111] hover:bg-[#ebd0cd] transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Alt set</span>
-              </button>
-            </div>
           </div>
         ) : (
           <>

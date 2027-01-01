@@ -8,6 +8,8 @@ import { renderWithRedStanzas } from './HighlightHelpers';
 
 interface DictionaryViewProps {
   onNavigate: (section: SectionId, target?: Omit<NavTarget, 'key'>) => void;
+  activeCategory?: DictionaryCategory;
+  onCategoryChange?: (category: DictionaryCategory) => void;
 }
 
 const FILTER_OPTIONS: DictionaryCategory[] = [
@@ -17,8 +19,19 @@ const FILTER_OPTIONS: DictionaryCategory[] = [
   'neologisme',
 ];
 
-export function DictionaryView({ onNavigate }: DictionaryViewProps) {
-  const [category, setCategory] = useState<DictionaryCategory>('arhaisme și regionalisme');
+export function DictionaryView({
+  onNavigate,
+  activeCategory,
+  onCategoryChange,
+}: DictionaryViewProps) {
+  const [localCategory, setLocalCategory] = useState<DictionaryCategory>(
+    'arhaisme și regionalisme'
+  );
+  const category = activeCategory ?? localCategory;
+  const setCategory = (next: DictionaryCategory) => {
+    setLocalCategory(next);
+    onCategoryChange?.(next);
+  };
 
   const entriesInCategory = useMemo(() => {
     const collator = new Intl.Collator('ro', { sensitivity: 'base' });
@@ -34,7 +47,7 @@ export function DictionaryView({ onNavigate }: DictionaryViewProps) {
 
         <header className="text-center">
           <h1 className="section-artistic-title text-3xl sm:text-4xl text-[var(--ink)] projection-scale-title">
-            Dicționar
+            Glosarul operei
           </h1>
           <div className="mt-2 mx-auto max-w-3xl editorial-prose text-[var(--ink-muted)]">
             <p>

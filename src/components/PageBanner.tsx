@@ -14,15 +14,17 @@ interface NavBtn {
   label: string;
 }
 
-const MAIN_ITEMS: NavBtn[] = [
+const TOP_ACTION_ITEMS: NavBtn[] = [
+  { id: 'joaca', label: 'Joacă' },
+  { id: 'teste', label: 'Teste' },
+];
+
+const LESSON_ITEMS: NavBtn[] = [
   { id: 'text', label: 'Poezia' },
   { id: 'specia', label: 'Specia' },
   { id: 'conceptia', label: 'Concepția despre poezie' },
-  { id: 'analiza', label: 'Analiză' },
   { id: 'concepte', label: 'Concepte literare' },
-  { id: 'dictionar', label: 'Dicționar' },
   { id: 'incheiere', label: 'Încheiere' },
-  { id: 'teste', label: 'Teste-grilă' },
 ];
 
 const ANALYSIS_SUB_ITEMS: NavBtn[] = [
@@ -164,27 +166,51 @@ export function PageBanner({
         </div>
       </div>
 
-      {/* Always-visible compact navigation menu: equal columns, Poezia beside Specia, no chevrons, black text */}
-      <nav aria-label="Navigare rapidă între secțiuni" className="mt-4 mx-auto max-w-4xl space-y-2">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
-          {MAIN_ITEMS.map((item) => {
-            const active =
-              item.id === 'analiza'
-                ? ANALYSIS_IDS.includes(activeSection)
-                : activeSection === item.id;
-            return (
+      {/* Navigation: Joacă & Teste centered first at top, lesson buttons next, Analiză centered above its sub-buttons */}
+      <nav aria-label="Navigare rapidă între secțiuni" className="mt-4 mx-auto max-w-4xl space-y-2.5">
+        {/* 1. First row, centered: Joacă and Teste */}
+        <div className="mx-auto grid max-w-xs sm:max-w-sm grid-cols-2 gap-2">
+          {TOP_ACTION_ITEMS.map((item) => (
+            <CompactNavButton
+              key={item.id}
+              item={item}
+              active={activeSection === item.id}
+              onClick={() => onSelectSection(item.id)}
+              size="main"
+            />
+          ))}
+        </div>
+
+        {/* 2. Core lesson buttons */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
+          {LESSON_ITEMS.map((item, idx) => (
+            <div
+              key={item.id}
+              className={idx === 4 ? 'col-span-2 sm:col-span-1 w-1/2 sm:w-full mx-auto' : ''}
+            >
               <CompactNavButton
-                key={item.id}
                 item={item}
-                active={active}
+                active={activeSection === item.id}
                 onClick={() => onSelectSection(item.id)}
                 size={item.id === 'text' ? 'poem' : 'main'}
               />
-            );
-          })}
+            </div>
+          ))}
         </div>
 
-        <div className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 p-1.5 sm:p-2">
+        {/* 3. Analiză centered directly above its sub-buttons */}
+        <div className="rounded-lg border border-[var(--rule)] bg-[var(--surface)]/55 p-2 sm:p-2.5 space-y-2">
+          <div className="flex justify-center">
+            <div className="w-40 sm:w-48">
+              <CompactNavButton
+                item={{ id: 'analiza', label: 'Analiză' }}
+                active={ANALYSIS_IDS.includes(activeSection)}
+                onClick={() => onSelectSection('analiza')}
+                size="main"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
             {ANALYSIS_SUB_ITEMS.map((sub) => (
               <CompactNavButton
@@ -195,17 +221,6 @@ export function PageBanner({
                 size="sub"
               />
             ))}
-          </div>
-        </div>
-
-        <div className="flex justify-center pt-0.5">
-          <div className="w-36 sm:w-44">
-            <CompactNavButton
-              item={{ id: 'joaca', label: 'Joacă' }}
-              active={activeSection === 'joaca'}
-              onClick={() => onSelectSection('joaca')}
-              size="main"
-            />
           </div>
         </div>
       </nav>
